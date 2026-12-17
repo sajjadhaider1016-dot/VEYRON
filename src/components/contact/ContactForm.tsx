@@ -145,6 +145,11 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
     "aria-invalid": !!errors[k],
     "aria-describedby": errors[k] ? `${k}-error` : undefined,
     onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => validateField(k, e.currentTarget.form),
+    // Clear a shown error as soon as the input becomes valid, so the layout does not
+    // shift under the pointer when the visitor moves straight to the submit button.
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+      if (errors[k]) validateField(k, e.currentTarget.form);
+    },
   });
   const border = (k: keyof Inquiry) => (errors[k] ? "border-bad" : "border-line-strong focus:border-cyan");
 

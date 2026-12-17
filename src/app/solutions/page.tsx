@@ -5,14 +5,14 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { ApproachTimeline as Approach } from "@/components/home/ApproachTimeline";
-import { services } from "@/content/services";
+import { additionalOfferings, services } from "@/content/services";
 import { SystemDiagram } from "@/components/solutions/SystemDiagram";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI Solutions",
   description:
-    "VYRON AI Solutions: custom AI automation, AI agents and document intelligence for startups, SMBs, agencies and enterprise teams, built with validation and human review.",
+    "VYRON AI Solutions: AI automation, AI agents, document intelligence and custom AI development for startups, SMBs, agencies and enterprise teams, built with validation and human review.",
   path: "/solutions",
 });
 
@@ -38,7 +38,7 @@ export default function SolutionsPage() {
         }
         intro={
           <p>
-            We design and build AI automation, agents and document intelligence around the way your business already works. Each system
+            We design and build AI automation, agents, document intelligence and custom AI software around the way your business already works. Each system
             is scoped to a clear outcome, tested on your own examples and delivered with human review built in.
           </p>
         }
@@ -76,6 +76,40 @@ export default function SolutionsPage() {
           ))}
         </ul>
       </section>
+
+      <Section aria-labelledby="offerings-title">
+        <SectionHeader
+          label="Service catalog"
+          title={<span id="offerings-title">Smaller pieces of work, too.</span>}
+          intro={
+            <p>
+              Focused offerings inside the four services. Timelines, complexity and pricing models for each service are on the{" "}
+              <Link href="/pricing" className="text-fg underline underline-offset-4 hover:text-cyan">
+                pricing page
+              </Link>
+              .
+            </p>
+          }
+        />
+        <ul className="mt-14 grid border-l border-t hairline sm:grid-cols-2 lg:grid-cols-4">
+          {additionalOfferings.map((o) => (
+            <li key={o.name} className="border-b border-r hairline p-6">
+              <h3 className="font-display text-lg font-semibold tracking-tight text-fg [font-stretch:108%]">{o.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{o.body}</p>
+              <Link href={`/solutions/${o.service}`} className="label mt-5 inline-block text-dim hover:text-cyan">
+                {services.find((s) => s.slug === o.service)?.name} →
+              </Link>
+            </li>
+          ))}
+          <li className="border-b border-r hairline bg-ink-2 p-6">
+            <h3 className="font-display text-lg font-semibold tracking-tight text-fg [font-stretch:108%]">Not sure where to start?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">Book a free discovery call and we will point to the simplest useful first step.</p>
+            <Link href="/contact?call=1" className="label mt-5 inline-block text-cyan">
+              Request a call →
+            </Link>
+          </li>
+        </ul>
+      </Section>
 
       <Section aria-labelledby="engagement-title">
         <SectionHeader
