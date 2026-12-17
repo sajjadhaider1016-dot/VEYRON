@@ -43,7 +43,7 @@ export function ServicePage({ service }: { service: Service }) {
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">{service.problem.body}</p>
           </div>
-          <ul className="space-y-px self-end overflow-hidden rounded-2xl border hairline bg-line">
+          <ul className="space-y-px self-end overflow-hidden border hairline bg-line">
             {service.problem.points.map((p, i) => (
               <li key={p} className="flex gap-5 bg-ink p-6">
                 <span className="font-mono text-xs text-dim">0{i + 1}</span>
@@ -79,7 +79,7 @@ export function ServicePage({ service }: { service: Service }) {
             <Reveal key={f.title} delay={(i % 3) * 0.06} className="border-b border-r hairline p-7 md:p-8">
               <div className="flex items-start justify-between gap-4">
                 <Icon name={f.icon} className="h-6 w-6 text-cyan" />
-                <span className={`rounded-full border px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-wider ${SCOPE[f.scope].cls}`}>
+                <span className={`border px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-wider ${SCOPE[f.scope].cls}`}>
                   {SCOPE[f.scope].label}
                 </span>
               </div>
@@ -92,7 +92,7 @@ export function ServicePage({ service }: { service: Service }) {
 
       <Section aria-labelledby="usecases-title">
         <SectionHeader label="Use cases" title={<span id="usecases-title">Where it makes a difference</span>} />
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border hairline bg-line md:grid-cols-2">
+        <div className="mt-16 grid gap-px overflow-hidden border hairline bg-line md:grid-cols-2">
           {service.useCases.map((u) => (
             <div key={u.title} className="bg-ink p-8 md:p-10">
               <h3 className="text-xl font-medium tracking-tight text-fg">{u.title}</h3>
@@ -100,7 +100,7 @@ export function ServicePage({ service }: { service: Service }) {
             </div>
           ))}
         </div>
-        <div className="mt-12 grid gap-8 rounded-2xl border border-cyan/20 bg-cyan/[0.03] p-8 md:grid-cols-12 md:p-10">
+        <div className="mt-12 grid gap-8 border border-cyan/20 bg-cyan/[0.03] p-8 md:grid-cols-12 md:p-10">
           <div className="md:col-span-4">
             <p className="eyebrow text-cyan">Safeguards</p>
             <p className="mt-3 text-xl font-medium tracking-tight text-fg">Built-in, not bolted on.</p>
@@ -144,7 +144,7 @@ export function ServicePage({ service }: { service: Service }) {
       <CtaBand
         title={
           <>
-            Explore {service.name.toLowerCase()} <span className="serif-accent text-cyan">for your business.</span>
+            Explore {service.name.toLowerCase()} <span className="silver">for your business.</span>
           </>
         }
         body="Share the workflow you have in mind. You will get a clear view of what is feasible, what it would take, and whether AI is the right tool."

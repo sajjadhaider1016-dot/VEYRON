@@ -11,7 +11,7 @@ export default function NotFound() {
       <div className="container-x relative">
         <p className="eyebrow text-cyan">Error 404</p>
         <h1 className="display mt-6 max-w-3xl text-[clamp(2.6rem,7vw,6rem)] text-fg">
-          This page is <span className="serif-accent text-cyan">not in the network.</span>
+          This page is <span className="silver">not in the network.</span>
         </h1>
         <p className="mt-6 max-w-lg text-lg text-muted">The link may be outdated or the address mistyped. These are good places to continue:</p>
         <div className="mt-10 flex flex-wrap gap-3">

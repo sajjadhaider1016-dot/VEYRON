@@ -28,7 +28,7 @@ export function ResearchIndex({ articles, categories }: { articles: Article[]; c
               type="button"
               aria-pressed={category === c}
               onClick={() => setCategory(c)}
-              className={`rounded-full border px-4 py-2 text-sm transition-colors ${
+              className={`border px-4 py-2 text-sm transition-colors ${
                 category === c ? "border-cyan bg-cyan/10 text-fg" : "border-line-strong text-muted hover:text-fg"
               }`}
             >
@@ -49,7 +49,7 @@ export function ResearchIndex({ articles, categories }: { articles: Article[]; c
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles"
-            className="h-11 w-full rounded-full border border-line-strong bg-ink/60 pl-11 pr-4 text-sm text-fg placeholder:text-dim focus:border-cyan focus:outline-none"
+            className="h-11 w-full border border-line-strong bg-ink/60 pl-11 pr-4 text-sm text-fg placeholder:text-dim focus:border-cyan focus:outline-none"
           />
         </div>
       </div>
@@ -65,7 +65,7 @@ export function ResearchIndex({ articles, categories }: { articles: Article[]; c
           ))}
         </div>
       ) : (
-        <div className="mt-10 rounded-2xl border hairline p-10 text-center text-muted">
+        <div className="mt-10 border hairline p-10 text-center text-muted">
           No articles match your search.{" "}
           <button
             type="button"

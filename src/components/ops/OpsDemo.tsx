@@ -215,7 +215,7 @@ export function OpsDemo() {
   const done = item.step >= STEPS.length - 1;
 
   return (
-    <div className="glass overflow-hidden rounded-2xl">
+    <div className="glass overflow-hidden">
       {/* Window bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline px-4 py-3 md:px-5">
         <div className="flex items-center gap-3">
@@ -228,8 +228,8 @@ export function OpsDemo() {
           <span className="hidden font-mono text-[0.68rem] uppercase tracking-[0.14em] text-dim sm:inline">Demo workspace</span>
         </div>
         <div className="flex flex-wrap gap-2 font-mono text-[0.65rem] uppercase tracking-[0.12em]">
-          <span className="rounded-full border border-warn/40 px-2.5 py-1 text-warn">Sample data</span>
-          <span className="rounded-full border border-line-strong px-2.5 py-1 text-muted">Rule-based extraction · no AI model connected</span>
+          <span className="border border-warn/40 px-2.5 py-1 text-warn">Sample data</span>
+          <span className="border border-line-strong px-2.5 py-1 text-muted">Rule-based extraction · no AI model connected</span>
         </div>
       </div>
 
@@ -275,7 +275,7 @@ export function OpsDemo() {
                         setTab("data");
                       }}
                       aria-current={active ? "true" : undefined}
-                      className={`w-full rounded-xl border px-3.5 py-3 text-left transition-colors ${
+                      className={`w-full border px-3.5 py-3 text-left transition-colors ${
                         active ? "border-blue/50 bg-blue/10" : "border-transparent hover:border-line hover:bg-white/[0.02]"
                       }`}
                     >
@@ -285,7 +285,7 @@ export function OpsDemo() {
                       </span>
                       <span className="mt-1 block truncate text-sm text-fg">{e.subject}</span>
                       <span className="mt-1 block truncate text-xs text-dim">{e.preview}</span>
-                      <span className={`mt-2 inline-block rounded-full border px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-wider ${STATUS_META[st].cls}`}>
+                      <span className={`mt-2 inline-block border px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-wider ${STATUS_META[st].cls}`}>
                         {STATUS_META[st].label}
                       </span>
                     </button>
@@ -309,7 +309,7 @@ export function OpsDemo() {
                 onChange={(e) => setPasteText(e.target.value)}
                 rows={12}
                 placeholder={"Property: Example Court\nAsking price: $1,200,000\nUnits: 6\nTotal monthly rent: $9,600\nOperating expenses (annual): $38,000"}
-                className="mt-3 w-full resize-y rounded-xl border border-line-strong bg-ink/60 p-3 font-mono text-xs leading-relaxed text-fg placeholder:text-dim focus:border-cyan focus:outline-none"
+                className="mt-3 w-full resize-y border border-line-strong bg-ink/60 p-3 font-mono text-xs leading-relaxed text-fg placeholder:text-dim focus:border-cyan focus:outline-none"
               />
               {pasteError && (
                 <p id="ops-paste-error" role="alert" className="mt-2 text-xs text-bad">
@@ -317,12 +317,12 @@ export function OpsDemo() {
                 </p>
               )}
               <div className="mt-3 flex flex-wrap gap-2">
-                <button onClick={analysePaste} className="h-10 rounded-full bg-fg px-5 text-sm font-medium text-ink hover:bg-white">
+                <button onClick={analysePaste} className="h-10 bg-fg px-5 text-sm font-medium text-ink hover:bg-white">
                   Analyse text
                 </button>
                 <button
                   onClick={() => setPasteText(emailToText(sampleEmails[1]))}
-                  className="h-10 rounded-full border border-line-strong px-4 text-sm text-fg hover:border-fg/60"
+                  className="h-10 border border-line-strong px-4 text-sm text-fg hover:border-fg/60"
                 >
                   Load example
                 </button>
@@ -342,7 +342,7 @@ export function OpsDemo() {
               <button
                 onClick={processSample}
                 disabled={item.status === "processing"}
-                className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-fg px-4 text-sm font-medium text-ink transition-colors hover:bg-white disabled:opacity-60"
+                className="inline-flex h-10 shrink-0 items-center gap-2 bg-fg px-4 text-sm font-medium text-ink transition-colors hover:bg-white disabled:opacity-60"
               >
                 <Icon name="pulse" className="h-4 w-4" />
                 {item.result ? "Re-run" : "Process message"}
@@ -379,7 +379,7 @@ export function OpsDemo() {
               return (
                 <li key={s.label} className="flex flex-col items-center gap-1.5 bg-ink-2 px-1 py-3 text-center">
                   <span
-                    className={`flex h-7 w-7 items-center justify-center rounded-full border transition-colors duration-300 ${
+                    className={`flex h-7 w-7 items-center justify-center border transition-colors duration-300 ${
                       state === "done" ? "border-cyan bg-cyan/15 text-cyan" : state === "active" ? "border-cyan/60 text-cyan animate-pulse" : "border-line-strong text-dim"
                     }`}
                   >
@@ -411,7 +411,7 @@ export function OpsDemo() {
                     <span className="text-dim"> → {ROUTING[item.result.classification.type]}</span>
                   </p>
                 </div>
-                <span className={`rounded-full border px-3 py-1 font-mono text-[0.65rem] uppercase tracking-wider ${STATUS_META[item.status].cls}`} aria-live="polite">
+                <span className={`border px-3 py-1 font-mono text-[0.65rem] uppercase tracking-wider ${STATUS_META[item.status].cls}`} aria-live="polite">
                   {STATUS_META[item.status].label}
                 </span>
               </div>
@@ -531,7 +531,7 @@ function DataView({
   const fields: ExtractedField[] = result.listing ? Object.values(result.listing) : result.invoice ? Object.values(result.invoice) : [];
   if (!fields.length)
     return (
-      <div className="rounded-xl border hairline p-5 text-sm leading-relaxed text-muted">
+      <div className=" border hairline p-5 text-sm leading-relaxed text-muted">
         <p className="text-fg">No extraction template for “{DOCUMENT_TYPE_LABEL[result.classification.type]}”.</p>
         <p className="mt-2">
           The message was classified and routed to <span className="text-fg">{ROUTING[result.classification.type]}</span>. In a production setup, a
@@ -542,7 +542,7 @@ function DataView({
   return (
     <div className={`space-y-2 transition-opacity ${done ? "opacity-100" : "opacity-60"}`}>
       {result.warnings.map((w) => (
-        <p key={w} className="rounded-lg border border-warn/40 bg-warn/5 px-3 py-2 text-xs text-warn">
+        <p key={w} className=" border border-warn/40 bg-warn/5 px-3 py-2 text-xs text-warn">
           {w}
         </p>
       ))}
@@ -571,9 +571,9 @@ function DataView({
                     {override !== undefined ? (f.key === "units" ? String(override) : formatMetric(override, "currency")) : formatFieldValue(f)}
                   </span>
                   <span className="mt-1 flex flex-wrap gap-1.5">
-                    <span className={`rounded-full border px-1.5 py-px font-mono text-[0.58rem] uppercase tracking-wider ${badge.cls}`}>{badge.label}</span>
+                    <span className={`border px-1.5 py-px font-mono text-[0.58rem] uppercase tracking-wider ${badge.cls}`}>{badge.label}</span>
                     {override !== undefined && (
-                      <span className="rounded-full border border-warn/50 px-1.5 py-px font-mono text-[0.58rem] uppercase tracking-wider text-warn">Reviewer value</span>
+                      <span className="border border-warn/50 px-1.5 py-px font-mono text-[0.58rem] uppercase tracking-wider text-warn">Reviewer value</span>
                     )}
                   </span>
                   {isInput && done && <OverrideEditor field={f.key as keyof PropertyInputs} label={f.label} hasValue={override !== undefined} onOverride={onOverride} />}
@@ -582,7 +582,7 @@ function DataView({
                   {f.sources.length ? (
                     <button
                       onClick={() => onSource(f.sources.map((s) => s.line))}
-                      className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-1 font-mono text-[0.65rem] text-cyan hover:border-cyan/60"
+                      className="inline-flex items-center gap-1 border border-line px-2 py-1 font-mono text-[0.65rem] text-cyan hover:border-cyan/60"
                       aria-label={`Show source for ${f.label}: line ${f.sources.map((s) => s.line + 1).join(", ")}`}
                     >
                       <Icon name="link" className="h-3 w-3" />
@@ -657,12 +657,12 @@ function OverrideEditor({
           aria-invalid={!!err}
           aria-describedby={err ? `${id}-err` : undefined}
           placeholder="e.g. 48000"
-          className="h-8 w-28 rounded-md border border-line-strong bg-ink px-2 text-xs text-fg focus:border-cyan focus:outline-none"
+          className="h-8 w-28 border border-line-strong bg-ink px-2 text-xs text-fg focus:border-cyan focus:outline-none"
         />
-        <button onClick={submit} className="h-8 rounded-md bg-fg px-2.5 text-xs font-medium text-ink">
+        <button onClick={submit} className="h-8 bg-fg px-2.5 text-xs font-medium text-ink">
           Save
         </button>
-        <button onClick={() => setOpen(false)} className="h-8 rounded-md border border-line px-2 text-xs text-muted">
+        <button onClick={() => setOpen(false)} className="h-8 border border-line px-2 text-xs text-muted">
           Cancel
         </button>
       </span>
@@ -736,7 +736,7 @@ function FinancialsView({
                   onChange={(e) => change(key, e.target.value)}
                   aria-invalid={!!errors[key]}
                   aria-describedby={errors[key] ? `as-${key}-err` : undefined}
-                  className={`h-9 w-full rounded-md border bg-ink pl-2 pr-9 text-sm text-fg focus:outline-none ${errors[key] ? "border-bad" : "border-line-strong focus:border-cyan"}`}
+                  className={`h-9 w-full border bg-ink pl-2 pr-9 text-sm text-fg focus:outline-none ${errors[key] ? "border-bad" : "border-line-strong focus:border-cyan"}`}
                 />
                 <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[0.68rem] text-dim">{suffix}</span>
               </div>
@@ -751,7 +751,7 @@ function FinancialsView({
       </fieldset>
 
       {errorsIssues.length > 0 && (
-        <div className="rounded-xl border border-bad/40 bg-bad/5 p-3 text-xs leading-relaxed text-bad" role="status">
+        <div className=" border border-bad/40 bg-bad/5 p-3 text-xs leading-relaxed text-bad" role="status">
           <p className="font-medium">Some metrics cannot be calculated:</p>
           <ul className="mt-1 list-disc pl-4">
             {errorsIssues.map((i) => (
@@ -762,7 +762,7 @@ function FinancialsView({
         </div>
       )}
       {warnings.map((w) => (
-        <p key={w.message} className="rounded-xl border border-warn/40 bg-warn/5 p-3 text-xs text-warn">
+        <p key={w.message} className=" border border-warn/40 bg-warn/5 p-3 text-xs text-warn">
           {w.message}
         </p>
       ))}
@@ -770,7 +770,7 @@ function FinancialsView({
       {METRIC_GROUPS.map((g) => (
         <div key={g.title}>
           <p className="eyebrow mb-2">{g.title}</p>
-          <dl className="grid gap-px overflow-hidden rounded-xl border hairline bg-line sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+          <dl className="grid gap-px overflow-hidden border hairline bg-line sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
             {g.keys.map((k) => {
               const m = finance.metrics[k];
               const highlightKey = k === "netOperatingIncome" || k === "capRate" || k === "annualCashFlow";
@@ -793,7 +793,7 @@ function FinancialsView({
       ))}
 
       {adv !== null && calcCap !== null && (
-        <p className="rounded-xl border hairline p-3 text-xs leading-relaxed text-muted">
+        <p className=" border hairline p-3 text-xs leading-relaxed text-muted">
           Advertised cap rate <span className="text-fg">{(adv * 100).toFixed(2)}%</span> vs calculated{" "}
           <span className="text-fg">{(calcCap * 100).toFixed(2)}%</span>
           {Math.abs(adv - calcCap) >= 0.0025
@@ -842,17 +842,17 @@ function ReportView({ report, filename }: { report: string; filename: string }) 
   return (
     <div>
       <div className="mb-3 flex flex-wrap gap-2">
-        <button onClick={download} className="inline-flex h-9 items-center gap-2 rounded-full bg-fg px-4 text-xs font-medium text-ink hover:bg-white">
+        <button onClick={download} className="inline-flex h-9 items-center gap-2 bg-fg px-4 text-xs font-medium text-ink hover:bg-white">
           <Icon name="report" className="h-3.5 w-3.5" /> Download report (.md)
         </button>
-        <button onClick={copy} className="inline-flex h-9 items-center gap-2 rounded-full border border-line-strong px-4 text-xs text-fg hover:border-fg/60">
+        <button onClick={copy} className="inline-flex h-9 items-center gap-2 border border-line-strong px-4 text-xs text-fg hover:border-fg/60">
           {copied ? "Copied" : "Copy to clipboard"}
         </button>
         <span className="sr-only" aria-live="polite">
           {copied ? "Report copied to clipboard" : ""}
         </span>
       </div>
-      <pre className="whitespace-pre-wrap break-words rounded-xl border hairline bg-ink/70 p-4 font-mono text-[0.72rem] leading-relaxed text-fg/90">{report}</pre>
+      <pre className="whitespace-pre-wrap break-words border hairline bg-ink/70 p-4 font-mono text-[0.72rem] leading-relaxed text-fg/90">{report}</pre>
     </div>
   );
 }
@@ -897,7 +897,7 @@ function ReviewBar({
         <p className={status === "approved" ? "text-ok" : "text-bad"}>
           {status === "approved" ? "Approved by reviewer. In production this would be saved and routed onward." : "Changes requested. The item stays out of downstream systems."}
         </p>
-        <button onClick={onReopen} className="h-9 rounded-full border border-line-strong px-4 text-xs text-fg hover:border-fg/60">
+        <button onClick={onReopen} className="h-9 border border-line-strong px-4 text-xs text-fg hover:border-fg/60">
           Reopen
         </button>
       </div>
@@ -913,11 +913,11 @@ function ReviewBar({
         <button
           onClick={onApprove}
           disabled={!checked || blocking.length > 0}
-          className="h-9 rounded-full bg-fg px-4 text-xs font-medium text-ink hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+          className="h-9 bg-fg px-4 text-xs font-medium text-ink hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           Approve
         </button>
-        <button onClick={onRequestChanges} className="h-9 rounded-full border border-line-strong px-4 text-xs text-fg hover:border-fg/60">
+        <button onClick={onRequestChanges} className="h-9 border border-line-strong px-4 text-xs text-fg hover:border-fg/60">
           Request changes
         </button>
       </div>

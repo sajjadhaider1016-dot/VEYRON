@@ -59,7 +59,7 @@ export function Hero() {
 
         <motion.div
           style={reduce ? undefined : { opacity: copyOpacity, y: copyY }}
-          className="container-x relative flex h-full flex-col justify-end pb-[26vw] pt-24 sm:pb-[22vw] lg:justify-center lg:pb-[11vw] lg:pt-16"
+          className="container-x relative flex h-full flex-col justify-end pb-[24vw] pt-24 sm:pb-[22vw] lg:justify-center lg:pb-[11vw] lg:pt-16"
         >
           <div className="max-w-[44rem]">
             <motion.p

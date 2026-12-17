@@ -14,7 +14,7 @@ const content: IndustryPageContent = {
   label: "Industries · Real estate",
   title: (
     <>
-      From listing email to deal summary, <span className="serif-accent text-cyan">without the re-typing.</span>
+      From listing email to deal summary, <span className="silver">without the re-typing.</span>
     </>
   ),
   intro:
@@ -71,7 +71,7 @@ const content: IndustryPageContent = {
   cta: {
     title: (
       <>
-        Bring structure to your <span className="serif-accent text-cyan">deal flow.</span>
+        Bring structure to your <span className="silver">deal flow.</span>
       </>
     ),
     body: "Tell us how listings reach you today and what your team does with them. We will suggest a practical first step.",

@@ -39,7 +39,7 @@ export default function AboutPage() {
         label="About VYRON"
         title={
           <>
-            Making advanced AI <span className="serif-accent text-cyan">useful</span> in practical business environments.
+            Making advanced AI <span className="silver">useful</span> in practical business environments.
           </>
         }
         intro={
@@ -52,7 +52,7 @@ export default function AboutPage() {
 
       <section className="border-t hairline py-24 md:py-32" aria-label="Mission and vision">
         <div className="container-x">
-        <div className="grid gap-px overflow-hidden rounded-2xl border hairline bg-line md:grid-cols-2">
+        <div className="grid gap-px overflow-hidden border hairline bg-line md:grid-cols-2">
           <div className="relative bg-ink p-10 md:p-14">
             <p className="eyebrow text-cyan">Mission</p>
             <p className="display mt-6 text-[clamp(1.8rem,3.2vw,2.8rem)] text-fg">
@@ -96,7 +96,7 @@ export default function AboutPage() {
             ["VYRON AI Solutions", "Custom AI development and automation services: AI automation, AI agents and document intelligence, built around each client's workflows.", "/solutions"],
             ["VYRON Products", "Proprietary AI applications and SaaS products, starting with VYRON Ops for business email and document intelligence.", "/products"],
           ].map(([t, d, href]) => (
-            <Link key={t} href={href} className="group rounded-2xl border hairline p-10 transition-colors hover:border-blue/50 hover:bg-blue/[0.04]">
+            <Link key={t} href={href} className="group border hairline p-10 transition-colors hover:border-blue/50 hover:bg-blue/[0.04]">
               <h3 className="text-2xl font-medium tracking-tight text-fg">{t}</h3>
               <p className="mt-4 leading-relaxed text-muted">{d}</p>
               <span className="mt-8 inline-flex items-center gap-2 text-sm text-fg">

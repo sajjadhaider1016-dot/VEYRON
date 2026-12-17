@@ -20,7 +20,7 @@ export default function ResearchPage() {
         label="Research & insights"
         title={
           <>
-            Notes on building <span className="serif-accent text-cyan">useful</span> AI.
+            Notes on building <span className="silver">useful</span> AI.
           </>
         }
         intro={
@@ -38,7 +38,7 @@ export default function ResearchPage() {
       <CtaBand
         title={
           <>
-            Have a question we <span className="serif-accent text-cyan">should write about?</span>
+            Have a question we <span className="silver">should write about?</span>
           </>
         }
         body="Send us the problem you are trying to solve. If it is useful to others, we may turn the answer into an article (without naming you)."

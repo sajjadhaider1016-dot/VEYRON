@@ -267,8 +267,8 @@ function Core({ animate, compact }: { animate: boolean; compact: boolean }) {
   // Composition: desktop puts the object right of the headline, mobile above it.
   const wide = size.width / size.height > 1.05 && size.width >= 900;
   const offsetX = wide ? Math.min(viewport.width * 0.25, 3) : 0;
-  const offsetY = wide ? 0.35 : viewport.height * 0.4;
-  const baseScale = wide ? 0.66 : Math.min(0.5, viewport.width / 6.4);
+  const offsetY = wide ? 0.35 : viewport.height * 0.52;
+  const baseScale = wide ? 0.66 : Math.min(0.5, viewport.width / 7.2);
 
   const tmp = useMemo(() => ({ m: new THREE.Matrix4(), v: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3() }), []);
 

@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }: PageProps<"/research/[slug
                 </ol>
                 <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tags">
                   {article.tags.map((t) => (
-                    <li key={t} className="rounded-full border hairline px-3 py-1 text-xs text-dim">
+                    <li key={t} className="border hairline px-3 py-1 text-xs text-dim">
                       {t}
                     </li>
                   ))}

@@ -17,10 +17,10 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           {error.digest && <span className="mt-2 block font-mono text-sm text-dim">Reference: {error.digest}</span>}
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <button onClick={reset} className="h-12 rounded-full bg-fg px-6 text-sm font-medium text-ink hover:bg-white">
+          <button onClick={reset} className="h-12 bg-fg px-6 text-sm font-medium text-ink hover:bg-white">
             Try again
           </button>
-          <Link href="/" className="inline-flex h-12 items-center rounded-full border border-line-strong px-6 text-sm text-fg hover:border-fg/60">
+          <Link href="/" className="inline-flex h-12 items-center border border-line-strong px-6 text-sm text-fg hover:border-fg/60">
             Back to home
           </Link>
         </div>

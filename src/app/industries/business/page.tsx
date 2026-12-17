@@ -14,7 +14,7 @@ const content: IndustryPageContent = {
   label: "Industries · Business, services, agencies & startups",
   title: (
     <>
-      Less manual processing. <span className="serif-accent text-cyan">More informed decisions.</span>
+      Less manual processing. <span className="silver">More informed decisions.</span>
     </>
   ),
   intro:
@@ -66,7 +66,7 @@ const content: IndustryPageContent = {
   cta: {
     title: (
       <>
-        Find the first workflow <span className="serif-accent text-cyan">worth automating.</span>
+        Find the first workflow <span className="silver">worth automating.</span>
       </>
     ),
     body: "Describe a process your team repeats every week. We will tell you honestly whether AI can help and what a first step looks like.",

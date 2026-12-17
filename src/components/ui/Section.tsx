@@ -19,14 +19,13 @@ export function SectionHeader({
   return (
     <div className={`grid gap-6 md:grid-cols-12 md:gap-10 ${className}`}>
       <div className="md:col-span-3">
-        <p className="eyebrow flex items-center gap-3">
-          {index && <span className="text-blue-soft">{index}</span>}
-          <span className="h-px w-6 bg-line-strong" aria-hidden />
-          <span>{label}</span>
+        <p className="label text-dim">
+          {index ? `[ ${index} ] — ` : ""}
+          {label}
         </p>
       </div>
       <div className="md:col-span-9">
-        <Heading className="display text-[clamp(2rem,4.6vw,3.9rem)] text-fg">{title}</Heading>
+        <Heading className="display text-[clamp(2.1rem,4.8vw,4.4rem)] text-fg">{title}</Heading>
         {intro && <div className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{intro}</div>}
       </div>
     </div>

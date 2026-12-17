@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { Approach } from "@/components/home/Approach";
+import { ApproachTimeline as Approach } from "@/components/home/ApproachTimeline";
 import { services } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 
@@ -30,7 +30,7 @@ export default function SolutionsPage() {
         label="VYRON AI Solutions"
         title={
           <>
-            Custom AI systems, engineered for <span className="serif-accent text-cyan">real operations.</span>
+            Custom AI systems, engineered for <span className="silver">real operations.</span>
           </>
         }
         intro={
@@ -48,7 +48,7 @@ export default function SolutionsPage() {
               <li key={s.slug} className={`border-b hairline lg:border-b-0 ${i < 2 ? "lg:border-r" : ""}`}>
                 <Link href={`/solutions/${s.slug}`} className="group flex h-full flex-col py-12 lg:px-10 lg:py-16 lg:first:pl-0">
                   <span className="flex items-center justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-line-strong text-cyan transition-colors group-hover:border-cyan">
+                    <span className="flex h-12 w-12 items-center justify-center border border-line-strong text-cyan transition-colors group-hover:border-cyan">
                       <Icon name={s.icon} className="h-6 w-6" />
                     </span>
                     <span className="font-mono text-xs text-dim">0{i + 1}</span>
@@ -80,7 +80,7 @@ export default function SolutionsPage() {
           title={<span id="engagement-title">Start small. Prove value. Then scale.</span>}
           intro={<p>Every project moves through the same stages, so you can stop at any point with something useful in hand.</p>}
         />
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border hairline bg-line md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-px overflow-hidden border hairline bg-line md:grid-cols-2 lg:grid-cols-4">
           {engagement.map((e, i) => (
             <div key={e.title} className="bg-ink p-8">
               <p className="font-mono text-xs text-cyan">Stage 0{i + 1}</p>

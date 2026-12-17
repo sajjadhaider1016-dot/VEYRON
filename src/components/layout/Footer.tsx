@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Mark } from "@/components/brand/Logo";
 import { footerNav, site, socialLinks } from "@/content/site";
 
 // Evaluated once per build/module load, not per render.
@@ -85,9 +84,8 @@ export function Footer() {
 
       {/* Oversized wordmark, cropped by the page edge */}
       <div aria-hidden className="pointer-events-none relative mt-10 select-none">
-        <div className="container-x flex items-end gap-[2vw]">
-          <Mark className="mb-[1.2vw] h-[11vw] w-[11vw] shrink-0 opacity-90" />
-          <span className="mega silver block translate-y-[18%] text-[clamp(5rem,23vw,24rem)]">VYRON</span>
+        <div className="container-x">
+          <span className="mega silver block translate-y-[18%] text-center text-[clamp(4.5rem,21vw,22rem)]">VYRON</span>
         </div>
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
       </div>

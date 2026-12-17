@@ -40,7 +40,7 @@ export function IndustryPage({ c }: { c: IndustryPageContent }) {
 
       <Section aria-labelledby="challenges-title">
         <SectionHeader label="Challenges" title={<span id="challenges-title">Where time and accuracy are lost today.</span>} />
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border hairline bg-line md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-px overflow-hidden border hairline bg-line md:grid-cols-2 lg:grid-cols-4">
           {c.challenges.map((ch, i) => (
             <div key={ch.title} className="bg-ink p-8">
               <p className="font-mono text-xs text-dim">0{i + 1}</p>
@@ -67,7 +67,7 @@ export function IndustryPage({ c }: { c: IndustryPageContent }) {
             </div>
           ))}
         </div>
-        {c.note && <div className="mt-10 rounded-2xl border border-warn/30 bg-warn/[0.04] p-6 text-sm leading-relaxed text-muted">{c.note}</div>}
+        {c.note && <div className="mt-10 border border-warn/30 bg-warn/[0.04] p-6 text-sm leading-relaxed text-muted">{c.note}</div>}
       </Section>
 
       <Section aria-labelledby="faq-title">

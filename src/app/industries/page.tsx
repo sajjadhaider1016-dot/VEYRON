@@ -22,7 +22,7 @@ export default function IndustriesPage() {
         label="Industries"
         title={
           <>
-            Practical AI for teams that run on <span className="serif-accent text-cyan">information.</span>
+            Practical AI for teams that run on <span className="silver">information.</span>
           </>
         }
         intro={
@@ -40,7 +40,7 @@ export default function IndustriesPage() {
                 <span className="font-mono text-xs text-dim">0{i + 1}</span>
               </div>
               <div className="md:col-span-5">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-line-strong text-cyan">
+                <span className="flex h-12 w-12 items-center justify-center border border-line-strong text-cyan">
                   <Icon name={ind.icon} className="h-6 w-6" />
                 </span>
                 <h2 className="mt-6 text-3xl font-medium tracking-tight text-fg md:text-4xl">{ind.name}</h2>

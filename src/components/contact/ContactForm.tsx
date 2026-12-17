@@ -11,7 +11,7 @@ type Status =
   | { kind: "error"; message: string; code?: string };
 
 const inputCls =
-  "mt-2 block w-full rounded-xl border bg-ink/60 px-4 py-3 text-[0.95rem] text-fg placeholder:text-dim transition-colors focus:outline-none focus:ring-0";
+  "mt-2 block w-full border bg-ink/60 px-4 py-3 text-[0.95rem] text-fg placeholder:text-dim transition-colors focus:outline-none focus:ring-0";
 
 export function ContactForm({ publicEmail }: { publicEmail: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -90,8 +90,8 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
 
   if (status.kind === "success")
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="glass rounded-2xl p-8 md:p-10">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ok/50 text-ok">
+      <div ref={statusRef} tabIndex={-1} role="status" className="glass p-8 md:p-10">
+        <span className="flex h-12 w-12 items-center justify-center border border-ok/50 text-ok">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
@@ -121,7 +121,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
   const border = (k: keyof Inquiry) => (errors[k] ? "border-bad" : "border-line-strong focus:border-cyan");
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="glass rounded-2xl p-6 md:p-10" aria-describedby="form-note">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="glass p-6 md:p-10" aria-describedby="form-note">
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <label htmlFor="name" className="text-sm text-fg">
@@ -173,7 +173,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
             {BUDGETS.map((b) => (
               <label key={b} className="cursor-pointer">
                 <input type="radio" name="budget" value={b} className="peer sr-only" />
-                <span className="inline-block rounded-full border border-line-strong px-4 py-2 text-sm text-muted transition-colors peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-fg">
+                <span className="inline-block border border-line-strong px-4 py-2 text-sm text-muted transition-colors peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-fg">
                   {b}
                 </span>
               </label>
@@ -225,7 +225,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
 
       <div ref={errorRef} tabIndex={-1} aria-live="polite" className="mt-6 outline-none">
         {status.kind === "error" && (
-          <div role="alert" className="rounded-xl border border-bad/50 bg-bad/5 p-4 text-sm leading-relaxed text-bad">
+          <div role="alert" className=" border border-bad/50 bg-bad/5 p-4 text-sm leading-relaxed text-bad">
             <p>{status.message}</p>
             {status.code === "not_configured" || status.code === "server_error" ? (
               publicEmail ? (
@@ -249,11 +249,11 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
         <button
           type="submit"
           disabled={status.kind === "submitting"}
-          className="inline-flex h-12 min-w-44 items-center justify-center gap-2 rounded-full bg-fg px-6 text-sm font-medium text-ink transition-colors hover:bg-white disabled:opacity-60"
+          className="inline-flex h-12 min-w-44 items-center justify-center gap-2 bg-fg px-6 text-sm font-medium text-ink transition-colors hover:bg-white disabled:opacity-60"
         >
           {status.kind === "submitting" ? (
             <>
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink" aria-hidden />
+              <span className="h-4 w-4 animate-spin border-2 border-ink/30 border-t-ink" aria-hidden />
               Sending…
             </>
           ) : (

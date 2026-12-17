@@ -29,7 +29,7 @@ export default function ProductsPage() {
         label="VYRON Products"
         title={
           <>
-            Our own products, built on <span className="serif-accent text-cyan">what we learn in the field.</span>
+            Our own products, built on <span className="silver">what we learn in the field.</span>
           </>
         }
         intro={
@@ -48,14 +48,14 @@ export default function ProductsPage() {
               <article
                 key={p.slug}
                 id={p.slug}
-                className={`relative grid gap-10 overflow-hidden rounded-2xl border p-8 md:p-12 lg:grid-cols-12 ${
+                className={`relative grid gap-10 overflow-hidden border p-8 md:p-12 lg:grid-cols-12 ${
                   flagship ? "border-blue/40 bg-gradient-to-br from-blue/[0.10] via-ink-2 to-ink" : "hairline bg-ink-2/50"
                 }`}
               >
-                {flagship && <div aria-hidden className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-blue/20 blur-[100px]" />}
+                {flagship && <div aria-hidden className="absolute -right-20 -top-20 h-80 w-80 bg-blue/20 blur-[100px]" />}
                 <div className="relative lg:col-span-6">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className={`rounded-full border px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] ${STATUS_CLS[p.status]}`}>{p.status}</span>
+                    <span className={`border px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] ${STATUS_CLS[p.status]}`}>{p.status}</span>
                     <span className="font-mono text-xs text-dim">Product 0{i + 1}</span>
                   </div>
                   <h2 className="display mt-8 text-[clamp(2.2rem,4.4vw,3.6rem)] text-fg">{p.name}</h2>
@@ -79,7 +79,7 @@ export default function ProductsPage() {
                 </div>
                 <div className="relative lg:col-span-6">
                   <p className="eyebrow mb-5">{p.href ? "Capabilities in the demo" : "Planned capabilities"}</p>
-                  <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border hairline bg-line sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+                  <ul className="grid grid-cols-1 gap-px overflow-hidden border hairline bg-line sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
                     {p.capabilities.map((c) => (
                       <li key={c.title} className="flex items-center gap-3 bg-ink px-4 py-3.5 text-sm text-fg/90">
                         <Icon name={c.icon} className="h-4 w-4 text-cyan" />
@@ -114,7 +114,7 @@ export default function ProductsPage() {
       <CtaBand
         title={
           <>
-            Want early access to <span className="serif-accent text-cyan">VYRON Ops?</span>
+            Want early access to <span className="silver">VYRON Ops?</span>
           </>
         }
         body="We are looking for a small number of businesses that process listings, invoices or similar documents by email to shape the first release."

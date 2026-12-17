@@ -25,7 +25,7 @@ export default function ContactPage() {
         label="Project inquiry"
         title={
           <>
-            Let&rsquo;s build something <span className="serif-accent text-cyan">intelligent.</span>
+            Let&rsquo;s build something <span className="silver">intelligent.</span>
           </>
         }
         intro={<p>Tell us what you want to improve. The more specific the workflow, the more useful our first reply will be.</p>}
@@ -41,7 +41,7 @@ export default function ContactPage() {
               <ol className="mt-6 space-y-6">
                 {next.map((n, i) => (
                   <li key={n.title} className="flex gap-5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan/50 font-mono text-xs text-cyan">{i + 1}</span>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-cyan/50 font-mono text-xs text-cyan">{i + 1}</span>
                     <span>
                       <span className="block font-medium text-fg">{n.title}</span>
                       <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{n.body}</span>
@@ -58,7 +58,7 @@ export default function ContactPage() {
                 </a>
               </div>
             )}
-            <div className="rounded-2xl border hairline p-6">
+            <div className=" border hairline p-6">
               <p className="eyebrow">Privacy notice</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 We collect only what you enter in this form, use it solely to respond to your inquiry and manage any resulting project

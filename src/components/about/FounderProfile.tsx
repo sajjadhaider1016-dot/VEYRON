@@ -9,9 +9,9 @@ import { Mark } from "@/components/brand/Logo";
 export function FounderProfile() {
   const hasProfile = !!founder.name;
   return (
-    <div className="grid gap-10 overflow-hidden rounded-2xl border hairline bg-ink-2/60 p-8 md:grid-cols-12 md:p-12">
+    <div className="grid gap-10 overflow-hidden border hairline bg-ink-2/60 p-8 md:grid-cols-12 md:p-12">
       <div className="md:col-span-4">
-        <div className="relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded-xl border hairline bg-ink">
+        <div className="relative aspect-[4/5] w-full max-w-xs overflow-hidden border hairline bg-ink">
           {hasProfile && founder.photo ? (
             <Image src={founder.photo} alt={`Portrait of ${founder.name}`} fill sizes="(min-width: 768px) 20rem, 80vw" className="object-cover" />
           ) : (
