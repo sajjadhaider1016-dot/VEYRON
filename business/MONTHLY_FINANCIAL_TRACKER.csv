@@ -1,0 +1,4 @@
+month,currency,revenue_projects,revenue_support,revenue_products,revenue_other,total_revenue,cost_hosting,cost_ai_api,cost_software,cost_contractors,cost_marketing,cost_other,total_costs,net_operating_result,pass_through_billed,invoices_outstanding,notes
+2027-01,USD,,,,,=SUM(C2:F2),,,,,,,=SUM(H2:M2),=G2-N2,,,
+2027-02,USD,,,,,=SUM(C3:F3),,,,,,,=SUM(H3:M3),=G3-N3,,,
+2027-03,USD,,,,,=SUM(C4:F4),,,,,,,=SUM(H4:M4),=G4-N4,,,
