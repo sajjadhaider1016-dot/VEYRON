@@ -14,7 +14,7 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { scrollState } from "@/lib/scroll-state";
@@ -106,24 +106,13 @@ function markShape() {
   return s;
 }
 
-function useStudioEnvironment() {
-  const { gl, scene } = useThree();
-  useEffect(() => {
-    const pmrem = new THREE.PMREMGenerator(gl);
-    const room = new RoomEnvironment();
-    const env = pmrem.fromScene(room, 0.04).texture;
-    scene.environment = env;
-    scene.environmentIntensity = 0.85;
-    return () => {
-      scene.environment = null;
-      env.dispose();
-      pmrem.dispose();
-      room.traverse((o) => {
-        const m = o as THREE.Mesh;
-        m.geometry?.dispose?.();
-      });
-    };
-  }, [gl, scene]);
+/** Studio lighting environment generated locally (no HDR download), applied once when the canvas is created. */
+function applyStudioEnvironment(gl: THREE.WebGLRenderer, scene: THREE.Scene) {
+  const pmrem = new THREE.PMREMGenerator(gl);
+  const room = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
+  scene.environmentIntensity = 0.85;
+  pmrem.dispose();
 }
 
 function glowTexture() {
@@ -146,8 +135,7 @@ const PULSES = 26;
 const LATTICE_R = 3.15;
 
 function Core({ animate, compact }: { animate: boolean; compact: boolean }) {
-  useStudioEnvironment();
-  const { size, viewport, camera } = useThree();
+  const { size, viewport } = useThree();
 
   const root = useRef<THREE.Group>(null);
   const object = useRef<THREE.Group>(null);
@@ -357,7 +345,7 @@ function Core({ animate, compact }: { animate: boolean; compact: boolean }) {
     }
 
     // Camera: slow drift + pointer parallax + scroll dolly into the core.
-    const cam = camera as THREE.PerspectiveCamera;
+    const cam = state.camera as THREE.PerspectiveCamera;
     const px = animate ? state.pointer.x : 0;
     const py = animate ? state.pointer.y : 0;
     cam.position.x = THREE.MathUtils.lerp(cam.position.x, Math.sin(time * 0.1) * 0.3 + px * 0.35, 0.04);
@@ -532,6 +520,7 @@ export default function CoreScene({
       onCreated={(state) => {
         state.gl.toneMapping = THREE.ACESFilmicToneMapping;
         state.gl.toneMappingExposure = 1.05;
+        applyStudioEnvironment(state.gl, state.scene);
         if (process.env.NODE_ENV !== "production") (window as unknown as { __r3f?: unknown }).__r3f = state;
         onReady?.();
       }}

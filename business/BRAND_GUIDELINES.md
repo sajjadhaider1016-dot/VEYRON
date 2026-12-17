@@ -31,7 +31,7 @@ Files (in `/public/brand/` and `/src/app/`):
 | `src/components/brand/Logo.tsx` | `<Mark />` and `<Logo />` React components |
 
 ### Lockup
-Mark + wordmark "VYRON" set in Geist Semibold, letter-spacing 0.34em, cap height aligned to ~55% of the mark height. Gap between mark and wordmark = 0.35 × mark width.
+Mark (silver gradient V, cyan node) + wordmark "VYRON" set in Archivo Bold at 125% width, letter-spacing 0.3em, cap height aligned to ~55% of the mark height. Gap between mark and wordmark = 0.35 × mark width.
 
 ### Clear space and minimum size
 - Clear space on all sides: at least the width of the node (≈ 1/7 of the mark width).
@@ -47,15 +47,16 @@ Mark + wordmark "VYRON" set in Geist Semibold, letter-spacing 0.34em, cap height
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `ink` | `#070A12` | Primary background |
-| `ink-2` | `#0C1220` | Secondary background, panels |
-| `ink-3` | `#121A2C` | Inputs, code, raised surfaces |
-| `blue` | `#397BFF` | Primary brand colour, mark, key accents |
+| `ink` | `#050608` | Primary background (deep black) |
+| `ink-2` | `#0A0C10` | Charcoal: alternating bands, panels |
+| `ink-3` | `#13161C` | Inputs, code, raised surfaces |
+| `silver` | `#C9CED8` | Metallic accent: mark, highlighted headline words (silver gradient) |
+| `blue` | `#397BFF` | Restrained electric accent: glows, active lines, key data — never large fills |
 | `blue-soft` | `#6D9DFF` | Secondary accent, labels on dark |
 | `cyan` | `#53D7F2` | Highlights, active states, data accents (use sparingly) |
-| `fg` | `#F5F7FC` | Primary text |
-| `muted` | `#9AA7BD` | Secondary text |
-| `dim` | `#7A879F` | Tertiary text, metadata (not for body copy) |
+| `fg` | `#F3F4F6` | Primary text |
+| `muted` | `#A1A7B3` | Secondary text |
+| `dim` | `#80868F` | Tertiary text, metadata (not for body copy; ≥4.9:1 on all backgrounds) |
 | `line` | `rgba(154,167,189,0.14)` | Hairlines and grid lines |
 | Status | `#4ADE9B` ok · `#F5B84B` warning · `#FF6B7D` error | Product UI only |
 
@@ -69,15 +70,19 @@ Rules:
 
 | Role | Typeface | Notes |
 | --- | --- | --- |
-| Headlines & UI | **Geist** (500–600) | Tight tracking (−0.035em) at display sizes, line-height ~0.98 |
-| Editorial accent | **Instrument Serif Italic** | One or two words per headline, e.g. "Business *Forward.*" — never full sentences |
-| Labels, data, code | **Geist Mono** | Uppercase eyebrows with 0.18em tracking |
+| Display | **Archivo** variable, width axis 112–125%, 600–800 | Wide, heavy, tight tracking (−0.03 to −0.045em), line-height 0.82–0.95. Monumental wordmark moments use 125% / 800 |
+| Body & UI | **Geist** (400–500) | Body copy and interface text |
+| Headline accent | Silver gradient on the display face | The closing words of a headline, e.g. "Move Business **Forward.**" |
+| Labels, data, buttons | **Geist Mono** | Uppercase, 0.16em tracking; HUD-style labels such as `[ 02 ] — The company` |
 
 All fonts are open-source (SIL OFL) and self-hosted by `next/font`.
 
 Scale (web): Display 56–120 px · H2 32–62 px · H3 20–28 px · Body 16–20 px · Label 11–12 px mono.
 
 ## 5. Visual language
+
+**2026-12 redesign direction:** black and charcoal grounds, silver typography, blue as a restrained light source. Square geometry: buttons, panels and tags are square-cornered; rounded corners only for tiny status dots. Editorial hairline lists and full-bleed bands instead of card grids. Technical details (corner ticks, crosshairs, blueprint grids, line numbers) signal engineering precision. The 3D "VYRON Core" (machined metal V in a glass shell, gyroscopic rings, geodesic lattice) is the brand's hero object.
+
 
 - **Intelligence core:** the 3D network of nodes and signal pulses is the brand's hero image. Use it once per surface, not as wallpaper.
 - **Grids and hairlines:** subtle 72 px grids and 1 px lines give a technical, engineered feel.
@@ -112,6 +117,6 @@ Words to avoid: revolutionary, game-changing, cutting-edge, magic, effortless, g
 ## 7. Applications
 
 - **Email signature:** Name · Title · VYRON · website · one-line statement. Mark at 20 px.
-- **Proposals and documents:** white or ink background, Geist headings, blue accents, mark top-left.
+- **Proposals and documents:** white or ink background, Archivo headings, silver/blue accents, mark top-left.
 - **Social avatar:** `vyron-mark-app.svg` exported at 400×400.
 - **Social banner / OG image:** generated at `/opengraph-image` (1200×630).

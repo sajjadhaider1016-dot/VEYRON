@@ -17,12 +17,12 @@ Company website and first-product demonstration for **VYRON**, a founder-led AI 
 | --- | --- |
 | Framework | Next.js 16.5 (App Router, Turbopack, Cache Components / PPR), React 19, TypeScript (strict) |
 | Styling | Tailwind CSS 4 with design tokens in `src/app/globals.css` |
-| Motion | `motion` (Framer Motion) with `MotionConfig reducedMotion="user"` |
-| 3D | `three` + `@react-three/fiber` (custom GLSL shaders, no extra helpers), dynamically imported, SVG fallback |
+| Motion | `motion` (Framer Motion) with `MotionConfig reducedMotion="user"`; `lenis` smooth scrolling (disabled for reduced motion and touch) |
+| 3D | `three` + `@react-three/fiber` + `@react-three/postprocessing` (bloom on capable devices): the "VYRON Core" in `src/components/three/CoreScene.tsx`, dynamically imported, SVG fallback |
 | Validation | `zod` (shared by browser and server) |
 | Database | PostgreSQL via `postgres` (porsager) — optional |
 | Email | Resend REST API via `fetch` — optional, no SDK |
-| Fonts | Geist, Geist Mono, Instrument Serif (self-hosted by `next/font`) |
+| Fonts | Archivo (variable width, display), Geist, Geist Mono, Instrument Serif for article quotes (self-hosted by `next/font`) |
 | Tests | Node's built-in test runner (`node --test`) — no extra test framework |
 
 ## Local setup

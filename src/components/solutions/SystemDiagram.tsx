@@ -8,12 +8,12 @@ export function SystemDiagram() {
   ];
   const outputs = ["CRM", "Reports", "Accounts", "Tasks"];
   return (
-    <figure className="ticks relative border hairline bg-ink-2/70 p-6 md:p-8" aria-label="Diagram: business inputs flow through VYRON intelligence, agents and automation layers, then through human review into business systems">
+    <figure className="ticks relative min-w-0 border hairline bg-ink-2/70 p-4 sm:p-6 md:p-8" aria-label="Diagram: business inputs flow through VYRON intelligence, agents and automation layers, then through human review into business systems">
       <figcaption className="label mb-6 flex justify-between text-dim">
         <span>System architecture</span>
         <span className="text-cyan">● live</span>
       </figcaption>
-      <div className="grid grid-cols-[1fr_1.6fr_1fr] items-stretch gap-3 text-[0.7rem]">
+      <div className="grid grid-cols-[1fr_1.5fr_1fr] items-stretch gap-2 text-[0.6rem] sm:gap-3 sm:text-[0.7rem]">
         <ul className="flex flex-col justify-between gap-2">
           {inputs.map((i) => (
             <li key={i} className="border hairline px-2.5 py-2 font-mono uppercase tracking-wider text-muted">{i}</li>

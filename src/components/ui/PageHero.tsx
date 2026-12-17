@@ -87,7 +87,7 @@ export function PageHero({
         <div aria-hidden className="grid-bg absolute inset-0 -z-10 [background-size:120px_120px] [mask-image:linear-gradient(to_bottom,black,transparent_95%)]" />
         <div className="container-x">
           {hud}
-          <div className="relative mt-14 grid gap-14 md:mt-20 lg:grid-cols-12">
+          <div className="relative mt-14 grid grid-cols-[minmax(0,1fr)] gap-14 md:mt-20 lg:grid-cols-12">
             <Crosshair className="absolute -left-3 -top-3 hidden lg:block" />
             <div className="lg:col-span-8">
               <p className="label text-cyan">{label}</p>
@@ -114,7 +114,7 @@ export function PageHero({
       )}
       <div className="container-x">
         {hud}
-        <div className={`mt-14 grid gap-14 md:mt-24 ${aside || visual ? "lg:grid-cols-12 lg:items-end" : ""}`}>
+        <div className={`mt-14 grid grid-cols-[minmax(0,1fr)] gap-14 md:mt-24 ${aside || visual ? "lg:grid-cols-12 lg:items-end" : ""}`}>
           <div className={aside || visual ? "lg:col-span-7" : "max-w-[70rem]"}>
             <p className="label text-cyan">{label}</p>
             <h1 className={`display mt-6 text-fg ${aside || visual ? "text-[clamp(2.5rem,5.4vw,5.4rem)]" : "text-[clamp(2.6rem,7.2vw,7rem)]"}`}>{title}</h1>
