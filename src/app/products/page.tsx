@@ -79,7 +79,7 @@ export default function ProductsPage() {
                 </div>
                 <div className="relative lg:col-span-6">
                   <p className="eyebrow mb-5">{p.href ? "Capabilities in the demo" : "Planned capabilities"}</p>
-                  <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border hairline bg-line sm:grid-cols-2">
+                  <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border hairline bg-line sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
                     {p.capabilities.map((c) => (
                       <li key={c.title} className="flex items-center gap-3 bg-ink px-4 py-3.5 text-sm text-fg/90">
                         <Icon name={c.icon} className="h-4 w-4 text-cyan" />

@@ -235,16 +235,16 @@ function Core({ animate, compact }: { animate: boolean; compact: boolean }) {
 
   // Signal pulses travelling along graph edges.
   const pulses = useMemo(() => {
-    const rand = mulberry32(42);
-    const state = Array.from({ length: PULSES }, () => {
-      const [a, b] = graph.edges[Math.floor(rand() * graph.edges.length)];
-      return { a, b, t: rand(), speed: 0.35 + rand() * 0.6 };
-    });
-    const positions = new Float32Array(PULSES * 3);
-    const phases = new Float32Array(PULSES).map(() => rand() * 6.28);
-    const sizes = new Float32Array(PULSES).map(() => 0.7 + rand() * 0.6);
-    return { state, positions, phases, sizes, rand };
-  }, [graph]);
+    const rand = mulberry32(43);
+    return {
+      positions: new Float32Array(PULSES * 3),
+      phases: new Float32Array(PULSES).map(() => rand() * 6.28),
+      sizes: new Float32Array(PULSES).map(() => 0.7 + rand() * 0.6),
+    };
+  }, []);
+  // Mutable walker state lives in a ref (mutated every frame, never during render).
+  type Walker = { graph: Graph; rand: () => number; state: { a: number; b: number; t: number; speed: number }[] };
+  const walker = useRef<Walker | null>(null);
   const pulseGeom = useRef<THREE.BufferGeometry>(null);
   const glowMat = useRef<THREE.ShaderMaterial>(null);
   const glow = useMemo(
@@ -337,24 +337,38 @@ function Core({ animate, compact }: { animate: boolean; compact: boolean }) {
     }
 
     // Advance pulses along edges; at each node continue to a random neighbour.
+    if (!walker.current || walker.current.graph !== graph) {
+      const rand = mulberry32(42);
+      walker.current = {
+        graph,
+        rand,
+        state: Array.from({ length: PULSES }, () => {
+          const [a, b] = graph.edges[Math.floor(rand() * graph.edges.length)];
+          return { a, b, t: rand(), speed: 0.35 + rand() * 0.6 };
+        }),
+      };
+    }
+    const w = walker.current;
+    const attr = pulseGeom.current?.getAttribute("position") as THREE.BufferAttribute | undefined;
+    if (!attr) return;
+    const out = attr.array as Float32Array;
     const p = graph.positions;
     for (let i = 0; i < PULSES; i++) {
-      const s = pulses.state[i];
+      const s = w.state[i];
       if (animate) s.t += delta * s.speed;
       if (s.t >= 1) {
         const next = graph.adjacency[s.b];
-        const c = next.length ? next[Math.floor(pulses.rand() * next.length)] : s.a;
+        const c = next.length ? next[Math.floor(w.rand() * next.length)] : s.a;
         s.a = s.b;
         s.b = c;
         s.t = 0;
       }
       const k = s.t;
-      pulses.positions[i * 3] = p[s.a * 3] + (p[s.b * 3] - p[s.a * 3]) * k;
-      pulses.positions[i * 3 + 1] = p[s.a * 3 + 1] + (p[s.b * 3 + 1] - p[s.a * 3 + 1]) * k;
-      pulses.positions[i * 3 + 2] = p[s.a * 3 + 2] + (p[s.b * 3 + 2] - p[s.a * 3 + 2]) * k;
+      out[i * 3] = p[s.a * 3] + (p[s.b * 3] - p[s.a * 3]) * k;
+      out[i * 3 + 1] = p[s.a * 3 + 1] + (p[s.b * 3 + 1] - p[s.a * 3 + 1]) * k;
+      out[i * 3 + 2] = p[s.a * 3 + 2] + (p[s.b * 3 + 2] - p[s.a * 3 + 2]) * k;
     }
-    const attr = pulseGeom.current?.getAttribute("position") as THREE.BufferAttribute | undefined;
-    if (attr) attr.needsUpdate = true;
+    attr.needsUpdate = true;
   });
 
   return (

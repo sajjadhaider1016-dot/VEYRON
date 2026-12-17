@@ -19,6 +19,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
   const startedAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     startedAt.current = Date.now();
@@ -45,9 +46,9 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
     };
   };
 
-  const validateField = (name: keyof Inquiry) => {
-    if (!formRef.current) return;
-    const data = read(formRef.current);
+  const validateField = (name: keyof Inquiry, form: HTMLFormElement | null) => {
+    if (!form) return;
+    const data = read(form);
     const res = inquirySchema.safeParse(data);
     const errs = res.success ? {} : fieldErrors(res.error);
     setErrors((prev) => ({ ...prev, [name]: errs[name] }));
@@ -84,7 +85,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
     } catch {
       setStatus({ kind: "error", message: "Network error. Please check your connection and try again. Your message was not sent." });
     }
-    requestAnimationFrame(() => statusRef.current?.focus());
+    requestAnimationFrame(() => (statusRef.current ?? errorRef.current)?.focus());
   };
 
   if (status.kind === "success")
@@ -115,7 +116,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
   const aria = (k: keyof Inquiry) => ({
     "aria-invalid": !!errors[k],
     "aria-describedby": errors[k] ? `${k}-error` : undefined,
-    onBlur: () => validateField(k),
+    onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => validateField(k, e.currentTarget.form),
   });
   const border = (k: keyof Inquiry) => (errors[k] ? "border-bad" : "border-line-strong focus:border-cyan");
 
@@ -222,7 +223,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
         </div>
       </div>
 
-      <div ref={status.kind === "error" ? statusRef : undefined} tabIndex={-1} aria-live="polite" className="mt-6 outline-none">
+      <div ref={errorRef} tabIndex={-1} aria-live="polite" className="mt-6 outline-none">
         {status.kind === "error" && (
           <div role="alert" className="rounded-xl border border-bad/50 bg-bad/5 p-4 text-sm leading-relaxed text-bad">
             <p>{status.message}</p>

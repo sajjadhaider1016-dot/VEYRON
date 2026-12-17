@@ -25,7 +25,7 @@ export function Capabilities() {
             <span className="col-span-3 col-start-2 max-w-md leading-relaxed text-muted md:col-span-5 md:col-start-auto">
               {s.summary}
             </span>
-            <span className="row-start-1 flex h-12 w-12 items-center justify-center justify-self-end rounded-full border border-line-strong text-fg transition-all duration-500 ease-out-expo group-hover:border-cyan group-hover:bg-cyan group-hover:text-ink md:col-span-1 md:row-start-auto">
+            <span className="col-start-3 row-start-1 flex h-12 w-12 items-center justify-center justify-self-end rounded-full border border-line-strong text-fg transition-all duration-500 ease-out-expo group-hover:border-cyan group-hover:bg-cyan group-hover:text-ink md:col-span-1 md:col-start-auto md:row-start-auto">
               <svg viewBox="0 0 16 16" className="h-4 w-4 -rotate-45 transition-transform duration-500 group-hover:rotate-0" aria-hidden>
                 <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
               </svg>

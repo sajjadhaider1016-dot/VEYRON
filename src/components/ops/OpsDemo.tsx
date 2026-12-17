@@ -120,9 +120,6 @@ export function OpsDemo() {
   const update = (k: string, fn: (s: ItemState) => ItemState) =>
     setItems((prev) => ({ ...prev, [k]: fn(prev[k] ?? emptyItem()) }));
 
-  const log = (k: string, actor: ActivityEntry["actor"], text: string) =>
-    update(k, (s) => ({ ...s, activity: [{ at: timeNow(), actor, text }, ...s.activity] }));
-
   const finance: FinanceResult | null = useMemo(() => {
     if (!item.result?.listing) return null;
     return calculate(listingInputs(item.result.listing, item.overrides), assumptions);
@@ -261,7 +258,7 @@ export function OpsDemo() {
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-[17rem_minmax(0,1fr)_minmax(0,1.25fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)_minmax(0,1.25fr)]">
         {/* Inbox / paste input */}
         <aside className="border-b hairline lg:border-b-0 lg:border-r" aria-label={mode === "inbox" ? "Sample inbox" : "Text input"}>
           {mode === "inbox" ? (
