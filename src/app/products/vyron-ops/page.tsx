@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos } from "@/content/media";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -44,6 +45,7 @@ export default function VyronOpsPage() {
   return (
     <>
       <PageHero
+        image={photos.dashboardScreens}
         variant="launch"
         index="P/01"
         crumbs={[
@@ -70,7 +72,7 @@ export default function VyronOpsPage() {
             <TiltStage>
               <OpsInterface />
             </TiltStage>
-            <p className="label mt-5 text-center text-dim">Review screen · fictional sample listing · deterministic processing</p>
+            <p className="label mt-5 text-center text-dim">Review screen · one fictional sample scenario · deterministic processing</p>
           </>
         }
       >
@@ -138,7 +140,7 @@ export default function VyronOpsPage() {
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted">
               Select a message, run the pipeline, inspect each extracted value&rsquo;s source, adjust assumptions, then approve or request
-              changes. The demo uses fictional sample data and deterministic processing. No AI model is connected.
+              changes. The demo uses fictional sample data and deterministic processing. No AI model is connected. Its sample inbox follows one scenario, a property deal desk, because deal analysis shows extraction and calculation clearly. The same pipeline applies to invoices, client intake, orders and reporting in any industry.
             </p>
           </div>
           <OpsDemo />

@@ -5,15 +5,7 @@ import { useState } from "react";
 import { industries } from "@/content/industries";
 import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
-import { photos, type Photo } from "@/content/media";
-
-const industryPhoto: Record<string, Photo> = {
-  "business-operations": photos.cityRiverDusk,
-  "professional-services": photos.officeGlassCorridor,
-  startups: photos.teamDeskOverhead,
-  "digital-agencies": photos.agencyDesk,
-  "real-estate": photos.modernHouseDusk,
-};
+import { industryPhoto } from "@/content/media";
 
 /**
  * Section 6: industry applications. A large stage shows one industry's

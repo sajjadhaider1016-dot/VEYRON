@@ -1,5 +1,25 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
+import type { Photo } from "@/content/media";
+
+/** Photographic backdrop: the image sits behind a dark grade so type stays readable. */
+function Backdrop({ image, align = "left" }: { image: Photo; align?: "left" | "center" }) {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <Image src={image.src} alt="" fill priority sizes="100vw" className="animate-[fade-zoom_1.4s_var(--ease-out-expo)_both] object-cover opacity-60 motion-reduce:animate-none" />
+      <div
+        className={`absolute inset-0 ${
+          align === "center"
+            ? "bg-[radial-gradient(ellipse_70%_70%_at_50%_45%,rgba(3,5,10,0.55),rgba(3,5,10,0.95))]"
+            : "bg-[linear-gradient(90deg,rgba(3,5,10,0.96)_0%,rgba(3,5,10,0.82)_45%,rgba(3,5,10,0.45)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(3,5,10,0.7),rgba(3,5,10,0.92))]"
+        }`}
+      />
+      <div className="absolute inset-0 bg-[rgba(20,40,90,0.22)] mix-blend-multiply" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
+    </div>
+  );
+}
 
 type Variant = "editorial" | "blueprint" | "launch";
 
@@ -35,6 +55,7 @@ export function PageHero({
   variant = "editorial",
   index,
   visual,
+  image,
 }: {
   crumbs: Crumb[];
   label: string;
@@ -47,6 +68,8 @@ export function PageHero({
   index?: string;
   /** Optional page-specific visual shown beside the headline (editorial) or below it (launch). */
   visual?: ReactNode;
+  /** Optional photograph used as the hero backdrop. */
+  image?: Photo;
 }) {
   const hud = (
     <div className="flex items-center justify-between gap-6">
@@ -64,13 +87,13 @@ export function PageHero({
   if (variant === "launch") {
     return (
       <section className="relative isolate overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
-        <Atmosphere shaft="center" />
+        {image ? <Backdrop image={image} align="center" /> : <Atmosphere shaft="center" />}
         <div className="container-x">
           {hud}
           <div className="pt-16 text-center md:pt-24">
             <div className="flex justify-center">{eyebrow}</div>
             <h1 className="mega silver mx-auto mt-8 pb-2 text-[clamp(3.6rem,13vw,12rem)]">{title}</h1>
-            {intro && <div className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{intro}</div>}
+            {intro && <div className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-silver md:text-xl">{intro}</div>}
             {children && <div className="mt-10 flex flex-col justify-center gap-3 xs:flex-row">{children}</div>}
           </div>
           {visual && <div className="mt-16 md:mt-24">{visual}</div>}
@@ -82,7 +105,7 @@ export function PageHero({
   if (variant === "blueprint") {
     return (
       <section className="relative isolate overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
-        <Atmosphere />
+        {image ? <Backdrop image={image} /> : <Atmosphere />}
         <div aria-hidden className="absolute inset-0 -z-10 [background-image:radial-gradient(rgba(148,170,214,0.16)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_60%_60%_at_70%_40%,black,transparent)]" />
         <div className="container-x">
           {hud}
@@ -90,7 +113,7 @@ export function PageHero({
             <div className="lg:col-span-8">
               {eyebrow}
               <h1 className="display mt-8 text-[clamp(2.7rem,6.6vw,6.4rem)] text-fg">{title}</h1>
-              {intro && <div className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{intro}</div>}
+              {intro && <div className="mt-8 max-w-2xl text-lg leading-relaxed text-silver md:text-xl">{intro}</div>}
               {children && <div className="mt-10 flex flex-col gap-3 xs:flex-row">{children}</div>}
             </div>
             {aside && (
@@ -106,14 +129,14 @@ export function PageHero({
 
   return (
     <section className="relative isolate overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
-      <Atmosphere />
+      {image ? <Backdrop image={image} /> : <Atmosphere />}
       <div className="container-x">
         {hud}
         <div className={`mt-16 grid grid-cols-[minmax(0,1fr)] gap-14 md:mt-24 ${aside || visual ? "lg:grid-cols-12 lg:items-end" : ""}`}>
           <div className={aside || visual ? "lg:col-span-7" : "max-w-[72rem]"}>
             {eyebrow}
             <h1 className={`display mt-8 text-fg ${aside || visual ? "text-[clamp(2.6rem,5.6vw,5.6rem)]" : "text-[clamp(2.8rem,7.6vw,7.6rem)]"}`}>{title}</h1>
-            {intro && <div className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{intro}</div>}
+            {intro && <div className="mt-8 max-w-2xl text-lg leading-relaxed text-silver md:text-xl">{intro}</div>}
             {children && <div className="mt-10 flex flex-col gap-3 xs:flex-row">{children}</div>}
           </div>
           {(aside || visual) && <div className="lg:col-span-5">{visual ?? aside}</div>}

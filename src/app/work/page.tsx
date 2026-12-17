@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { photos } from "@/content/media";
+import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -25,6 +27,7 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
+        image={photos.codeCloseup}
         index="W/00"
         crumbs={[{ name: "Work", path: "/work" }]}
         label="Selected work"
@@ -110,6 +113,14 @@ export default function WorkPage() {
                   </ul>
                   {w.note && <p className="mt-4 text-xs leading-relaxed text-dim">{w.note}</p>}
                 </div>
+                {w.image && (
+                  <figure className="sm:col-span-2">
+                    <div className="overflow-hidden rounded-2xl border border-line">
+                      <Image src={w.image.src} alt={w.image.alt} width={w.image.width} height={w.image.height} sizes="(min-width: 1024px) 55vw, 100vw" className="h-auto w-full" />
+                    </div>
+                    <figcaption className="mt-3 text-xs text-dim">Screenshot from the project&apos;s own repository.</figcaption>
+                  </figure>
+                )}
               </div>
             </article>
           ))}

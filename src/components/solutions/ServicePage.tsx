@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/ui/PageHero";
+import { servicePhoto } from "@/content/media";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -32,6 +33,7 @@ export function ServicePage({ service }: { service: Service }) {
     <>
       <JsonLd data={jsonLd} />
       <PageHero
+        image={servicePhoto[service.slug]}
         crumbs={[
           { name: "Solutions", path: "/solutions" },
           { name: service.name, path: `/solutions/${service.slug}` },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos } from "@/content/media";
 import { PageHero } from "@/components/ui/PageHero";
 import { ResearchIndex } from "@/components/insights/ResearchIndex";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -16,6 +17,7 @@ export default function ResearchPage() {
   return (
     <>
       <PageHero
+        image={photos.archiveHall}
         index="N/00"
         crumbs={[{ name: "Insights", path: "/insights" }]}
         label="Insights"

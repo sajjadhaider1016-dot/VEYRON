@@ -1,6 +1,21 @@
-# VYRON: Final Report (company transformation pass)
+# VYRON: Final Report
 
 17 December 2026 · Branch `vyron-build`, PR #1. **Nothing is deployed.**
+
+## 0. Latest pass: photo and video rebuild (v4)
+
+The founder rejected the previous site and then the coded 3D hero. The site now uses professional stock photography and film.
+
+| Change | Evidence |
+| --- | --- |
+| Coded 3D removed; `three`, `@react-three/fiber`, `@react-three/postprocessing`, `postprocessing` uninstalled | `package.json`; build output has no WebGL chunk |
+| 3 videos + 21 photos, licensed (Pexels / Unsplash), self-hosted and credited | `public/media/`, `src/content/media.ts`, `MEDIA_CREDITS.md` |
+| New homepage (11 distinct sections) and photographic heroes on every inner page | Screenshots in `/mnt/project-files/vyron-redesign/v4-media/` |
+| Broadened beyond property: business operations leads, real estate last; Ops framed as a general business inbox | `src/content/industries.ts`, Ops page copy |
+| Quality gates on the production build | lint clean, typecheck clean, 18/18 unit tests, `next build` passes (39 pages), `npm audit --omit=dev` 0 vulnerabilities, 390 px overflow check on 22 routes, contact → PostgreSQL → admin flow, Ops paste/override/approve |
+
+Media to-do before launch: photographer names could not be fetched in the build environment (only the image CDNs were reachable). Credit is not required by either licence, but `MEDIA_CREDITS.md` lists every source link if you want visible credits.
+
 
 ## 1. What works (verified)
 
@@ -15,7 +30,7 @@
 | Contact form: new fields, discovery-call request, phone required only for phone contact, server validation, honeypot, minimum fill time, rate limit | Browser test (client + server errors, success with reference) and API stored in PostgreSQL 16 |
 | Private admin lead pipeline | Production build test: unauthenticated redirect, wrong password, rate limit after 5 attempts, login, status change to Discovery, notes saved, filter, sign out |
 | VYRON Ops demo (unchanged logic) | Interaction test: paste, override (NOI $98,480), approve |
-| Quality gates | `npm run lint` clean, `npm run typecheck` clean, `npm test` 18/18, `npm run build` passes, no horizontal overflow at 390 px on 16 routes |
+| Quality gates | `npm run lint` clean, `npm run typecheck` clean, `npm test` 18/18, `npm run build` passes, no horizontal overflow at 390 px on 22 routes |
 
 ## 2. What is simulated (and labelled)
 

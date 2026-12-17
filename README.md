@@ -1,8 +1,8 @@
-# VYRON — Intelligence engineered into the way business works.
+# VYRON — AI Systems That Move Business Forward.
 
 Company website and first-product demonstration for **VYRON**, a founder-led AI technology company building intelligent products, autonomous agents and business automation systems.
 
-- **Website:** 27 public routes + 5 Insights articles, dark premium design system, interactive 3D intelligence core, pricing estimator, qualified lead capture and a private admin lead pipeline.
+- **Website:** 27 public routes + 5 Insights articles, dark editorial design system with self-hosted professional photography and film, pricing estimator, qualified lead capture and a private admin lead pipeline.
 - **VYRON Ops demo:** sample inbox → classification → field extraction with source lines → validation → deterministic financial metrics → report → human approval.
 - **Lead capture:** validated, spam-protected contact form that stores inquiries in PostgreSQL and/or emails them via Resend — and never shows success unless the inquiry was actually saved.
 - **Business kit:** operating documents and marketing assets in [`/business`](business); audits and strategy in [`/strategy`](strategy).
@@ -18,11 +18,11 @@ Company website and first-product demonstration for **VYRON**, a founder-led AI 
 | Framework | Next.js 16.5 (App Router, Turbopack, Cache Components / PPR), React 19, TypeScript (strict) |
 | Styling | Tailwind CSS 4 with design tokens in `src/app/globals.css` |
 | Motion | `motion` (Framer Motion) with `MotionConfig reducedMotion="user"`; `lenis` smooth scrolling (disabled for reduced motion and touch) |
-| 3D | `three` + `@react-three/fiber` + `@react-three/postprocessing` (bloom on capable devices): the "VYRON Core" in `src/components/three/CoreScene.tsx`, dynamically imported, SVG fallback |
+| Media | Self-hosted stock photography (Unsplash licence) and video (Pexels licence) in `public/media/`, registered in `src/content/media.ts`, credited in [`MEDIA_CREDITS.md`](MEDIA_CREDITS.md). Photos are served through `next/image` (AVIF/WebP); videos are muted H.264 loops with posters |
 | Validation | `zod` (shared by browser and server) |
 | Database | PostgreSQL via `postgres` (porsager) — optional |
 | Email | Resend REST API via `fetch` — optional, no SDK |
-| Fonts | Archivo (variable width, display), Geist, Geist Mono, Instrument Serif for article quotes (self-hosted by `next/font`) |
+| Fonts | Inter (text), Inter Tight (display), JetBrains Mono (labels), Instrument Serif (italic accents), self-hosted by `next/font` |
 | Tests | Node's built-in test runner (`node --test`) — no extra test framework |
 
 ## Local setup
@@ -101,13 +101,13 @@ All variables are documented in [`.env.example`](.env.example). Summary:
 
 | Route | Notes |
 | --- | --- |
-| `/` | 3D hero, company statement, two divisions, What We Build (4 services with visuals and CTAs), VYRON Ops showcase, InsightDocs and PDFora, industries (problem and solution), 6-step engineering approach, selected work, final CTA |
+| `/` | Film hero, positioning statement, capability atlas (photo + diagram per service), VYRON Ops stage with InsightDocs/PDFora, services spec sheet, industries stage (business operations first, real estate last), selected projects with a real screenshot, engineering methodology film + six stages, research spread, closing film CTA |
 | `/solutions` | Overview, service rows, service catalog (smaller offerings), engagement stages, approach |
 | `/solutions/ai-automation` · `/ai-agents` · `/document-intelligence` · `/custom-ai-development` | Problem, impact, solution, capabilities, use cases, safeguards, deliverables, technologies, catalog entry (customer, scope, complexity, timeline estimate, maintenance, pricing model), process, FAQ, CTA, Service JSON-LD |
 | `/products` | VYRON Ops (interactive demo), InsightDocs and PDFora (in development), VYRON Agents (in development), VYRON Intelligence (coming soon) |
 | `/products/vyron-ops` | Product page + interactive demo |
 | `/products/insightdocs` · `/products/pdfora` | Founder-built products, verified from their repositories, honest status block |
-| `/industries` · `/industries/real-estate` · `/industries/professional-services` · `/industries/startups` | Applications by sector |
+| `/industries` · `/industries/professional-services` · `/industries/startups` · `/industries/real-estate` | Applications by sector; real estate is one industry among several |
 | `/work` | Selected work labelled by kind (proprietary product, platform, research, experimental). No client work claimed |
 | `/insights` · `/insights/[slug]` | 5 articles with search and category filter (old `/research` URLs redirect permanently) |
 | `/pricing` | Engagement models, project estimator, service catalog table, planned product tiers, billing by invoice, FAQ. Prices from `src/content/pricing.ts` (all null by default) |
@@ -133,7 +133,7 @@ src/
   components/
     brand/Logo.tsx        Mark + wordmark
     layout/               Nav (floating, mobile menu), Footer
-    three/                HeroCore (loader, WebGL detection, pause offscreen), CoreScene (R3F), CoreFallback (SVG)
+    media/BackgroundVideo  Muted looping film: poster first, plays only on screen, still frame for reduced motion / Save-Data
     ops/OpsDemo.tsx       VYRON Ops interactive demo
     contact/ContactForm.tsx
     home/ solutions/ insights/ products/ pricing/ about/ ui/
@@ -176,8 +176,15 @@ Known limitation: the rate limiter is in-memory per server instance. For strict 
 
 ## Accessibility & performance
 
-Skip link, visible focus rings, keyboard-operable menu (Esc to close), WAI-ARIA tabs with arrow keys, native `<details>` FAQ, labelled form fields with linked error messages, `aria-live` status messages, reduced-motion support (CSS + motion + still 3D frame), text contrast ≥ 4.5:1 for body and metadata colours.
-The Three.js bundle loads only on the homepage, after hydration; the scene pauses when off-screen or the tab is hidden, caps device pixel ratio, uses fewer particles on small/low-core devices, and falls back to an SVG if WebGL is unavailable or errors.
+Skip link, visible focus rings, keyboard-operable menu (Esc to close), WAI-ARIA tabs with arrow keys, native `<details>` FAQ, labelled form fields with linked error messages, `aria-live` status messages, reduced-motion support (CSS + motion + poster-only video), text contrast ≥ 4.5:1 for body and metadata colours.
+There is no WebGL. Background films are 1.7 MB or less, start from a poster image (no layout shift), play only while visible and the tab is active, and never play for reduced-motion or Save-Data users. Photos are resized to 2000 px masters and served responsively as AVIF/WebP. `/media/*` is cached for 30 days.
+
+## Design system (v4)
+
+- **Palette:** ink `#03050a` / `#070b13` / `#0d1320`, electric blue `#3d7bff` with `#8fb3ff` and `#6fb8ff` accents, white type, silver `#c3cad8`.
+- **Type:** light (200–300) Inter Tight display with tight tracking, Instrument Serif italic for one accent phrase per heading, JetBrains Mono for small indices.
+- **Components:** pill buttons with an arrow chip, a floating capsule nav, photo-backed page heroes (`PageHero image=`), tabbed spec sheets, chamfered stage panels.
+- **Imagery rules:** stock media only shows places, objects and screens; never people presented as VYRON staff, clients or an office. Add new files to `src/content/media.ts` and `MEDIA_CREDITS.md`.
 
 ## Deployment
 

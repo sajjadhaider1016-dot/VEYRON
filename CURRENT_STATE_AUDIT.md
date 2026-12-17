@@ -75,3 +75,8 @@ The second and third passes changed content and added pages, but kept the same v
 3. Written confirmation that InsightDocs and PDFora may be presented under VYRON.
 4. Legal review of `/privacy` and `/terms`.
 5. Domain and hosting account; explicit approval to deploy.
+
+
+## Update: direction change (same day)
+
+After the v3 rebuild started, the founder asked to remove the coded 3D hero entirely and use professional photos and video, and said their work is not only property. Both are done: see `FINAL_REPORT.md` section 0 and `MEDIA_CREDITS.md`.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos } from "@/content/media";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -28,6 +29,7 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
+        image={photos.analyticsLaptop}
         index="$/00"
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         label="Pricing"

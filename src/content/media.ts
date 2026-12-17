@@ -38,3 +38,27 @@ export const videos = {
   cityNight: { src: "/media/hero-city-night.mp4", poster: "/media/hero-city-night-poster.jpg", width: 1920, height: 1080, label: "Aerial view of a city at night", source: "https://www.pexels.com/video/27099636/" },
   engineerCode: { src: "/media/engineer-code.mp4", poster: "/media/engineer-code-poster.jpg", width: 1920, height: 1080, label: "Hands typing code on a laptop in a dark room", source: "https://www.pexels.com/video/13522186/" },
 } satisfies Record<string, Video>;
+
+/** Photo used for each service across the site. */
+export const servicePhoto: Record<string, Photo> = {
+  "ai-automation": photos.dashboardScreens,
+  "ai-agents": photos.serverRack,
+  "document-intelligence": photos.cardCatalog,
+  "custom-ai-development": photos.codeDarkLaptop,
+};
+
+/** Photo used for each industry across the site. */
+export const industryPhoto: Record<string, Photo> = {
+  "business-operations": photos.cityRiverDusk,
+  "professional-services": photos.officeGlassCorridor,
+  startups: photos.teamDeskOverhead,
+  "digital-agencies": photos.agencyDesk,
+  "real-estate": photos.modernHouseDusk,
+};
+
+/** Photo used for each product page. */
+export const productPhoto: Record<string, Photo> = {
+  "vyron-ops": photos.dashboardScreens,
+  insightdocs: photos.documentPages,
+  pdfora: photos.signingDocuments,
+};

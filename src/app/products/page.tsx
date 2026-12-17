@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos } from "@/content/media";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -27,6 +28,7 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero
+        image={photos.circuitGlass}
         index="P/00"
         crumbs={[{ name: "Products", path: "/products" }]}
         label="VYRON Products"

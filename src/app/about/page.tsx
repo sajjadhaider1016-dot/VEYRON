@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos } from "@/content/media";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -35,6 +36,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        image={photos.facadeNight}
         index="C/00"
         crumbs={[{ name: "About", path: "/about" }]}
         label="About VYRON"

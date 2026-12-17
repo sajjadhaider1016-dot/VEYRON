@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { industryPhoto } from "@/content/media";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
@@ -26,6 +27,7 @@ export function IndustryPage({ c }: { c: IndustryPageContent }) {
   return (
     <>
       <PageHero
+        image={industryPhoto[c.crumb.path.split("/").pop() ?? ""]}
         crumbs={[{ name: "Industries", path: "/industries" }, c.crumb]}
         index="I/01"
         label={c.label}

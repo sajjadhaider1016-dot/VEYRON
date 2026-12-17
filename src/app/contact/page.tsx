@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { photos } from "@/content/media";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { site } from "@/content/site";
@@ -20,7 +22,11 @@ const next = [
 export default function ContactPage() {
   return (
     <section className="relative isolate overflow-hidden pb-28 pt-28 md:pt-32">
-      <div aria-hidden className="absolute -left-60 top-0 -z-10 h-[50rem] w-[50rem] bg-[radial-gradient(circle,rgba(57,123,255,0.12),transparent_65%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] overflow-hidden">
+        <Image src={photos.darkDesk.src} alt="" fill priority sizes="100vw" className="object-cover opacity-45" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(3,5,10,0.95),rgba(3,5,10,0.7)_50%,rgba(3,5,10,0.85))]" />
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-ink to-transparent" />
+      </div>
       <div className="container-x">
         <div className="flex items-center justify-between gap-6 border-b hairline pb-5">
           <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
