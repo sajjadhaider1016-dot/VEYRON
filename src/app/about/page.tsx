@@ -135,7 +135,7 @@ export default function AboutPage() {
             <li key={v.title} className={`grid grid-cols-[3rem_1fr] gap-4 border-b hairline py-8 ${i % 2 === 0 ? "md:border-r md:pr-10" : "md:pl-10"}`}>
               <span className="font-mono text-xs text-cyan">{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <h3 className="flex items-center gap-3 font-display text-xl font-semibold tracking-tight text-fg [font-stretch:108%] md:text-2xl">
+                <h3 className="flex items-center gap-3 font-display text-xl font-normal tracking-[-0.03em] text-fg md:text-2xl">
                   <Icon name={v.icon} className="h-5 w-5 text-cyan" />
                   {v.title}
                 </h3>

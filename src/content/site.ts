@@ -11,9 +11,9 @@ const rawUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:300
 export const site = {
   name: "VYRON",
   legalName: "VYRON",
-  tagline: "Intelligence engineered into the way business works.",
+  tagline: "AI Systems That Move Business Forward.",
   statement:
-    "We build AI-powered products, intelligent agents and custom automation systems that help businesses simplify complex operations.",
+    "We engineer intelligent products, autonomous agents and business automation systems for businesses ready to work smarter.",
   description:
     "VYRON is a founder-led AI technology company building intelligent products, autonomous agents, and business automation systems.",
   url: rawUrl.replace(/\/+$/, ""),
@@ -39,7 +39,7 @@ export const primaryNav: NavItem[] = [
   { label: "Products", href: "/products" },
   { label: "Industries", href: "/industries" },
   { label: "Work", href: "/work" },
-  { label: "Insights", href: "/insights" },
+  { label: "Research", href: "/insights" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -67,9 +67,9 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
   {
     title: "Industries",
     links: [
-      { label: "Real estate", href: "/industries/real-estate" },
       { label: "Professional services", href: "/industries/professional-services" },
       { label: "Startups", href: "/industries/startups" },
+      { label: "Real estate", href: "/industries/real-estate" },
       { label: "All industries", href: "/industries" },
     ],
   },
@@ -78,7 +78,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Work", href: "/work" },
-      { label: "Insights", href: "/insights" },
+      { label: "Research", href: "/insights" },
       { label: "Contact", href: "/contact" },
     ],
   },

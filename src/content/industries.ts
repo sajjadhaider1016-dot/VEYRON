@@ -15,22 +15,22 @@ export type Industry = {
 /** Industries shown on the homepage and the /industries overview. */
 export const industries: Industry[] = [
   {
-    key: "real-estate",
-    name: "Real estate",
-    icon: "building",
+    key: "business-operations",
+    name: "Business operations",
+    icon: "gauge",
     summary:
-      "Listings, offering memoranda, rent rolls and broker emails arrive in every format. AI can turn them into comparable records and first-pass investment figures.",
+      "Operations managers own the processes everyone else depends on. Reliable automation with audit trails reduces manual work without losing control.",
     applications: [
-      "Extract listing details and financials from emails and PDFs",
-      "Calculate NOI, cap rate and cash flow with stated assumptions",
-      "Prepare consistent deal summaries for review",
-      "Track inquiries and follow-ups",
+      "Email and document intake into structured systems",
+      "Scheduled reporting and exception alerts",
+      "Approval workflows with clear activity history",
+      "Process documentation assistants for staff",
     ],
     problem:
-      "Deal information arrives as emails, PDFs and spreadsheets in every format, and analysts re-type it before they can compare anything.",
+      "Processes depend on shared inboxes, manual hand-offs and reports built by hand, with no clear audit trail.",
     solution:
-      "Extract listing and financial details with their sources, calculate NOI and cap rate in code, and prepare deal summaries for review.",
-    href: "/industries/real-estate",
+      "Email and document intake into structured systems, approval steps and scheduled reporting with full activity history.",
+    href: "/industries/professional-services",
   },
   {
     key: "professional-services",
@@ -48,24 +48,6 @@ export const industries: Industry[] = [
       "Experts spend hours on intake, document review and report assembly around the work clients actually pay for.",
     solution:
       "Structured client intake, document search with citations and recurring reports drafted from data, all reviewed by a professional.",
-    href: "/industries/professional-services",
-  },
-  {
-    key: "digital-agencies",
-    name: "Digital agencies",
-    icon: "agency",
-    summary:
-      "Agencies juggle briefs, feedback, reporting and research across many clients. Agents and automations can handle the preparation and assembly.",
-    applications: [
-      "Turning client briefs and feedback into structured tasks",
-      "Automated performance reports with human sign-off",
-      "Research briefs on markets and competitors",
-      "Delivering AI features to their own clients with a technical partner",
-    ],
-    problem:
-      "Briefs, feedback, research and reporting across many clients pull senior people into assembly work.",
-    solution:
-      "Agents that prepare briefs and research with sources, and automations that assemble client reports for sign-off.",
     href: "/industries/professional-services",
   },
   {
@@ -87,21 +69,39 @@ export const industries: Industry[] = [
     href: "/industries/startups",
   },
   {
-    key: "business-operations",
-    name: "Business operations",
-    icon: "gauge",
+    key: "digital-agencies",
+    name: "Digital agencies",
+    icon: "agency",
     summary:
-      "Operations managers own the processes everyone else depends on. Reliable automation with audit trails reduces manual work without losing control.",
+      "Agencies juggle briefs, feedback, reporting and research across many clients. Agents and automations can handle the preparation and assembly.",
     applications: [
-      "Email and document intake into structured systems",
-      "Scheduled reporting and exception alerts",
-      "Approval workflows with clear activity history",
-      "Process documentation assistants for staff",
+      "Turning client briefs and feedback into structured tasks",
+      "Automated performance reports with human sign-off",
+      "Research briefs on markets and competitors",
+      "Delivering AI features to their own clients with a technical partner",
     ],
     problem:
-      "Processes depend on shared inboxes, manual hand-offs and reports built by hand, with no clear audit trail.",
+      "Briefs, feedback, research and reporting across many clients pull senior people into assembly work.",
     solution:
-      "Email and document intake into structured systems, approval steps and scheduled reporting with full activity history.",
+      "Agents that prepare briefs and research with sources, and automations that assemble client reports for sign-off.",
     href: "/industries/professional-services",
+  },
+  {
+    key: "real-estate",
+    name: "Real estate",
+    icon: "building",
+    summary:
+      "Listings, offering memoranda, rent rolls and broker emails arrive in every format. AI can turn them into comparable records and first-pass investment figures.",
+    applications: [
+      "Extract listing details and financials from emails and PDFs",
+      "Calculate NOI, cap rate and cash flow with stated assumptions",
+      "Prepare consistent deal summaries for review",
+      "Track inquiries and follow-ups",
+    ],
+    problem:
+      "Deal information arrives as emails, PDFs and spreadsheets in every format, and analysts re-type it before they can compare anything.",
+    solution:
+      "Extract listing and financial details with their sources, calculate NOI and cap rate in code, and prepare deal summaries for review.",
+    href: "/industries/real-estate",
   },
 ];

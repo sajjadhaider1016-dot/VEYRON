@@ -41,7 +41,7 @@ export default function ContactPage() {
                   <li key={n.title} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b hairline py-5">
                     <span className="font-mono text-xs text-cyan">0{i + 1}</span>
                     <span>
-                      <span className="block font-display font-semibold tracking-tight text-fg [font-stretch:108%]">{n.title}</span>
+                      <span className="block font-display font-normal tracking-[-0.03em] text-fg">{n.title}</span>
                       <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{n.body}</span>
                     </span>
                   </li>

@@ -94,7 +94,7 @@ export default function SolutionsPage() {
         <ul className="mt-14 grid border-l border-t hairline sm:grid-cols-2 lg:grid-cols-4">
           {additionalOfferings.map((o) => (
             <li key={o.name} className="border-b border-r hairline p-6">
-              <h3 className="font-display text-lg font-semibold tracking-tight text-fg [font-stretch:108%]">{o.name}</h3>
+              <h3 className="font-display text-lg font-normal tracking-[-0.03em] text-fg">{o.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{o.body}</p>
               <Link href={`/solutions/${o.service}`} className="label mt-5 inline-block text-dim hover:text-cyan">
                 {services.find((s) => s.slug === o.service)?.name} →
@@ -102,7 +102,7 @@ export default function SolutionsPage() {
             </li>
           ))}
           <li className="border-b border-r hairline bg-ink-2 p-6">
-            <h3 className="font-display text-lg font-semibold tracking-tight text-fg [font-stretch:108%]">Not sure where to start?</h3>
+            <h3 className="font-display text-lg font-normal tracking-[-0.03em] text-fg">Not sure where to start?</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">Book a free discovery call and we will point to the simplest useful first step.</p>
             <Link href="/contact?call=1" className="label mt-5 inline-block text-cyan">
               Request a call →

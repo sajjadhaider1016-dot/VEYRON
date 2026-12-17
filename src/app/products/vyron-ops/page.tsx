@@ -201,7 +201,7 @@ export default function VyronOpsPage() {
             ["Team dashboard", "Shared queues, history and exports", "Planned"],
           ].map(([t, d, s]) => (
             <li key={t} className="grid grid-cols-[1fr_auto] items-center gap-4 border-b hairline py-5 md:grid-cols-[1fr_1.4fr_auto] md:py-6">
-              <span className="font-display text-lg font-semibold tracking-tight text-fg [font-stretch:108%] md:text-xl">{t}</span>
+              <span className="font-display text-lg font-normal tracking-[-0.03em] text-fg md:text-xl">{t}</span>
               <span className="order-3 col-span-2 text-sm text-muted md:order-none md:col-span-1">{d}</span>
               <span
                 className={`label shrink-0 border px-2.5 py-1 ${

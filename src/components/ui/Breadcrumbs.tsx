@@ -9,7 +9,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   const all = [{ name: "Home", path: "/" }, ...items];
   return (
     <>
-      <nav aria-label="Breadcrumb" className="eyebrow">
+      <nav aria-label="Breadcrumb" className="text-[0.8rem] text-dim">
         <ol className="flex flex-wrap items-center gap-2">
           {all.map((c, i) => {
             const last = i === all.length - 1;

@@ -61,7 +61,7 @@ export function IndustryPage({ c }: { c: IndustryPageContent }) {
         <div className="mt-16 grid border-t hairline md:grid-cols-2">
           {c.applications.map((a, i) => (
             <div key={a.title} className={`border-b hairline py-10 ${i % 2 === 0 ? "md:border-r md:pr-12" : "md:pl-12"}`}>
-              <h3 className="flex items-center gap-4 font-display text-2xl font-semibold tracking-tight text-fg [font-stretch:108%]">
+              <h3 className="flex items-center gap-4 font-display text-2xl font-normal tracking-[-0.03em] text-fg">
                 <Icon name={a.icon} className="h-6 w-6 shrink-0 text-cyan" />
                 {a.title}
               </h3>

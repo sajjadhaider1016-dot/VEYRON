@@ -10,7 +10,7 @@ export function ArticleCard({ article, index }: { article: Article; index?: numb
         <span className="text-cyan/90">{article.category}</span>
         {index !== undefined && <span>0{index + 1}</span>}
       </div>
-      <h3 className="mt-5 font-display text-2xl font-semibold leading-snug tracking-tight text-fg [font-stretch:106%]">
+      <h3 className="mt-5 font-display text-2xl font-normal leading-snug tracking-tight text-fg">
         <Link href={`/insights/${article.slug}`} className="after:absolute after:inset-0">
           {article.title}
         </Link>

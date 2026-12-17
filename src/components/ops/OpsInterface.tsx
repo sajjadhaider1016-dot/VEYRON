@@ -129,7 +129,7 @@ export function OpsInterface({ className = "" }: { className?: string }) {
             ].map(([k, v], i) => (
               <div key={k} className={`px-4 py-3 ${i ? "border-l border-line" : ""}`}>
                 <p className="label text-[0.58rem] text-dim">{k}</p>
-                <p className="mt-1 font-display text-lg font-semibold text-fg [font-stretch:110%]">{v}</p>
+                <p className="mt-1 font-display text-lg font-normal text-fg">{v}</p>
               </div>
             ))}
           </div>

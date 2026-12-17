@@ -98,7 +98,7 @@ export default function PricingPage() {
         <ul className="mt-14 border-t hairline md:hidden">
           {services.map((s) => (
             <li key={s.slug} className="border-b hairline py-6">
-              <a href={`/solutions/${s.slug}`} className="font-display text-xl font-semibold text-fg [font-stretch:108%]">
+              <a href={`/solutions/${s.slug}`} className="font-display text-xl font-normal text-fg">
                 {s.name}
               </a>
               <dl className="mt-3 space-y-2 text-sm">
@@ -131,7 +131,7 @@ export default function PricingPage() {
             <tbody>
               {services.map((s) => (
                 <tr key={s.slug} className="border-t hairline align-top">
-                  <th scope="row" className="px-5 py-5 font-display text-base font-semibold text-fg [font-stretch:108%]">
+                  <th scope="row" className="px-5 py-5 font-display text-base font-normal text-fg">
                     <a href={`/solutions/${s.slug}`} className="hover:text-cyan">
                       {s.name}
                     </a>

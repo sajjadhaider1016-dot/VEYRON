@@ -50,7 +50,7 @@ async function Board({ searchParams }: { searchParams: Promise<{ status?: string
                 <p className="font-mono text-xs text-dim">
                   {fmt.format(new Date(l.created_at))} UTC · {l.id.slice(0, 8).toUpperCase()}
                 </p>
-                <h2 className="mt-2 font-display text-xl font-semibold text-fg">{l.name}</h2>
+                <h2 className="mt-2 font-display text-xl font-normal text-fg">{l.name}</h2>
                 <p className="text-muted">{l.company}</p>
                 <p className="mt-2 text-sm">
                   <a href={`mailto:${l.email}`} className="text-cyan underline-offset-4 hover:underline">

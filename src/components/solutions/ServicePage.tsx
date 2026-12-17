@@ -82,7 +82,7 @@ export function ServicePage({ service }: { service: Service }) {
             {service.problem.points.map((p, i) => (
               <li key={p} className="grid grid-cols-[3rem_1fr] gap-4 border-b hairline py-6">
                 <span className="font-mono text-xs text-bad/80">0{i + 1}</span>
-                <span className="font-display text-lg leading-snug tracking-tight text-fg/90 [font-stretch:105%] md:text-xl">{p}</span>
+                <span className="font-display text-lg leading-snug tracking-tight text-fg/90 md:text-xl">{p}</span>
               </li>
             ))}
           </ul>
@@ -134,7 +134,7 @@ export function ServicePage({ service }: { service: Service }) {
                 </span>
                 <span className="flex items-center gap-4 md:col-span-4">
                   <Icon name={f.icon} className="h-5 w-5 shrink-0 text-cyan" />
-                  <h3 className="font-display text-xl font-semibold tracking-tight text-fg [font-stretch:108%]">{f.title}</h3>
+                  <h3 className="font-display text-xl font-normal tracking-[-0.03em] text-fg">{f.title}</h3>
                 </span>
                 <p className="leading-relaxed text-muted md:col-span-5">{f.body}</p>
                 <span className="md:col-span-2 md:text-right">

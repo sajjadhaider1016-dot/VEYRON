@@ -37,7 +37,7 @@ export function Mark({ className, variant = "color", title }: MarkProps) {
         cx={MARK_NODE.cx}
         cy={MARK_NODE.cy}
         r={MARK_NODE.r}
-        fill={variant === "color" ? "#53D7F2" : "currentColor"}
+        fill={variant === "color" ? "#6FB8FF" : "currentColor"}
       />
     </svg>
   );
@@ -47,8 +47,8 @@ export function Mark({ className, variant = "color", title }: MarkProps) {
 export function Logo({ className = "", variant = "color" }: { className?: string; variant?: "color" | "mono" }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <Mark className="h-7 w-7 shrink-0" variant={variant} />
-      <span className="font-display text-[0.95rem] font-bold tracking-[0.3em] text-fg [font-stretch:125%]">VYRON</span>
+      <Mark className="h-6 w-6 shrink-0 drop-shadow-[0_0_10px_rgba(47,107,255,0.55)]" variant={variant} />
+      <span className="font-display text-[0.92rem] font-medium tracking-[0.42em] text-fg">VYRON</span>
     </span>
   );
 }

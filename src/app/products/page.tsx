@@ -37,7 +37,7 @@ export default function ProductsPage() {
               {products.map((p) => (
                 <li key={p.slug} className="grid grid-cols-[auto_1fr_auto] items-center gap-4 border-t hairline pt-3">
                   <span className={`h-2 w-2 ${p.status === "Interactive demo" ? "animate-[pulse-dot_1.6s_ease-in-out_infinite] bg-cyan" : p.status === "In development" ? "bg-blue" : "bg-steel"}`} aria-hidden />
-                  <span className="font-display text-lg font-semibold tracking-tight text-fg [font-stretch:110%]">{p.name}</span>
+                  <span className="font-display text-lg font-normal tracking-[-0.03em] text-fg">{p.name}</span>
                   <span className="label text-dim">{p.status}</span>
                 </li>
               ))}

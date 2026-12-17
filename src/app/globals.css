@@ -1,30 +1,33 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   VYRON design tokens
+   VYRON design tokens · v3 "Architectural Engine"
+   Night-architecture palette: blue-black space, machined silver, electric-blue light.
    --------------------------------------------------------------------------- */
 @theme {
-  --color-ink: #050608;
-  --color-ink-2: #0a0c10;
-  --color-ink-3: #13161c;
-  --color-line: rgb(201 206 216 / 0.11);
-  --color-line-strong: rgb(201 206 216 / 0.24);
-  --color-blue: #397bff;
-  --color-blue-soft: #6d9dff;
-  --color-cyan: #53d7f2;
-  --color-fg: #f3f4f6;
-  --color-silver: #c9ced8;
-  --color-steel: #5b6270;
-  --color-muted: #a1a7b3;
-  --color-dim: #80868f;
-  --color-ok: #4ade9b;
+  --color-ink: #03050a;
+  --color-ink-2: #070b13;
+  --color-ink-3: #0d1320;
+  --color-line: rgb(148 170 214 / 0.13);
+  --color-line-strong: rgb(178 196 232 / 0.26);
+  --color-blue: #2f6bff;
+  --color-blue-soft: #8fb3ff;
+  --color-cyan: #6fb8ff;
+  --color-volt: #3d7bff;
+  --color-ice: #cfe0ff;
+  --color-fg: #f5f7fb;
+  --color-silver: #c3cad8;
+  --color-steel: #586274;
+  --color-muted: #9aa4b6;
+  --color-dim: #7b8598;
+  --color-ok: #5ee0a8;
   --color-warn: #f5b84b;
-  --color-bad: #ff6b7d;
+  --color-bad: #ff7a8a;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-display: var(--font-archivo), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --breakpoint-xs: 26rem;
@@ -32,7 +35,8 @@
 
 :root {
   color-scheme: dark;
-  --nav-h: 4.5rem;
+  --nav-h: 5rem;
+  --chamfer: 18px;
 }
 
 html {
@@ -56,23 +60,45 @@ html {
 }
 
 body {
-  background: var(--color-ink);
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgb(47 107 255 / 0.10), transparent 60%),
+    var(--color-ink);
   color: var(--color-fg);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
+  font-feature-settings: "cv11", "ss03";
+  letter-spacing: -0.005em;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
+/* Architectural column guides: a faint 12-column structure behind every page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background-image: linear-gradient(to right, rgb(148 170 214 / 0.045) 1px, transparent 1px);
+  background-size: calc(min(100vw, 96rem) / 6) 100%;
+  background-position: center top;
+  mask-image: linear-gradient(to bottom, black, black 70%, transparent);
+}
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
 ::selection {
-  background: rgb(57 123 255 / 0.45);
+  background: rgb(47 107 255 / 0.55);
   color: #fff;
 }
 
 :focus-visible {
   outline: 2px solid var(--color-cyan);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -80,14 +106,14 @@ body {
    --------------------------------------------------------------------------- */
 @utility container-x {
   width: 100%;
-  max-width: 88rem;
+  max-width: 96rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 40rem) {
-    padding-inline: 2rem;
+    padding-inline: 2.25rem;
   }
   @media (width >= 80rem) {
-    padding-inline: 3rem;
+    padding-inline: 4rem;
   }
 }
 
@@ -97,32 +123,40 @@ body {
 
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
 
+/* Editorial display type: light weight, tight tracking, large scale. */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-stretch: 112%;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1;
   text-wrap: balance;
 }
 
-/* Ultra-wide, heavy wordmark-style type for hero/closing moments */
+/* Monumental type for hero and closing moments. */
 @utility mega {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 125%;
-  letter-spacing: -0.045em;
-  line-height: 0.82;
+  font-weight: 200;
+  letter-spacing: -0.065em;
+  line-height: 0.88;
 }
 
+/* Machined-metal text fill. */
 @utility silver {
-  background: linear-gradient(180deg, #ffffff 0%, #d9dde4 38%, #8c93a0 72%, #c9ced8 100%);
+  background: linear-gradient(172deg, #ffffff 0%, #dfe6f2 30%, #8f9bb2 58%, #e9eef8 78%, #9fb0cf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Electric light text fill. */
+@utility volt {
+  background: linear-gradient(100deg, #cfe0ff 0%, #6fb8ff 45%, #2f6bff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -130,8 +164,8 @@ body {
 
 @utility label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
@@ -139,7 +173,7 @@ body {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 @utility hairline {
@@ -147,24 +181,36 @@ body {
 }
 
 @utility glass {
-  background: linear-gradient(180deg, rgb(19 22 28 / 0.72), rgb(10 12 16 / 0.62));
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: linear-gradient(180deg, rgb(13 19 32 / 0.78), rgb(7 11 19 / 0.7));
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid var(--color-line);
 }
 
 @utility grid-bg {
   background-image:
-    linear-gradient(to right, rgb(201 206 216 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(201 206 216 / 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(to right, rgb(148 170 214 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 170 214 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 @utility text-gradient {
-  background: linear-gradient(100deg, #f3f4f6 10%, #c9ced8 45%, #6d9dff 80%, #53d7f2 100%);
+  background: linear-gradient(100deg, #f5f7fb 10%, #c3cad8 45%, #8fb3ff 80%, #6fb8ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Chamfered architectural panel: cut corners, metal edge, inner light. */
+@utility chamfer {
+  clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)));
+}
+
+/* Thin electric light beam used as a divider. */
+@utility beam {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(111 184 255 / 0.9) 30%, #ffffff 50%, rgb(111 184 255 / 0.9) 70%, transparent);
+  box-shadow: 0 0 24px 2px rgb(47 107 255 / 0.45);
 }
 
 /* Fine film grain over the whole site for atmosphere */
@@ -174,13 +220,13 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.035;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 /* Article typography */
 .prose-vyron {
-  color: #c4c8d0;
+  color: #c3cad8;
   font-size: 1.0625rem;
   line-height: 1.8;
 }
@@ -190,11 +236,10 @@ body {
 .prose-vyron h2 {
   color: var(--color-fg);
   font-family: var(--font-display);
-  font-stretch: 108%;
-  font-size: 1.65rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  font-weight: 500;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 400;
   margin-top: 2.4em;
   scroll-margin-top: 7rem;
 }
@@ -294,11 +339,54 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* Corner-tick frame used for technical panels */
-.ticks { position: relative; }
-.ticks::before, .ticks::after {
-  content: ""; position: absolute; width: 10px; height: 10px; pointer-events: none;
-  border-color: var(--color-silver); opacity: 0.55;
+/* Architectural frame (legacy class name "ticks"): chamfered corners, a
+   metal edge highlight and a blue light at the cut corner. */
+.ticks {
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)));
+  background-image: linear-gradient(160deg, rgb(195 202 216 / 0.07), transparent 38%);
 }
-.ticks::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
-.ticks::after { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+.ticks::before,
+.ticks::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--chamfer) * 1.4142);
+  height: 1.5px;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: rotate(45deg);
+  background: #6fb8ff;
+  box-shadow: 0 0 10px 1px rgb(47 107 255 / 0.9);
+}
+.ticks::before {
+  top: 0;
+  left: calc(100% - var(--chamfer));
+}
+.ticks::after {
+  top: calc(100% - var(--chamfer));
+  left: 0;
+}
+
+/* Section numeral used by SectionHeader */
+.numeral {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--color-cyan);
+}
+
+@keyframes beam-travel {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+@keyframes rise {
+  0% { transform: translateY(100%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(-100%); opacity: 0; }
+}
+
+@keyframes fade-zoom {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}

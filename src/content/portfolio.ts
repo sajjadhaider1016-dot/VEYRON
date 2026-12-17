@@ -21,6 +21,8 @@ export type WorkItem = {
   stack: string[];
   links: { label: string; href: string }[];
   note?: string;
+  /** Real screenshot from the project's own repository, optimised into /public/work. */
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 export const work: WorkItem[] = [
@@ -89,6 +91,12 @@ export const work: WorkItem[] = [
     stack: ["Python", "SciPy / HiGHS", "Web application"],
     links: [{ label: "Live demo", href: "https://optistock-ai-pearl.vercel.app" }],
     note: "Results come from simulation on public data under stated assumptions. They are not observed customer savings.",
+    image: {
+      src: "/work/optistock-dashboard.webp",
+      alt: "OptiStock AI dashboard showing inventory at a glance on public historical retail data, marked DEMO",
+      width: 1440,
+      height: 900,
+    },
   },
   {
     slug: "bzu-ai-assistant",
@@ -100,6 +108,42 @@ export const work: WorkItem[] = [
     problem: "Students need quick answers from scattered university documents.",
     built: ["Chat assistant with knowledge search over PDFs", "Image generation through a hosted model", "Simple account system"],
     stack: ["Node.js / Express", "Prisma", "Hosted LLM API"],
+    links: [],
+  },
+  {
+    slug: "researchpilot-ai",
+    name: "ResearchPilot AI",
+    kind: "Experimental project",
+    status: "Experimental",
+    year: "2026",
+    summary: "A provider-neutral research agent that turns research material into structured findings, evidence, limitations and open questions.",
+    problem: "Reading research material and separating findings from limitations takes time and is easy to do inconsistently.",
+    built: ["Structured JSON output for findings, evidence and limitations", "Provider-neutral model interface with an offline validation mode", "Input validation before any model call"],
+    stack: ["Python", "Flask", "Hosted LLM API"],
+    links: [],
+  },
+  {
+    slug: "contentpilot-ai",
+    name: "ContentPilot AI",
+    kind: "Experimental project",
+    status: "Experimental",
+    year: "2026",
+    summary: "A content assistant that turns a brief into platform-specific drafts in English, Urdu and Roman Urdu, with JSON-validated responses.",
+    problem: "Small teams rewrite the same message for every platform, audience and language by hand.",
+    built: ["Platform, audience and tone controls", "Multiple variants per brief", "Validated structured responses from the model"],
+    stack: ["Python", "Flask", "Hosted LLM API"],
+    links: [],
+  },
+  {
+    slug: "studybuddy",
+    name: "StudyBuddy",
+    kind: "Experimental project",
+    status: "Experimental",
+    year: "2026",
+    summary: "Turns notes and PDFs into source-grounded flashcards, then schedules reviews with an SM-2-style spaced-repetition algorithm.",
+    problem: "Students spend more time making flashcards than studying them.",
+    built: ["Server-side flashcard generation with structured output", "Review and edit before saving", "Spaced-repetition scheduling and study analytics from stored data"],
+    stack: ["Next.js", "TypeScript", "Hosted LLM API"],
     links: [],
   },
 ];

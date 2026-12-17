@@ -23,7 +23,7 @@ export function SystemDiagram() {
           <span className="label absolute -top-2.5 left-2.5 bg-ink-2 px-1.5 text-[0.55rem] text-blue-soft">VYRON system</span>
           {layers.map((l) => (
             <div key={l.k} className="flex-1 border hairline bg-ink/70 px-2.5 py-2">
-              <p className="font-display text-sm font-semibold text-fg [font-stretch:110%]">{l.k}</p>
+              <p className="font-display text-sm font-normal text-fg">{l.k}</p>
               <p className="mt-0.5 font-mono text-[0.58rem] uppercase tracking-wider text-dim">{l.v}</p>
             </div>
           ))}
