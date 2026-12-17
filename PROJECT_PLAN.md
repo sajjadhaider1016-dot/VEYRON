@@ -31,16 +31,16 @@
 7. Additional advanced features
 
 ## Milestones
-- [ ] M1 Foundation: tokens, fonts, layout, nav, footer, brand mark
-- [ ] M2 Homepage + 3D intelligence core
-- [ ] M3 Solutions, products, industries, about, legal
-- [ ] M4 VYRON Ops demo
-- [ ] M5 Contact backend
-- [ ] M6 Research system + articles
-- [ ] M7 SEO, OG image, sitemap, 404/error states
-- [ ] M8 Business documents
-- [ ] M9 QA: lint, typecheck, tests, build, route + viewport checks
-- [ ] M10 README, final report
+- [x] M1 Foundation: tokens, fonts, layout, nav, footer, brand mark
+- [x] M2 Homepage + 3D intelligence core
+- [x] M3 Solutions, products, industries, about, legal
+- [x] M4 VYRON Ops demo
+- [x] M5 Contact backend
+- [x] M6 Research system + articles
+- [x] M7 SEO, OG image, sitemap, 404/error states
+- [x] M8 Business documents
+- [x] M9 QA: lint, typecheck, tests, build, route + viewport checks
+- [x] M10 README, final report
 
 ## Out of scope for this sprint (documented in ROADMAP)
 Customer accounts, auth, billing, team accounts, live email provider connectors, background job queue. The code leaves clear seams for each (see README "Extending").
