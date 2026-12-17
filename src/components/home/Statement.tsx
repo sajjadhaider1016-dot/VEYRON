@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 
-/** Each entry is one word; `a` marks the words set in the serif accent. */
+/** Each entry is one word; `a` marks the words set in cobalt. */
 const WORDS: { w: string; a?: boolean }[] = [
   { w: "Most" }, { w: "businesses" }, { w: "don't" }, { w: "need" }, { w: "more" }, { w: "software." },
   { w: "They" }, { w: "need" }, { w: "systems" }, { w: "that" },
@@ -17,14 +17,14 @@ function Word({ word, accent, range, progress }: { word: string; accent?: boolea
   return (
     <motion.span
       style={{ opacity, filter: blur }}
-      className={`inline-block pr-[0.24em] ${accent ? "font-serif italic font-normal tracking-[-0.01em] text-blue-soft" : ""}`}
+      className={`inline-block pr-[0.24em] ${accent ? "text-blue" : ""}`}
     >
       {word}
     </motion.span>
   );
 }
 
-/** Section 2: an oversized positioning statement that resolves word by word, set against a light horizon. */
+/** an oversized positioning statement that resolves word by word, beside a progress rule. */
 export function Statement() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -33,21 +33,19 @@ export function Statement() {
 
   return (
     <section id="statement" aria-labelledby="statement-title" className="relative isolate overflow-hidden py-32 md:py-48">
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-blue/60 to-transparent" />
-      <div aria-hidden className="absolute left-1/2 top-0 -z-10 h-[34rem] w-[70rem] -translate-x-1/2 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(61,123,255,0.18),transparent_70%)]" />
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-2">
-            <p className="flex items-center gap-3 text-[0.8rem] text-dim">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
+            <p className="label flex items-center gap-3 border-t border-fg pt-4 text-muted">
+              <span className="text-blue">01</span>
               Positioning
             </p>
             <div aria-hidden className="relative mt-8 hidden h-64 w-px bg-line lg:block">
-              <motion.span style={reduce ? { height: "100%" } : { height: beam }} className="absolute left-0 top-0 w-px bg-gradient-to-b from-cyan to-volt shadow-[0_0_12px_#6fb8ff]" />
+              <motion.span style={reduce ? { height: "100%" } : { height: beam }} className="absolute left-0 top-0 w-px bg-blue" />
             </div>
           </div>
           <div ref={ref} className="lg:col-span-10">
-            <h2 id="statement-title" className="font-display text-[clamp(2.3rem,6.2vw,6.8rem)] font-light leading-[1.02] tracking-[-0.045em] text-fg">
+            <h2 id="statement-title" className="font-display text-[clamp(2.3rem,5.8vw,6.4rem)] font-medium leading-[1.0] tracking-[-0.04em] text-fg">
               {reduce
                 ? WORDS.map((x) => x.w).join(" ")
                 : WORDS.map((x, i) => (

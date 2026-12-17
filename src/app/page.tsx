@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { Statement } from "@/components/home/Statement";
 import { Divisions } from "@/components/home/Divisions";
-import { Capabilities } from "@/components/home/Capabilities";
 import { OpsShowcase } from "@/components/home/OpsShowcase";
 import { IndustriesEditorial } from "@/components/home/IndustriesEditorial";
 import { Engineering } from "@/components/home/Engineering";
@@ -23,7 +22,6 @@ export default function HomePage() {
     <>
       <Hero />
       <Statement />
-      <Capabilities />
       <OpsShowcase />
       <Divisions />
       <IndustriesEditorial />

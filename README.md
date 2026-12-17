@@ -18,7 +18,7 @@ Company website and first-product demonstration for **VYRON**, a founder-led AI 
 | Framework | Next.js 16.5 (App Router, Turbopack, Cache Components / PPR), React 19, TypeScript (strict) |
 | Styling | Tailwind CSS 4 with design tokens in `src/app/globals.css` |
 | Motion | `motion` (Framer Motion) with `MotionConfig reducedMotion="user"`; `lenis` smooth scrolling (disabled for reduced motion and touch) |
-| Media | Self-hosted stock photography (Unsplash licence) and video (Pexels licence) in `public/media/`, registered in `src/content/media.ts`, credited in [`MEDIA_CREDITS.md`](MEDIA_CREDITS.md). Photos are served through `next/image` (AVIF/WebP); videos are muted H.264 loops with posters |
+| Media | No stock media. The homepage is a real-time 3D world (`three` + `@react-three/fiber`, `src/components/world/`); inner pages use still renders of the same scene from `public/world/`, registered in `src/content/world.ts` |
 | Validation | `zod` (shared by browser and server) |
 | Database | PostgreSQL via `postgres` (porsager) — optional |
 | Email | Resend REST API via `fetch` — optional, no SDK |
@@ -177,14 +177,16 @@ Known limitation: the rate limiter is in-memory per server instance. For strict 
 ## Accessibility & performance
 
 Skip link, visible focus rings, keyboard-operable menu (Esc to close), WAI-ARIA tabs with arrow keys, native `<details>` FAQ, labelled form fields with linked error messages, `aria-live` status messages, reduced-motion support (CSS + motion + poster-only video), text contrast ≥ 4.5:1 for body and metadata colours.
-There is no WebGL. Background films are 1.7 MB or less, start from a poster image (no layout shift), play only while visible and the tab is active, and never play for reduced-motion or Save-Data users. Photos are resized to 2000 px masters and served responsively as AVIF/WebP. `/media/*` is cached for 30 days.
+The 3D world loads only on the homepage, in its own client chunk, after first paint. It renders only while on screen and the tab is visible, uses lower resolution and no shadows on small or low-core devices, and falls back to a still image (`/world/overview.jpg`) when WebGL is unavailable or the scene fails. Reduced-motion users get a still camera with no smoothing. Renders in `/world/*` are cached for 30 days and served as AVIF/WebP through `next/image`.
 
-## Design system (v4)
+## Design system (v5: editorial engineering)
 
-- **Palette:** ink `#03050a` / `#070b13` / `#0d1320`, electric blue `#3d7bff` with `#8fb3ff` and `#6fb8ff` accents, white type, silver `#c3cad8`.
-- **Type:** light (200–300) Inter Tight display with tight tracking, Instrument Serif italic for one accent phrase per heading, JetBrains Mono for small indices.
-- **Components:** pill buttons with an arrow chip, a floating capsule nav, photo-backed page heroes (`PageHero image=`), tabbed spec sheets, chamfered stage panels.
-- **Imagery rules:** stock media only shows places, objects and screens; never people presented as VYRON staff, clients or an office. Add new files to `src/content/media.ts` and `MEDIA_CREDITS.md`.
+- **Palette:** paper `#f3f1ec` / `#ebe8e1` / `#e1ddd4`, ink `#121210`, one accent: cobalt `#2340ff`. Hairlines are ink at 12% and 24%. Dark plates (footer, Ops showcase, CTA band) use the `.theme-dark` class, which swaps the same tokens.
+- **Type:** Instrument Sans (500) display with tight tracking, Inter for text, JetBrains Mono for labels and indices. No gradient text, no serif italics.
+- **Grid:** 12 columns in a 92rem container. Section labels sit on a full-weight rule with a cobalt index number.
+- **Components:** square-cornered buttons whose fill rises from the bottom on hover, a full-width bar nav with underline-draw links, world-still page headers (`PageHero view=`), tabbed spec sheets, ruled FAQ.
+- **Motion:** Lenis smooth scroll, a scroll-driven camera journey on the homepage (`scrollState.world`), word-by-word statement reveal, masked hero copy, plate reveals and an ink-curtain page transition (`src/app/template.tsx`, skipped on first load and for reduced motion).
+- **World:** `src/components/world/WorldScene.tsx` defines the city, the four districts (agents, automation, documents, custom AI), the camera path and chapter stops. To refresh the stills in `public/world/`, screenshot the homepage canvas with `window.__vyronWorldT` set to 0, 0.22, 0.44, 0.66, 0.88 and 1.
 
 ## Deployment
 

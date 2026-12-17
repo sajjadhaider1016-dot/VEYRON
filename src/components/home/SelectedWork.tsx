@@ -3,7 +3,7 @@ import Link from "next/link";
 import { work } from "@/content/portfolio";
 
 /**
- * Section 7: verified selected projects as an asymmetric mosaic. The lead
+ * verified selected projects as an asymmetric mosaic. The lead
  * tile carries a real screenshot from the project's own repository. Every
  * tile is labelled by kind. No client work is claimed.
  */
@@ -15,12 +15,12 @@ export function SelectedWork() {
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="flex items-center gap-3 text-[0.8rem] text-dim">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
+            <p className="label flex items-center gap-3 border-t border-fg pt-4 text-muted">
+              <span className="text-blue">05</span>
               Selected projects
             </p>
-            <h2 id="work-title" className="mt-6 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-light leading-[1] tracking-[-0.045em] text-fg">
-              Built, not <span className="font-serif italic font-normal text-blue-soft">just described.</span>
+            <h2 id="work-title" className="mt-6 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-fg">
+              Built, not <span className="text-blue">just described.</span>
             </h2>
           </div>
           <div className="lg:col-span-4">
@@ -30,7 +30,7 @@ export function SelectedWork() {
             </p>
             <Link href="/work" className="group mt-5 inline-flex items-center gap-2 text-[0.9rem] text-fg">
               All work
-              <span aria-hidden className="text-cyan transition-transform duration-500 group-hover:translate-x-1">→</span>
+              <span aria-hidden className="text-blue transition-transform duration-500 group-hover:translate-x-1">→</span>
             </Link>
           </div>
         </div>
@@ -39,7 +39,7 @@ export function SelectedWork() {
           {/* Lead tile with a real screenshot */}
           <Link
             href={`/work#${lead.slug}`}
-            className="group relative overflow-hidden rounded-[2rem] border border-line bg-ink-2 lg:col-span-8 lg:row-span-2"
+            className="group relative overflow-hidden rounded-[3px] border border-line bg-ink-2 lg:col-span-8 lg:row-span-2"
           >
             <div className="relative aspect-[16/10] overflow-hidden">
               <Image
@@ -54,10 +54,10 @@ export function SelectedWork() {
             </div>
             <div className="absolute inset-x-0 bottom-0 p-7 md:p-10">
               <div className="flex flex-wrap gap-2 text-[0.75rem]">
-                <span className="rounded-full bg-volt/20 px-3 py-1 text-blue-soft ring-1 ring-inset ring-volt/40">{lead.kind}</span>
-                <span className="rounded-full bg-ink/70 px-3 py-1 text-silver ring-1 ring-inset ring-line">{lead.status}</span>
+                <span className="label rounded-[2px] border border-blue/50 px-2.5 py-1 text-blue">{lead.kind}</span>
+                <span className="label rounded-[2px] border border-line-strong bg-ink px-2.5 py-1 text-fg">{lead.status}</span>
               </div>
-              <h3 className="mt-5 font-display text-[clamp(2rem,4vw,3.4rem)] font-light tracking-[-0.045em] text-fg">{lead.name}</h3>
+              <h3 className="mt-5 font-display text-[clamp(2rem,4vw,3.4rem)] font-medium tracking-[-0.04em] text-fg">{lead.name}</h3>
               <p className="mt-3 max-w-xl leading-relaxed text-silver">{lead.summary}</p>
               <p className="mt-3 max-w-xl text-[0.8rem] text-dim">Screenshot from the project&apos;s repository. {lead.note}</p>
             </div>
@@ -69,14 +69,14 @@ export function SelectedWork() {
               <li key={w.slug}>
                 <Link
                   href={`/work#${w.slug}`}
-                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] border border-line p-6 transition-colors duration-500 hover:border-cyan/40 hover:bg-white/[0.02]"
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[3px] border border-line p-6 transition-colors duration-500 hover:border-blue/40 hover:bg-ink-2"
                 >
-                  <span aria-hidden className="absolute -right-2 -top-6 font-display text-[6rem] font-extralight leading-none tracking-[-0.06em] text-white/[0.04]">
+                  <span aria-hidden className="absolute -right-2 -top-6 font-display text-[6rem] font-medium leading-none tracking-[-0.06em] text-fg/[0.06]">
                     {String(i + 2).padStart(2, "0")}
                   </span>
-                  <p className="text-[0.75rem] text-blue-soft">{w.kind}</p>
+                  <p className="text-[0.75rem] text-blue">{w.kind}</p>
                   <div className="mt-6">
-                    <h3 className="font-display text-xl font-normal tracking-[-0.03em] text-fg">{w.name}</h3>
+                    <h3 className="font-display text-xl font-medium tracking-[-0.02em] text-fg">{w.name}</h3>
                     <p className="mt-2 line-clamp-2 text-[0.88rem] leading-relaxed text-muted">{w.summary}</p>
                   </div>
                 </Link>

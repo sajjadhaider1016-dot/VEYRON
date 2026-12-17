@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { views } from "@/content/world";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -45,7 +45,7 @@ export default function VyronOpsPage() {
   return (
     <>
       <PageHero
-        image={photos.dashboardScreens}
+        view={views.automation}
         variant="launch"
         index="P/01"
         crumbs={[
@@ -113,7 +113,7 @@ export default function VyronOpsPage() {
             </p>
           </div>
           <div className="lg:pl-16">
-            <p className="label text-cyan">With VYRON Ops</p>
+            <p className="label text-blue">With VYRON Ops</p>
             <h2 className="display mt-6 text-[clamp(2rem,4vw,3.6rem)] text-fg">
               Structured, checked, <span className="silver">ready to decide on.</span>
             </h2>
@@ -126,12 +126,11 @@ export default function VyronOpsPage() {
       </section>
 
       <section id="demo" className="relative scroll-mt-24 border-t hairline bg-ink-2 py-20 md:py-28" aria-labelledby="demo-title">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_50%_0%,rgba(57,123,255,0.16),transparent_70%)]" />
         <div className="container-x relative">
           <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="label flex items-center gap-3 text-cyan">
-                <span className="h-1.5 w-1.5 animate-[pulse-dot_1.6s_ease-in-out_infinite] bg-cyan" aria-hidden />
+              <p className="label flex items-center gap-3 text-blue">
+                <span className="h-1.5 w-1.5 animate-[pulse-dot_1.6s_ease-in-out_infinite] bg-blue" aria-hidden />
                 Live · Interactive demo
               </p>
               <h2 id="demo-title" className="display mt-5 text-[clamp(2.2rem,5vw,4.4rem)] text-fg">
@@ -161,10 +160,10 @@ export default function VyronOpsPage() {
           </div>
           <ol className="relative mt-16 grid gap-y-12 md:mt-24 md:grid-cols-3 lg:grid-cols-6">
             <span aria-hidden className="absolute left-0 right-0 top-[1.375rem] hidden h-px bg-line-strong lg:block" />
-            <span aria-hidden className="absolute left-0 top-[calc(1.375rem-1px)] hidden h-[3px] w-24 animate-[signal_6s_cubic-bezier(.6,0,.4,1)_infinite] bg-gradient-to-r from-transparent via-cyan to-transparent motion-reduce:hidden lg:block" />
+            <span aria-hidden className="absolute left-0 top-[calc(1.375rem-1px)] hidden h-[3px] w-24 animate-[signal_6s_cubic-bezier(.6,0,.4,1)_infinite] bg-gradient-to-r from-transparent via-blue to-transparent motion-reduce:hidden lg:block" />
             {how.map((h, i) => (
               <li key={h.title} className="relative pr-6">
-                <span className={`relative flex h-11 w-11 items-center justify-center border ${i === 5 ? "border-fg bg-fg text-ink" : "border-line-strong bg-ink text-cyan"}`}>
+                <span className={`relative flex h-11 w-11 items-center justify-center border ${i === 5 ? "border-fg bg-fg text-ink" : "border-line-strong bg-ink text-blue"}`}>
                   <Icon name={h.icon} className="h-5 w-5" />
                 </span>
                 <p className="label mt-6 text-dim">0{i + 1}</p>
@@ -182,8 +181,8 @@ export default function VyronOpsPage() {
           title={<span id="features-title">What VYRON Ops is designed to do.</span>}
           intro={
             <p>
-              Features marked <span className="text-cyan">In demo</span> can be tried above. Features marked{" "}
-              <span className="text-blue-soft">Planned</span> are part of the product design and not yet available.
+              Features marked <span className="text-blue">In demo</span> can be tried above. Features marked{" "}
+              <span className="text-blue">Planned</span> are part of the product design and not yet available.
             </p>
           }
         />
@@ -207,7 +206,7 @@ export default function VyronOpsPage() {
               <span className="order-3 col-span-2 text-sm text-muted md:order-none md:col-span-1">{d}</span>
               <span
                 className={`label shrink-0 border px-2.5 py-1 ${
-                  s === "In demo" ? "border-cyan/40 text-cyan" : "border-blue/50 text-blue-soft"
+                  s === "In demo" ? "border-blue/40 text-blue" : "border-blue/50 text-blue"
                 }`}
               >
                 {s}

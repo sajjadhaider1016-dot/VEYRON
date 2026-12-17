@@ -22,7 +22,7 @@ export function FounderProfile() {
         </div>
       </div>
       <div className="md:col-span-8">
-        <p className="label text-cyan">{founder.role}</p>
+        <p className="label text-blue">{founder.role}</p>
         {hasProfile ? (
           <>
             <h3 className="display mt-4 text-[clamp(1.8rem,3.4vw,3rem)] text-fg">{founder.name}</h3>
@@ -36,7 +36,7 @@ export function FounderProfile() {
               <ul className="mt-6 flex flex-wrap gap-4 text-sm">
                 {founder.links.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-fg underline underline-offset-4 hover:text-cyan">
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-fg underline underline-offset-4 hover:text-blue">
                       {l.label}
                     </a>
                   </li>

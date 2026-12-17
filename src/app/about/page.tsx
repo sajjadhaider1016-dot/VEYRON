@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { views } from "@/content/world";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -36,7 +36,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        image={photos.facadeNight}
+        view={views.city}
         index="C/00"
         crumbs={[{ name: "About", path: "/about" }]}
         label="About VYRON"
@@ -76,15 +76,14 @@ export default function AboutPage() {
       />
 
       <section className="relative isolate overflow-hidden border-t hairline" aria-label="Mission and vision">
-        <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 h-[50rem] w-[50rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,rgba(57,123,255,0.12),transparent_65%)]" />
         <div className="container-x py-24 md:py-36">
-          <p className="label text-cyan">Mission</p>
+          <p className="label text-blue">Mission</p>
           <p className="display mt-6 max-w-[22ch] text-[clamp(2.2rem,5.4vw,5rem)] text-fg">
             Make intelligent technology practical, accessible, and <span className="silver">valuable for businesses.</span>
           </p>
           <div className="mt-20 grid md:mt-28 md:grid-cols-12">
             <div className="md:col-span-8 md:col-start-5">
-              <p className="label text-cyan">Vision</p>
+              <p className="label text-blue">Vision</p>
               <p className="display mt-6 text-[clamp(1.8rem,3.6vw,3.2rem)] text-silver">
                 Build a future where intelligent systems make everyday business operations more capable.
               </p>
@@ -119,7 +118,7 @@ export default function AboutPage() {
             ["VYRON AI Solutions", "Custom AI development and automation services: AI automation, AI agents and document intelligence, built around each client's workflows.", "/solutions"],
             ["VYRON Products", "Proprietary AI applications and SaaS products, starting with VYRON Ops for business email and document intelligence.", "/products"],
           ].map(([t, d, href]) => (
-            <Link key={t} href={href} className="group border-b hairline py-10 transition-colors odd:md:border-r odd:md:pr-12 even:md:pl-12 hover:bg-white/[0.015]">
+            <Link key={t} href={href} className="group border-b hairline py-10 transition-colors odd:md:border-r odd:md:pr-12 even:md:pl-12 hover:bg-ink-2">
               <h3 className="display text-[clamp(1.8rem,3.4vw,3rem)] text-fg">{t}</h3>
               <p className="mt-4 max-w-md leading-relaxed text-muted">{d}</p>
               <span className="label mt-8 inline-flex items-center gap-2 text-fg">
@@ -135,10 +134,10 @@ export default function AboutPage() {
         <ol className="mt-16 grid border-t hairline md:grid-cols-2">
           {values.map((v, i) => (
             <li key={v.title} className={`grid grid-cols-[3rem_1fr] gap-4 border-b hairline py-8 ${i % 2 === 0 ? "md:border-r md:pr-10" : "md:pl-10"}`}>
-              <span className="font-mono text-xs text-cyan">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-xs text-blue">{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <h3 className="flex items-center gap-3 font-display text-xl font-normal tracking-[-0.03em] text-fg md:text-2xl">
-                  <Icon name={v.icon} className="h-5 w-5 text-cyan" />
+                <h3 className="flex items-center gap-3 font-display text-xl font-medium tracking-[-0.02em] text-fg md:text-2xl">
+                  <Icon name={v.icon} className="h-5 w-5 text-blue" />
                   {v.title}
                 </h3>
                 <p className="mt-3 leading-relaxed text-muted">{v.body}</p>
@@ -164,7 +163,7 @@ export default function AboutPage() {
           <ul className="divide-y divide-line border-y hairline lg:col-span-7">
             {commitments.map((c) => (
               <li key={c} className="flex gap-4 py-5 text-lg text-fg/90">
-                <Icon name="check" className="mt-1 h-5 w-5 shrink-0 text-cyan" />
+                <Icon name="check" className="mt-1 h-5 w-5 shrink-0 text-blue" />
                 {c}
               </li>
             ))}

@@ -17,7 +17,7 @@ export function LoginForm() {
           type="password"
           autoComplete="current-password"
           required
-          className="mt-1 block w-full border-0 border-b border-line-strong bg-transparent px-0 py-3 text-lg text-fg focus:border-cyan focus:outline-none focus:ring-0"
+          className="mt-1 block w-full border-0 border-b border-line-strong bg-transparent px-0 py-3 text-lg text-fg focus:border-blue focus:outline-none focus:ring-0"
           aria-describedby={state.error ? "login-error" : undefined}
         />
       </div>

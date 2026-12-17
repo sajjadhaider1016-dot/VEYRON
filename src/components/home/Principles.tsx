@@ -13,11 +13,11 @@ export function Principles() {
   return (
     <div className="mt-16 grid border-l border-t hairline sm:grid-cols-2 md:mt-24 lg:grid-cols-3">
       {principles.map((p) => (
-        <div key={p.title} className="group relative border-b border-r hairline p-7 transition-colors duration-500 hover:bg-white/[0.015] md:p-9">
-          <Icon name={p.icon} className="h-6 w-6 text-cyan" />
+        <div key={p.title} className="group relative border-b border-r hairline p-7 transition-colors duration-500 hover:bg-ink-2 md:p-9">
+          <Icon name={p.icon} className="h-6 w-6 text-blue" />
           <h3 className="mt-8 text-xl font-medium tracking-tight text-fg">{p.title}</h3>
           <p className="mt-3 leading-relaxed text-muted">{p.body}</p>
-          <span aria-hidden className="absolute left-0 top-0 h-px w-0 bg-gradient-to-r from-blue to-cyan transition-all duration-700 ease-out-expo group-hover:w-full" />
+          <span aria-hidden className="absolute left-0 top-0 h-px w-0 bg-gradient-to-r from-blue to-blue transition-all duration-700 ease-out-expo group-hover:w-full" />
         </div>
       ))}
     </div>

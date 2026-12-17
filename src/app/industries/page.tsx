@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { views } from "@/content/world";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Icon } from "@/components/ui/Icon";
@@ -19,7 +19,7 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero
-        image={photos.cityRiverDusk}
+        view={views.city}
         index="I/00"
         crumbs={[{ name: "Industries", path: "/industries" }]}
         label="Industries"
@@ -31,9 +31,9 @@ export default function IndustriesPage() {
                 ["Today", "Information arrives unstructured", "text-bad/80"],
                 ["Today", "People re-type it between tools", "text-bad/80"],
                 ["Today", "Decisions wait on manual reports", "text-bad/80"],
-                ["With VYRON", "Structured, checked, source-linked", "text-cyan"],
+                ["With VYRON", "Structured, checked, source-linked", "text-blue"],
               ].map(([k, v, c], i) => (
-                <li key={v} className={`grid grid-cols-[6.5rem_1fr] items-baseline gap-3 border-t pt-3 ${i === 3 ? "border-cyan/40" : "hairline"}`}>
+                <li key={v} className={`grid grid-cols-[6.5rem_1fr] items-baseline gap-3 border-t pt-3 ${i === 3 ? "border-blue/40" : "hairline"}`}>
                   <span className={`label ${c}`}>{k}</span>
                   <span className={i === 3 ? "text-fg" : "text-muted"}>{v}</span>
                 </li>
@@ -61,7 +61,7 @@ export default function IndustriesPage() {
                 <span className="font-mono text-xs text-dim">0{i + 1}</span>
               </div>
               <div className="md:col-span-5">
-                <Icon name={ind.icon} className="h-6 w-6 text-cyan" />
+                <Icon name={ind.icon} className="h-6 w-6 text-blue" />
                 <h2 className="display mt-6 text-[clamp(2.2rem,4.4vw,4rem)] text-fg">{ind.name}</h2>
                 <p className="mt-4 max-w-md leading-relaxed text-muted">{ind.summary}</p>
                 <dl className="mt-8 max-w-md space-y-4">
@@ -69,8 +69,8 @@ export default function IndustriesPage() {
                     <dt className="label text-bad/80">Problem</dt>
                     <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-fg/85">{ind.problem}</dd>
                   </div>
-                  <div className="border-l border-cyan/60 pl-4">
-                    <dt className="label text-cyan">Solution</dt>
+                  <div className="border-l border-blue/60 pl-4">
+                    <dt className="label text-blue">Solution</dt>
                     <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-fg/85">{ind.solution}</dd>
                   </div>
                 </dl>
@@ -80,13 +80,13 @@ export default function IndustriesPage() {
                 <ul className="divide-y divide-line border-y hairline">
                   {ind.applications.map((a) => (
                     <li key={a} className="flex gap-3 py-3.5 text-fg/90">
-                      <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-cyan" />
+                      <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-blue" />
                       {a}
                     </li>
                   ))}
                 </ul>
                 {ind.href && (
-                  <Link href={ind.href} className="label mt-6 inline-flex items-center gap-2 text-fg underline-offset-[6px] hover:text-cyan">
+                  <Link href={ind.href} className="label mt-6 inline-flex items-center gap-2 text-fg underline-offset-[6px] hover:text-blue">
                     {ind.key === "real-estate" ? "Real estate in depth" : ind.key === "startups" ? "Startups in depth" : "Professional services in depth"} <span aria-hidden>→</span>
                   </Link>
                 )}

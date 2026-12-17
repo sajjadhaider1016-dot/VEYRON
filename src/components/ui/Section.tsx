@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 /**
- * Editorial section header: a numbered label with a light bar, a large light-weight
- * heading and an optional intro set in the right-hand columns.
+ * Editorial section header: a numbered label on a rule, a large heading and an
+ * optional intro set in the right-hand columns.
  */
 export function SectionHeader({
   index,
@@ -22,9 +22,8 @@ export function SectionHeader({
   return (
     <div className={`grid gap-8 lg:grid-cols-12 lg:gap-10 ${className}`}>
       <div className="lg:col-span-12">
-        <p className="label flex items-center gap-3 text-silver">
-          <span aria-hidden className="h-px w-8 bg-gradient-to-r from-cyan to-transparent" />
-          {index ? <span className="text-cyan">{index}</span> : null}
+        <p className="label flex items-center gap-3 border-t border-fg pt-4 text-muted">
+          {index ? <span className="text-blue">{index}</span> : <span aria-hidden className="h-1.5 w-1.5 bg-blue" />}
           {label}
         </p>
       </div>
@@ -53,7 +52,7 @@ export function Section({
     <section id={id} className={`relative py-24 md:py-36 ${className}`} {...rest}>
       {bordered && (
         <div aria-hidden className="container-x absolute inset-x-0 top-0">
-          <div className="h-px bg-gradient-to-r from-transparent via-line-strong to-transparent" />
+          <div className="h-px bg-line" />
         </div>
       )}
       <div className="container-x">{children}</div>

@@ -6,7 +6,7 @@ export const MARK_NODE = { cx: 16, cy: 8.6, r: 2.15 };
 
 type MarkProps = {
   className?: string;
-  /** "color" = electric blue gradient, "mono" = currentColor */
+  /** "color" = ink with a cobalt node, "mono" = currentColor */
   variant?: "color" | "mono";
   title?: string;
 };
@@ -26,9 +26,8 @@ export function Mark({ className, variant = "color", title }: MarkProps) {
       {variant === "color" && (
         <defs>
           <linearGradient id={gradient} x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#FFFFFF" />
-            <stop offset="0.5" stopColor="#C9CED8" />
-            <stop offset="1" stopColor="#6E7584" />
+            <stop offset="0" stopColor="#121210" />
+            <stop offset="1" stopColor="#34332f" />
           </linearGradient>
         </defs>
       )}
@@ -37,7 +36,7 @@ export function Mark({ className, variant = "color", title }: MarkProps) {
         cx={MARK_NODE.cx}
         cy={MARK_NODE.cy}
         r={MARK_NODE.r}
-        fill={variant === "color" ? "#6FB8FF" : "currentColor"}
+        fill={variant === "color" ? "#2340ff" : "currentColor"}
       />
     </svg>
   );
@@ -47,8 +46,8 @@ export function Mark({ className, variant = "color", title }: MarkProps) {
 export function Logo({ className = "", variant = "color" }: { className?: string; variant?: "color" | "mono" }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <Mark className="h-6 w-6 shrink-0 drop-shadow-[0_0_10px_rgba(47,107,255,0.55)]" variant={variant} />
-      <span className="font-display text-[0.92rem] font-medium tracking-[0.42em] text-fg">VYRON</span>
+      <Mark className="h-6 w-6 shrink-0" variant={variant} />
+      <span className="font-display text-[0.95rem] font-semibold tracking-[0.32em] text-fg">VYRON</span>
     </span>
   );
 }

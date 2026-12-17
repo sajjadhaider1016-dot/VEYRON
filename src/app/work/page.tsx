@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { views } from "@/content/world";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
@@ -15,8 +15,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const KIND_CLS: Record<WorkKind, string> = {
-  "Proprietary product": "border-cyan/50 text-cyan",
-  "In-development platform": "border-blue/50 text-blue-soft",
+  "Proprietary product": "border-blue/50 text-blue",
+  "In-development platform": "border-blue/50 text-blue",
   "Research project": "border-silver/40 text-silver",
   "Experimental project": "border-line-strong text-muted",
   "Client work": "border-ok/50 text-ok",
@@ -27,7 +27,7 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
-        image={photos.codeCloseup}
+        view={views.custom}
         index="W/00"
         crumbs={[{ name: "Work", path: "/work" }]}
         label="Selected work"
@@ -77,11 +77,11 @@ export default function WorkPage() {
                   <div className="mt-6 flex flex-wrap gap-5">
                     {w.links.map((l) =>
                       l.href.startsWith("/") ? (
-                        <Link key={l.href} href={l.href} className="label inline-flex items-center gap-2 text-fg hover:text-cyan">
+                        <Link key={l.href} href={l.href} className="label inline-flex items-center gap-2 text-fg hover:text-blue">
                           {l.label} <span aria-hidden>→</span>
                         </Link>
                       ) : (
-                        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="label inline-flex items-center gap-2 text-fg hover:text-cyan">
+                        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="label inline-flex items-center gap-2 text-fg hover:text-blue">
                           {l.label} <span aria-hidden>↗</span>
                         </a>
                       ),
@@ -115,7 +115,7 @@ export default function WorkPage() {
                 </div>
                 {w.image && (
                   <figure className="sm:col-span-2">
-                    <div className="overflow-hidden rounded-2xl border border-line">
+                    <div className="overflow-hidden rounded-[3px] border border-line">
                       <Image src={w.image.src} alt={w.image.alt} width={w.image.width} height={w.image.height} sizes="(min-width: 1024px) 55vw, 100vw" className="h-auto w-full" />
                     </div>
                     <figcaption className="mt-3 text-xs text-dim">Screenshot from the project&apos;s own repository.</figcaption>

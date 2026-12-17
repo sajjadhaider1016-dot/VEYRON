@@ -7,7 +7,7 @@ export function ArticleCard({ article, index }: { article: Article; index?: numb
     <article className="group relative flex h-full flex-col">
       <ArticleCover category={article.category} className="mb-6 aspect-[16/10]" />
       <div className="flex items-center justify-between font-mono text-[0.7rem] uppercase tracking-[0.14em] text-dim">
-        <span className="text-cyan/90">{article.category}</span>
+        <span className="text-blue/90">{article.category}</span>
         {index !== undefined && <span>0{index + 1}</span>}
       </div>
       <h3 className="mt-5 font-display text-2xl font-normal leading-snug tracking-tight text-fg">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { views } from "@/content/world";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -28,7 +28,7 @@ export default function SolutionsPage() {
   return (
     <>
       <PageHero
-        image={photos.towersUpward}
+        view={views.overview}
         index="S/00"
         crumbs={[{ name: "Solutions", path: "/solutions" }]}
         label="VYRON AI Solutions"
@@ -53,22 +53,22 @@ export default function SolutionsPage() {
               <Link href={`/solutions/${s.slug}`} className="group container-x grid gap-10 py-16 md:py-24 lg:grid-cols-12 lg:items-center">
                 <div className={`lg:col-span-6 ${i % 2 ? "lg:order-2 lg:col-start-7" : ""}`}>
                   <p className="label flex items-center gap-3 text-dim">
-                    <span className="text-cyan">0{i + 1}</span> Solution
+                    <span className="text-blue">0{i + 1}</span> Solution
                   </p>
                   <h2 className="display mt-6 text-[clamp(2.4rem,5.4vw,5rem)] text-fg transition-transform duration-700 ease-out-expo group-hover:translate-x-2">
                     {s.name}
                   </h2>
                   <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{s.summary}</p>
                   <span className="label mt-10 inline-flex items-center gap-3 text-fg">
-                    <span className="border-b border-line-strong pb-1 group-hover:border-cyan">Explore {s.name}</span>
-                    <span aria-hidden className="text-cyan transition-transform duration-500 group-hover:translate-x-1.5">→</span>
+                    <span className="border-b border-line-strong pb-1 group-hover:border-blue">Explore {s.name}</span>
+                    <span aria-hidden className="text-blue transition-transform duration-500 group-hover:translate-x-1.5">→</span>
                   </span>
                 </div>
                 <ul className={`border-t hairline lg:col-span-5 ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
                   {s.features.slice(0, 5).map((f, j) => (
                     <li key={f.title} className="flex items-center gap-4 border-b hairline py-4">
                       <span className="font-mono text-[0.65rem] text-dim">{String(j + 1).padStart(2, "0")}</span>
-                      <Icon name={f.icon} className="h-4 w-4 shrink-0 text-cyan" />
+                      <Icon name={f.icon} className="h-4 w-4 shrink-0 text-blue" />
                       <span className="text-fg/90">{f.title}</span>
                     </li>
                   ))}
@@ -86,7 +86,7 @@ export default function SolutionsPage() {
           intro={
             <p>
               Focused offerings inside the four services. Timelines, complexity and pricing models for each service are on the{" "}
-              <Link href="/pricing" className="text-fg underline underline-offset-4 hover:text-cyan">
+              <Link href="/pricing" className="text-fg underline underline-offset-4 hover:text-blue">
                 pricing page
               </Link>
               .
@@ -98,7 +98,7 @@ export default function SolutionsPage() {
             <li key={o.name} className="border-b border-r hairline p-6">
               <h3 className="font-display text-lg font-normal tracking-[-0.03em] text-fg">{o.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{o.body}</p>
-              <Link href={`/solutions/${o.service}`} className="label mt-5 inline-block text-dim hover:text-cyan">
+              <Link href={`/solutions/${o.service}`} className="label mt-5 inline-block text-dim hover:text-blue">
                 {services.find((s) => s.slug === o.service)?.name} →
               </Link>
             </li>
@@ -106,7 +106,7 @@ export default function SolutionsPage() {
           <li className="border-b border-r hairline bg-ink-2 p-6">
             <h3 className="font-display text-lg font-normal tracking-[-0.03em] text-fg">Not sure where to start?</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">Book a free discovery call and we will point to the simplest useful first step.</p>
-            <Link href="/contact?call=1" className="label mt-5 inline-block text-cyan">
+            <Link href="/contact?call=1" className="label mt-5 inline-block text-blue">
               Request a call →
             </Link>
           </li>
@@ -122,8 +122,8 @@ export default function SolutionsPage() {
         <ol className="mt-16 grid md:grid-cols-2 lg:grid-cols-4">
           {engagement.map((e, i) => (
             <li key={e.title} className="relative border-t hairline py-8 pr-8">
-              <span aria-hidden className="absolute -top-px left-0 h-px bg-cyan" style={{ width: `${(i + 1) * 25}%` }} />
-              <p className="mega text-6xl text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.35)]">0{i + 1}</p>
+              <span aria-hidden className="absolute -top-px left-0 h-px bg-blue" style={{ width: `${(i + 1) * 25}%` }} />
+              <p className="mega text-6xl text-transparent [-webkit-text-stroke:1px_var(--color-steel)]">0{i + 1}</p>
               <h3 className="display mt-6 text-2xl text-fg">{e.title}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{e.body}</p>
             </li>

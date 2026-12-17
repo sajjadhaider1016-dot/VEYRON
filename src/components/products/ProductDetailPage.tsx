@@ -1,5 +1,5 @@
 import { PageHero } from "@/components/ui/PageHero";
-import { productPhoto } from "@/content/media";
+import { productView } from "@/content/world";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -16,7 +16,7 @@ export function ProductDetailPage({ product, detail }: { product: Product; detai
     <>
       <PageHero
         variant="launch"
-        image={productPhoto[product.slug]}
+        view={productView[product.slug]}
         index={`P/${product.slug.toUpperCase().slice(0, 3)}`}
         crumbs={[
           { name: "Products", path: "/products" },
@@ -41,7 +41,7 @@ export function ProductDetailPage({ product, detail }: { product: Product; detai
       <section aria-label="Product status" className="border-y hairline bg-ink-2">
         <div className="container-x grid gap-8 py-10 md:grid-cols-12 md:items-center">
           <div className="md:col-span-3">
-            <span className="label inline-block border border-blue/50 px-3 py-1 text-blue-soft">{product.status}</span>
+            <span className="label inline-block border border-blue/50 px-3 py-1 text-blue">{product.status}</span>
           </div>
           <p className="leading-relaxed text-fg/90 md:col-span-6">{product.statusNote}</p>
           <p className="label text-dim md:col-span-3 md:text-right">{product.origin}</p>
@@ -57,12 +57,12 @@ export function ProductDetailPage({ product, detail }: { product: Product; detai
         <div className="mt-16 grid border-l border-t hairline md:grid-cols-2">
           {detail.groups.map((g, gi) => (
             <div key={g.title} className="border-b border-r hairline p-7 md:p-10">
-              <p className="font-mono text-xs text-cyan">{String(gi + 1).padStart(2, "0")}</p>
+              <p className="font-mono text-xs text-blue">{String(gi + 1).padStart(2, "0")}</p>
               <h3 className="display mt-5 text-2xl text-fg">{g.title}</h3>
               <ul className="mt-6 space-y-3">
                 {g.items.map((it) => (
                   <li key={it} className="flex gap-3 text-[0.95rem] leading-relaxed text-fg/85">
-                    <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-cyan" />
+                    <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-blue" />
                     {it}
                   </li>
                 ))}
@@ -97,12 +97,12 @@ export function ProductDetailPage({ product, detail }: { product: Product; detai
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <div className="ticks border border-blue/30 bg-blue/[0.04] p-7 md:p-10">
-              <p className="label text-blue-soft">Honest status</p>
+              <p className="label text-blue">Honest status</p>
               <p className="display mt-3 text-2xl text-fg">What this page does not claim.</p>
               <ul className="mt-6 space-y-3">
                 {detail.notYet.map((n) => (
                   <li key={n} className="flex gap-3 text-[0.95rem] leading-relaxed text-fg/85">
-                    <Icon name="eye" className="mt-1 h-4 w-4 shrink-0 text-blue-soft" />
+                    <Icon name="eye" className="mt-1 h-4 w-4 shrink-0 text-blue" />
                     {n}
                   </li>
                 ))}

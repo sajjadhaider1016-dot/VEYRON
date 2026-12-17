@@ -5,36 +5,31 @@ import { Logo } from "@/components/brand/Logo";
 // Evaluated once per build/module load, not per render.
 const YEAR = new Date().getFullYear();
 
-/** Footer: an illuminated horizon with an outlined wordmark rising behind it. */
+/** Footer: a dark closing plate with a full-width wordmark set on the grid. */
 export function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-ink">
-      {/* Horizon light */}
-      <div aria-hidden className="beam absolute inset-x-0 top-0 opacity-70" />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[28rem] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(47,107,255,0.16),transparent_70%)]" />
+    <footer className="theme-dark relative isolate overflow-hidden bg-ink text-fg">
 
       <div className="container-x pt-20 md:pt-28">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Logo />
+            <Logo variant="mono" />
             <p className="display mt-10 max-w-md text-[clamp(1.8rem,3vw,2.6rem)] text-fg">
-              Have a process worth <span className="serif-accent text-ice">engineering?</span>
+              Have a process worth engineering?
             </p>
             {site.email ? (
-              <a href={`mailto:${site.email}`} className="mt-6 inline-block text-lg text-cyan underline-offset-4 hover:underline">
+              <a href={`mailto:${site.email}`} className="link-draw mt-6 inline-block text-lg text-fg">
                 {site.email}
               </a>
             ) : (
               <Link
                 href="/contact"
-                className="group mt-8 inline-flex items-center gap-3 rounded-full bg-white/[0.04] py-2 pl-5 pr-2 text-fg shadow-[inset_0_0_0_1px_rgba(178,196,232,0.25)] transition-colors hover:bg-white/[0.08]"
+                className="group mt-8 inline-flex h-12 items-center gap-3 rounded-[3px] bg-fg px-5 text-ink transition-colors hover:bg-blue hover:text-white"
               >
                 Start a project inquiry
-                <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-volt text-white">
-                  <svg viewBox="0 0 16 16" className="h-3 w-3 -rotate-45 transition-transform duration-500 group-hover:rotate-0">
-                    <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" />
-                  </svg>
-                </span>
+                <svg aria-hidden viewBox="0 0 16 16" className="h-3 w-3 transition-transform duration-500 group-hover:translate-x-0.5">
+                  <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                </svg>
               </Link>
             )}
             <p className="mt-8 max-w-sm text-[0.92rem] leading-relaxed text-muted">{site.statement}</p>
@@ -54,13 +49,13 @@ export function Footer() {
             {footerNav.map((group, gi) => (
               <div key={group.title}>
                 <p className="label mb-6 flex items-center gap-2 text-dim">
-                  <span className="text-cyan">0{gi + 1}</span>
+                  <span className="text-blue">0{gi + 1}</span>
                   {group.title}
                 </p>
                 <ul className="space-y-3.5 text-[0.95rem]">
                   {group.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="text-silver/80 transition-colors duration-300 hover:text-fg">
+                      <Link href={l.href} className="link-draw text-silver transition-colors duration-300 hover:text-fg">
                         {l.label}
                       </Link>
                     </li>
@@ -72,16 +67,12 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Outlined wordmark rising from the horizon */}
-      <div aria-hidden className="pointer-events-none relative mt-20 select-none md:mt-28">
-        <span className="mega block text-center text-[clamp(5rem,23vw,26rem)] leading-[0.78] text-transparent [-webkit-text-stroke:1px_rgba(178,196,232,0.28)]">
-          VYRON
-        </span>
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/80 to-transparent" />
-        <div className="beam absolute inset-x-[10%] bottom-[34%] opacity-80" />
+      {/* Full-width wordmark */}
+      <div aria-hidden className="container-x pointer-events-none mt-24 select-none border-t border-line pt-6 md:mt-32">
+        <span className="mega block text-[clamp(4.5rem,25.5vw,25rem)] leading-[0.78] tracking-[-0.06em] text-fg">VYRON</span>
       </div>
 
-      <div className="container-x relative -mt-6 pb-8">
+      <div className="container-x relative pb-8 pt-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <p className="text-xs text-dim">© {YEAR} VYRON · A founder-led AI technology company</p>
           <ul className="flex gap-6 text-xs">

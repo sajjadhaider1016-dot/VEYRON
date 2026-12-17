@@ -47,7 +47,7 @@ export function OpsInterface({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`overflow-hidden border border-line-strong bg-[#08090c] text-left shadow-[0_60px_160px_-40px_rgba(57,123,255,0.35),0_0_0_1px_rgba(255,255,255,0.03)] ${className}`}
+      className={`overflow-hidden border border-line-strong bg-[#08090c] text-left shadow-[0_60px_160px_-40px_rgba(35,64,255,0.35),0_0_0_1px_rgba(255,255,255,0.03)] ${className}`}
       role="img"
       aria-label={`VYRON Ops review screen with sample data: ${l.propertyName.value}, net operating income ${formatMetric(m.netOperatingIncome.value, "currency")}, cap rate ${formatMetric(m.capRate.value, "percent")}, awaiting human review.`}
     >
@@ -56,7 +56,7 @@ export function OpsInterface({ className = "" }: { className?: string }) {
         <div className="flex items-center gap-3">
           <svg viewBox="0 0 32 32" className="h-4 w-4" aria-hidden>
             <path d="M4.5 6.5h5.8L16 19.4l5.7-12.9h5.8L18.6 26h-5.2z" fill="#C9CED8" />
-            <circle cx="16" cy="8.6" r="2.15" fill="#53D7F2" />
+            <circle cx="16" cy="8.6" r="2.15" fill="#2340ff" />
           </svg>
           <span className="label text-fg">VYRON Ops</span>
           <span className="label hidden text-dim sm:inline">/ Inbox / {l.propertyName.value}</span>
@@ -86,16 +86,16 @@ export function OpsInterface({ className = "" }: { className?: string }) {
         <div className="hidden border-r border-line xl:block">
           <p className="label flex justify-between border-b border-line px-4 py-2.5 text-dim">
             <span>Source</span>
-            <span className="text-cyan">{sourceLines.size} lines referenced</span>
+            <span className="text-blue">{sourceLines.size} lines referenced</span>
           </p>
           <div className="py-2 font-mono text-[0.66rem] leading-[1.75]">
             {excerpt.map(({ n, text }) => {
               const hit = sourceLines.get(n);
               return (
-                <div key={n} className={`flex gap-3 px-4 ${hit ? "bg-cyan/[0.07]" : ""}`}>
+                <div key={n} className={`flex gap-3 px-4 ${hit ? "bg-blue/[0.07]" : ""}`}>
                   <span className="w-5 shrink-0 text-right text-dim/70">{n + 1}</span>
                   <span className={`truncate ${hit ? "text-fg" : "text-dim"}`}>{text || "\u00a0"}</span>
-                  {hit && <span className="ml-auto shrink-0 text-cyan">◂ {hit.toLowerCase()}</span>}
+                  {hit && <span className="ml-auto shrink-0 text-blue">◂ {hit.toLowerCase()}</span>}
                 </div>
               );
             })}
@@ -139,9 +139,9 @@ export function OpsInterface({ className = "" }: { className?: string }) {
               {waterfall.map((w) => (
                 <div key={w.k} className="flex items-center gap-2">
                   <span className="w-12 font-mono text-[0.58rem] text-dim">{w.k}</span>
-                  <span className="h-1.5 flex-1 bg-white/[0.04]">
+                  <span className="h-1.5 flex-1 bg-ink-2">
                     <span
-                      className={`block h-full ${w.v < 0 ? "bg-bad/60" : w.k === "NOI" ? "bg-cyan" : "bg-silver/50"}`}
+                      className={`block h-full ${w.v < 0 ? "bg-bad/60" : w.k === "NOI" ? "bg-blue" : "bg-silver/50"}`}
                       style={{ width: `${(Math.abs(w.v) / max) * 100}%` }}
                     />
                   </span>

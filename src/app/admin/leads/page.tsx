@@ -26,14 +26,14 @@ async function Board({ searchParams }: { searchParams: Promise<{ status?: string
   return (
     <>
       <nav aria-label="Pipeline stages" className="mt-10 flex flex-wrap gap-2">
-        <Link href="/admin/leads" className={`border px-3 py-1.5 text-sm ${!filter ? "border-cyan text-fg" : "border-line-strong text-muted hover:text-fg"}`}>
+        <Link href="/admin/leads" className={`border px-3 py-1.5 text-sm ${!filter ? "border-blue text-fg" : "border-line-strong text-muted hover:text-fg"}`}>
           All <span className="font-mono text-dim">{total}</span>
         </Link>
         {LEAD_STATUSES.map((s) => (
           <Link
             key={s}
             href={`/admin/leads?status=${s}`}
-            className={`border px-3 py-1.5 text-sm ${filter === s ? "border-cyan text-fg" : "border-line-strong text-muted hover:text-fg"}`}
+            className={`border px-3 py-1.5 text-sm ${filter === s ? "border-blue text-fg" : "border-line-strong text-muted hover:text-fg"}`}
           >
             {LEAD_STATUS_LABEL[s]} <span className="font-mono text-dim">{counts[s]}</span>
           </Link>
@@ -53,7 +53,7 @@ async function Board({ searchParams }: { searchParams: Promise<{ status?: string
                 <h2 className="mt-2 font-display text-xl font-normal text-fg">{l.name}</h2>
                 <p className="text-muted">{l.company}</p>
                 <p className="mt-2 text-sm">
-                  <a href={`mailto:${l.email}`} className="text-cyan underline-offset-4 hover:underline">
+                  <a href={`mailto:${l.email}`} className="text-blue underline-offset-4 hover:underline">
                     {l.email}
                   </a>
                   {l.phone ? <span className="text-muted"> · {l.phone}</span> : null}
@@ -73,11 +73,11 @@ async function Board({ searchParams }: { searchParams: Promise<{ status?: string
                       {t}
                     </span>
                   ))}
-                  {l.discovery_call && <span className="border border-cyan/50 px-2 py-0.5 text-xs text-cyan">Discovery call requested</span>}
+                  {l.discovery_call && <span className="border border-blue/50 px-2 py-0.5 text-xs text-blue">Discovery call requested</span>}
                 </p>
                 {l.availability && <p className="text-muted">Availability: {l.availability}</p>}
                 <p className="whitespace-pre-wrap leading-relaxed text-fg/90">{l.message}</p>
-                {l.estimate && <p className="border-l border-cyan/50 pl-3 text-xs leading-relaxed text-muted">Estimate: {l.estimate}</p>}
+                {l.estimate && <p className="border-l border-blue/50 pl-3 text-xs leading-relaxed text-muted">Estimate: {l.estimate}</p>}
               </div>
               <div className="lg:col-span-3">
                 <LeadEditor id={l.id} status={l.status} notes={l.notes ?? ""} />
