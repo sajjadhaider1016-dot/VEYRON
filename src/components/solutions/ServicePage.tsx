@@ -1,5 +1,5 @@
 import { PageHero } from "@/components/ui/PageHero";
-import { servicePhoto } from "@/content/media";
+import { serviceView } from "@/content/core";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -33,7 +33,7 @@ export function ServicePage({ service }: { service: Service }) {
     <>
       <JsonLd data={jsonLd} />
       <PageHero
-        image={servicePhoto[service.slug]}
+        image={serviceView[service.slug]}
         crumbs={[
           { name: "Solutions", path: "/solutions" },
           { name: service.name, path: `/solutions/${service.slug}` },
@@ -105,7 +105,6 @@ export function ServicePage({ service }: { service: Service }) {
       </Section>
 
       <section aria-labelledby="solution-title" className="relative isolate overflow-hidden border-t hairline bg-ink-2 py-24 md:py-36">
-        <div aria-hidden className="absolute -right-40 top-1/2 -z-10 h-[40rem] w-[40rem] -translate-y-1/2 bg-[radial-gradient(circle,rgba(57,123,255,0.16),transparent_65%)]" />
         <div className="container-x">
           <p className="label text-cyan">The solution</p>
           <h2 id="solution-title" className="display mt-8 max-w-[20ch] text-[clamp(2.4rem,6vw,5.6rem)] text-fg">

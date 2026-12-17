@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { coreViews } from "@/content/core";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -45,7 +45,7 @@ export default function VyronOpsPage() {
   return (
     <>
       <PageHero
-        image={photos.dashboardScreens}
+        image={coreViews.front}
         variant="launch"
         index="P/01"
         crumbs={[
@@ -126,7 +126,6 @@ export default function VyronOpsPage() {
       </section>
 
       <section id="demo" className="relative scroll-mt-24 border-t hairline bg-ink-2 py-20 md:py-28" aria-labelledby="demo-title">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_50%_0%,rgba(57,123,255,0.16),transparent_70%)]" />
         <div className="container-x relative">
           <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>

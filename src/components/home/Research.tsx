@@ -1,32 +1,24 @@
-import Image from "next/image";
 import Link from "next/link";
-import { articles, type ArticleCategory } from "@/content/articles";
-import { photos, type Photo } from "@/content/media";
-
-export const categoryPhoto: Record<ArticleCategory, Photo> = {
-  Automation: photos.dashboardScreens,
-  Agents: photos.serverRack,
-  "Document Intelligence": photos.documentPages,
-  "Custom AI": photos.codeCloseup,
-};
+import { articles } from "@/content/articles";
+import { ArticleCover } from "@/components/insights/ArticleCover";
 
 const fmt = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-/** Section 9: research and insights as a magazine spread: one lead story and a column of briefs. */
+/** Section 10: research and insights as a magazine spread: one lead story and a column of briefs. */
 export function Research() {
   // Lead with a cross-industry piece; industry-specific articles follow in the column.
   const lead = articles.find((a) => !a.slug.includes("real-estate")) ?? articles[0];
   const rest = articles.filter((a) => a.slug !== lead.slug);
-  const photo = categoryPhoto[lead.category];
   return (
     <section aria-labelledby="research-title" className="relative py-28 md:py-40">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-line-strong to-transparent" />
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
-            <p className="flex items-center gap-3 text-[0.8rem] text-dim">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
-              Research and insights
+            <p className="label flex items-center gap-3 text-silver">
+              <span aria-hidden className="h-px w-8 bg-gradient-to-r from-cyan to-transparent" />
+              <span className="text-cyan">10</span>
+              Insights
             </p>
             <h2 id="research-title" className="mt-6 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-normal leading-[1] tracking-[-0.045em] text-fg">
               Notes from the <span className="text-blue-soft">workbench.</span>
@@ -41,13 +33,7 @@ export function Research() {
         <div className="mt-16 grid gap-10 lg:grid-cols-12">
           <Link href={`/insights/${lead.slug}`} className="group lg:col-span-7">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem]">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="object-cover transition-transform duration-[1.6s] ease-out-expo group-hover:scale-105"
-              />
+              <ArticleCover category={lead.category} className="absolute inset-0 h-full w-full" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
               <span className="absolute left-5 top-5 rounded-full bg-ink/70 px-3 py-1 text-[0.75rem] text-silver ring-1 ring-inset ring-white/15 backdrop-blur">
                 {lead.category}
@@ -65,7 +51,7 @@ export function Research() {
               <li key={a.slug} className="border-t border-line first:border-t-0 lg:first:border-t">
                 <Link href={`/insights/${a.slug}`} className="group grid grid-cols-[6.5rem_1fr] gap-5 py-6">
                   <div className="relative aspect-square overflow-hidden rounded-xl">
-                    <Image src={categoryPhoto[a.category].src} alt="" fill sizes="7rem" className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-110" />
+                    <ArticleCover category={a.category} className="absolute inset-0 h-full w-full" />
                   </div>
                   <div>
                     <p className="text-[0.75rem] text-blue-soft">

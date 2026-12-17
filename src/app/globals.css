@@ -346,7 +346,7 @@ html.lenis, html.lenis body { height: auto; }
   pointer-events: none;
   transform-origin: 0 0;
   transform: rotate(45deg);
-  background: #6fb8ff;
+  background: #60a5fa;
   box-shadow: 0 0 10px 1px rgb(47 107 255 / 0.9);
 }
 .ticks::before {
@@ -387,4 +387,9 @@ html.lenis, html.lenis body { height: auto; }
   30% { opacity: 1; }
   80% { transform: translate(-50%, 14px); opacity: 0; }
   100% { opacity: 0; }
+}
+
+@keyframes eco-flow {
+  from { stroke-dashoffset: 350; }
+  to { stroke-dashoffset: 0; }
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { photos } from "@/content/media";
+import { coreViews } from "@/content/core";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { site } from "@/content/site";
@@ -23,8 +23,8 @@ export default function ContactPage() {
   return (
     <section className="relative isolate overflow-hidden pb-28 pt-28 md:pt-32">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] overflow-hidden">
-        <Image src={photos.darkDesk.src} alt="" fill priority sizes="100vw" className="object-cover opacity-45" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(3,5,10,0.95),rgba(3,5,10,0.7)_50%,rgba(3,5,10,0.85))]" />
+        <Image src={coreViews.low.src} alt="" fill priority sizes="100vw" className="object-cover object-right opacity-40" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,11,18,0.95),rgba(8,11,18,0.7)_50%,rgba(8,11,18,0.85))]" />
         <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-ink to-transparent" />
       </div>
       <div className="container-x">

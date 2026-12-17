@@ -1,34 +1,38 @@
+import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
-import { BackgroundVideo } from "@/components/media/BackgroundVideo";
-import { videos } from "@/content/media";
+import { Magnetic } from "@/components/ui/Magnetic";
 
-/** Section 10: the closing call to action over an aerial night film of a working city. */
+/** Section 11: the closing call to action, with the Intelligence Core seen from below. */
 export function ClosingPortal() {
   return (
-    <section aria-labelledby="cta-title" className="relative isolate overflow-hidden">
-      <div aria-hidden className="absolute inset-0 -z-20">
-        <BackgroundVideo video={videos.cityNight} />
+    <section aria-labelledby="cta-title" className="relative isolate overflow-hidden border-t border-line">
+      <div aria-hidden className="absolute inset-y-0 right-[-4%] -z-20 w-[min(52rem,80vw)] max-lg:opacity-40">
+        <Image src="/core/core-b.jpg" alt="" fill sizes="(min-width:1024px) 52rem, 80vw" className="object-contain object-center" />
       </div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_55%_at_50%_55%,rgba(3,5,10,0.55),rgba(3,5,10,0.92))]" />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-ink to-transparent" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-ink to-transparent" />
-      <div className="container-x flex min-h-[92svh] flex-col items-center justify-center py-32 text-center">
-        <p className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[0.8rem] text-silver backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
-          Start here
-        </p>
-        <h2 id="cta-title" className="mt-10 max-w-[17ch] font-display text-[clamp(2.6rem,6.4vw,6.6rem)] font-normal leading-[0.98] tracking-[-0.05em] text-fg">
-          Your next advantage starts with <span className="text-blue-soft">intelligent systems.</span>
-        </h2>
-        <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-silver">
-          Tell us about the workflow, the documents or the decision you want to improve. You&apos;ll get an honest answer on
-          whether AI is the right fit.
-        </p>
-        <div className="mt-12 flex flex-col gap-3 xs:flex-row">
-          <ButtonLink href="/contact">Discuss Your Project</ButtonLink>
-          <ButtonLink href="/products" variant="ghost">
-            Explore Our Products
-          </ButtonLink>
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,11,18,1)_0%,rgba(8,11,18,0.9)_40%,rgba(8,11,18,0)_70%)] max-lg:bg-[linear-gradient(180deg,rgba(8,11,18,0.6),rgba(8,11,18,0.95))]"
+      />
+      <div className="container-x flex min-h-[84svh] items-center py-32">
+        <div className="max-w-2xl">
+          <p className="label flex items-center gap-3 text-blue-soft">
+            <span aria-hidden className="h-px w-8 bg-blue-soft" />
+            11 · Start here
+          </p>
+          <h2 id="cta-title" className="display mt-8 text-[clamp(2.8rem,6.6vw,6.6rem)] text-fg">
+            Let&rsquo;s engineer what&rsquo;s next.
+          </h2>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
+            Have a business challenge worth solving? Let&rsquo;s explore what intelligent technology can do.
+          </p>
+          <div className="mt-12 flex flex-col gap-3 xs:flex-row">
+            <Magnetic>
+              <ButtonLink href="/contact">Start a Project</ButtonLink>
+            </Magnetic>
+            <ButtonLink href="/contact?call=1" variant="ghost">
+              Book a Discovery Call
+            </ButtonLink>
+          </div>
         </div>
       </div>
     </section>

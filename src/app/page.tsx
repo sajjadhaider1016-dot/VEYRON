@@ -1,34 +1,37 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { Statement } from "@/components/home/Statement";
-import { Divisions } from "@/components/home/Divisions";
-import { Capabilities } from "@/components/home/Capabilities";
+import { Ecosystem } from "@/components/home/Ecosystem";
 import { OpsShowcase } from "@/components/home/OpsShowcase";
-import { IndustriesEditorial } from "@/components/home/IndustriesEditorial";
-import { Engineering } from "@/components/home/Engineering";
+import { Divisions } from "@/components/home/Divisions";
+import { Process } from "@/components/home/Process";
 import { SelectedWork } from "@/components/home/SelectedWork";
-import { ClosingPortal } from "@/components/home/ClosingPortal";
+import { WhyVyron } from "@/components/home/WhyVyron";
+import { EngagementModels } from "@/components/home/EngagementModels";
 import { Research } from "@/components/home/Research";
+import { ClosingPortal } from "@/components/home/ClosingPortal";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} — ${site.tagline}` },
   description:
-    "VYRON builds AI-powered products, intelligent agents and custom automation systems: AI automation, AI agents, document intelligence and custom AI development, for businesses across industries, plus the VYRON Ops demo.",
+    "VYRON is a founder-led AI technology company engineering intelligent software, AI agents, business automation and document intelligence for businesses across industries. See the VYRON Ops demo.",
   alternates: { canonical: "/" },
 };
 
+/** Homepage: twelve sections, from the Intelligence Core to the footer. */
 export default function HomePage() {
   return (
     <>
       <Hero />
       <Statement />
-      <Capabilities />
+      <Ecosystem />
       <OpsShowcase />
       <Divisions />
-      <IndustriesEditorial />
+      <Process />
       <SelectedWork />
-      <Engineering />
+      <WhyVyron />
+      <EngagementModels />
       <Research />
       <ClosingPortal />
     </>

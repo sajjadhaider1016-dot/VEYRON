@@ -18,7 +18,7 @@ Company website and first-product demonstration for **VYRON**, a founder-led AI 
 | Framework | Next.js 16.5 (App Router, Turbopack, Cache Components / PPR), React 19, TypeScript (strict) |
 | Styling | Tailwind CSS 4 with design tokens in `src/app/globals.css` |
 | Motion | `motion` (Framer Motion) with `MotionConfig reducedMotion="user"`; `lenis` smooth scrolling (disabled for reduced motion and touch) |
-| Media | Self-hosted stock photography (Unsplash licence) and video (Pexels licence) in `public/media/`, registered in `src/content/media.ts`, credited in [`MEDIA_CREDITS.md`](MEDIA_CREDITS.md). Photos are served through `next/image` (AVIF/WebP); videos are muted H.264 loops with posters |
+| 3D | `three` + `@react-three/fiber` + `@react-three/postprocessing` for the VYRON Intelligence Core (`src/components/core/`). Stills of the core in `public/core/` (registered in `src/content/core.ts`) are used as the fallback and as inner-page visuals. No stock photography or video. |
 | Validation | `zod` (shared by browser and server) |
 | Database | PostgreSQL via `postgres` (porsager) — optional |
 | Email | Resend REST API via `fetch` — optional, no SDK |
@@ -177,14 +177,14 @@ Known limitation: the rate limiter is in-memory per server instance. For strict 
 ## Accessibility & performance
 
 Skip link, visible focus rings, keyboard-operable menu (Esc to close), WAI-ARIA tabs with arrow keys, native `<details>` FAQ, labelled form fields with linked error messages, `aria-live` status messages, reduced-motion support (CSS + motion + poster-only video), text contrast ≥ 4.5:1 for body and metadata colours.
-There is no WebGL. Background films are 1.7 MB or less, start from a poster image (no layout shift), play only while visible and the tab is active, and never play for reduced-motion or Save-Data users. Photos are resized to 2000 px masters and served responsively as AVIF/WebP. `/media/*` is cached for 30 days.
+The Intelligence Core loads in its own client chunk after first paint, behind a still image (`/core/core.jpg`) that also serves as the fallback when WebGL is missing or the scene fails. It renders only while visible and the tab is active, drops shadows, bloom and most particles on small or low-core devices, and holds still for reduced-motion users. `/core/*` is cached for 30 days.
 
-## Design system (v4)
+## Design system (v6: Intelligence Core)
 
-- **Palette:** ink `#03050a` / `#070b13` / `#0d1320`, electric blue `#3d7bff` with `#8fb3ff` and `#6fb8ff` accents, white type, silver `#c3cad8`.
-- **Type:** light (200–300) Inter Tight display with tight tracking, Instrument Serif italic for one accent phrase per heading, JetBrains Mono for small indices.
-- **Components:** pill buttons with an arrow chip, a floating capsule nav, photo-backed page heroes (`PageHero image=`), tabbed spec sheets, chamfered stage panels.
-- **Imagery rules:** stock media only shows places, objects and screens; never people presented as VYRON staff, clients or an office. Add new files to `src/content/media.ts` and `MEDIA_CREDITS.md`.
+- **Palette:** background `#080B12`, secondary `#0D1220`, surface `#111827`, accent `#2563EB`, electric `#60A5FA`, light blue `#93C5FD`, text `#F8FAFC` / `#94A3B8`, blue-grey hairlines. Electric blue is used sparingly.
+- **Type:** Space Grotesk headings, Inter body, IBM Plex Mono labels.
+- **Signature:** the VYRON Intelligence Core: a geodesic sphere of bevelled metal panels with seams and inlays of blue light, an inner glowing heart, and three lathe-turned rings carrying travelling pulses. Procedural studio reflections (three's RoomEnvironment, no HDR download), bloom and vignette. Slow rotation, pointer response, camera parallax and scroll lift. Test hook: `window.__vyronCoreTime` freezes the animation for screenshots.
+- **Motion:** masked headline reveal, word-by-word statement, ecosystem connection pulses, a scroll-filled process track, magnetic CTAs, a dark-curtain page transition (`src/app/template.tsx`, skipped on first load and for reduced motion), Lenis smooth scrolling.
 
 ## Deployment
 

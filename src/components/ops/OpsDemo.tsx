@@ -905,7 +905,7 @@ function ReviewBar({
   return (
     <div className="space-y-3 border-t hairline bg-ink/40 px-4 py-3">
       <label className="flex items-start gap-2.5 text-xs leading-relaxed text-muted">
-        <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#53D7F2]" />
+        <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#60A5FA]" />
         I have checked the extracted values against the source.
       </label>
       {blocking.length > 0 && <p className="text-xs text-bad">Approval is blocked until required values are provided: {blocking.join(" ")}</p>}

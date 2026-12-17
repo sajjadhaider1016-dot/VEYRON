@@ -281,7 +281,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
               name="discoveryCall"
               checked={wantsCall}
               onChange={(e) => setWantsCall(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-[#53D7F2]"
+              className="mt-1 h-4 w-4 shrink-0 accent-[#60A5FA]"
             />
             <span>
               Request a free discovery call
@@ -329,7 +329,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
             <input
               type="checkbox"
               name="consent"
-              className="mt-1 h-4 w-4 shrink-0 accent-[#53D7F2]"
+              className="mt-1 h-4 w-4 shrink-0 accent-[#60A5FA]"
               aria-invalid={!!errors.consent}
               aria-describedby={errors.consent ? "consent-error" : undefined}
             />
@@ -371,7 +371,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
         <button
           type="submit"
           disabled={status.kind === "submitting"}
-          className="inline-flex h-13 min-w-52 items-center justify-center gap-3 bg-fg px-7 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink shadow-[0_18px_50px_-18px_rgba(57,123,255,0.7)] transition-colors hover:bg-white disabled:opacity-60"
+          className="inline-flex h-13 min-w-52 items-center justify-center gap-3 bg-fg px-7 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink shadow-[0_18px_50px_-18px_rgba(37,99,235,0.7)] transition-colors hover:bg-white disabled:opacity-60"
         >
           {status.kind === "submitting" ? (
             <>

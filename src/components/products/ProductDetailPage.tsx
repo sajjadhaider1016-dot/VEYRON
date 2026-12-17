@@ -1,5 +1,5 @@
 import { PageHero } from "@/components/ui/PageHero";
-import { productPhoto } from "@/content/media";
+import { productView } from "@/content/core";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -16,7 +16,7 @@ export function ProductDetailPage({ product, detail }: { product: Product; detai
     <>
       <PageHero
         variant="launch"
-        image={productPhoto[product.slug]}
+        image={productView[product.slug]}
         index={`P/${product.slug.toUpperCase().slice(0, 3)}`}
         crumbs={[
           { name: "Products", path: "/products" },

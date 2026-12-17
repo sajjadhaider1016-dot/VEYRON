@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { coreViews } from "@/content/core";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Icon } from "@/components/ui/Icon";
@@ -19,7 +19,7 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero
-        image={photos.cityRiverDusk}
+        image={coreViews.side}
         index="I/00"
         crumbs={[{ name: "Industries", path: "/industries" }]}
         label="Industries"

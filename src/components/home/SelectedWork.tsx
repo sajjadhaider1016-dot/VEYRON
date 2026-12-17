@@ -15,9 +15,10 @@ export function SelectedWork() {
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="flex items-center gap-3 text-[0.8rem] text-dim">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
-              Selected projects
+            <p className="label flex items-center gap-3 text-silver">
+              <span aria-hidden className="h-px w-8 bg-gradient-to-r from-cyan to-transparent" />
+              <span className="text-cyan">07</span>
+              Selected work
             </p>
             <h2 id="work-title" className="mt-6 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-normal leading-[1] tracking-[-0.045em] text-fg">
               Built, not <span className="text-blue-soft">just described.</span>

@@ -11,16 +11,16 @@ const rawUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:300
 export const site = {
   name: "VYRON",
   legalName: "VYRON",
-  tagline: "AI Systems That Move Business Forward.",
+  tagline: "Intelligence that moves business forward.",
   statement:
-    "We engineer intelligent products, autonomous agents and business automation systems for businesses ready to work smarter.",
+    "We engineer intelligent software, AI agents, and automation systems that help businesses operate smarter.",
   description:
     "VYRON is a founder-led AI technology company building intelligent products, autonomous agents, and business automation systems.",
   url: rawUrl.replace(/\/+$/, ""),
   /** Public business email. Empty string means "not configured yet". */
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
   locale: "en_US",
-  themeColor: "#050608",
+  themeColor: "#080b12",
 } as const;
 
 export type SocialLink = { label: string; href: string };
@@ -37,10 +37,9 @@ export type NavItem = { label: string; href: string; description?: string };
 export const primaryNav: NavItem[] = [
   { label: "Solutions", href: "/solutions" },
   { label: "Products", href: "/products" },
-  { label: "Industries", href: "/industries" },
   { label: "Work", href: "/work" },
-  { label: "Research", href: "/insights" },
   { label: "About", href: "/about" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];
 

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import Image from "next/image";
-import { photos } from "@/content/media";
+import { coreViews } from "@/content/core";
 
 export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (
     <section className="relative isolate flex min-h-[85svh] items-center overflow-hidden pt-24">
-      <Image src={photos.facadeNight.src} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-25" />
+      <Image src={coreViews.hero.src} alt="" fill sizes="100vw" className="-z-10 object-cover object-right opacity-60" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
       <div className="container-x relative">
         <p className="eyebrow text-cyan">Error 404</p>

@@ -9,7 +9,7 @@ export function Workflow({ steps, label }: { steps: { label: string; detail: str
         <span aria-hidden className="absolute left-[15px] top-4 hidden h-px w-24 animate-[signal_4s_linear_infinite] bg-gradient-to-r from-transparent via-cyan to-transparent md:block" />
         {steps.map((s, i) => (
           <li key={s.label} className="relative flex gap-4 md:flex-col md:gap-5">
-            <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink-2 font-mono text-[0.7rem] text-cyan shadow-[inset_0_0_0_1px_rgba(111,184,255,0.6),0_0_18px_rgba(47,107,255,0.45)]">
+            <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink-2 font-mono text-[0.7rem] text-cyan shadow-[inset_0_0_0_1px_rgba(96,165,250,0.6),0_0_18px_rgba(37,99,235,0.45)]">
               {i + 1}
             </span>
             <span>

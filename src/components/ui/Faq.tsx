@@ -10,7 +10,7 @@ export function Faq({ items, withSchema = true }: { items: FaqItem[]; withSchema
         {items.map((item, i) => (
           <details
             key={item.q}
-            className="group rounded-2xl bg-white/[0.02] px-5 shadow-[inset_0_0_0_1px_rgba(148,170,214,0.12)] transition-colors open:bg-white/[0.04] open:shadow-[inset_0_0_0_1px_rgba(111,184,255,0.35)] md:px-7"
+            className="group rounded-2xl bg-white/[0.02] px-5 shadow-[inset_0_0_0_1px_rgba(148,170,214,0.12)] transition-colors open:bg-white/[0.04] open:shadow-[inset_0_0_0_1px_rgba(96,165,250,0.35)] md:px-7"
           >
             <summary className="flex cursor-pointer list-none items-center gap-5 py-5 text-left text-[1.05rem] text-fg md:text-lg [&::-webkit-details-marker]:hidden">
               <span className="font-mono text-[0.66rem] tracking-[0.18em] text-dim">{String(i + 1).padStart(2, "0")}</span>

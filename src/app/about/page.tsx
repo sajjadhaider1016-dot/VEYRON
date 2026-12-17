@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { coreViews } from "@/content/core";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -36,7 +36,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        image={photos.facadeNight}
+        image={coreViews.side}
         index="C/00"
         crumbs={[{ name: "About", path: "/about" }]}
         label="About VYRON"
@@ -76,7 +76,6 @@ export default function AboutPage() {
       />
 
       <section className="relative isolate overflow-hidden border-t hairline" aria-label="Mission and vision">
-        <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 h-[50rem] w-[50rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,rgba(57,123,255,0.12),transparent_65%)]" />
         <div className="container-x py-24 md:py-36">
           <p className="label text-cyan">Mission</p>
           <p className="display mt-6 max-w-[22ch] text-[clamp(2.2rem,5.4vw,5rem)] text-fg">

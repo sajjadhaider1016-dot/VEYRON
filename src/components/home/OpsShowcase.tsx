@@ -22,14 +22,14 @@ export function OpsShowcase() {
   return (
     <section aria-labelledby="ops-title" className="relative isolate overflow-hidden pb-28 pt-28 md:pb-40 md:pt-40">
       {/* Light shaft and floor */}
-      <div aria-hidden className="absolute left-1/2 top-0 -z-10 h-[46rem] w-[min(70rem,140vw)] -translate-x-1/2 bg-[conic-gradient(from_180deg_at_50%_0%,transparent_160deg,rgba(111,184,255,0.16)_175deg,rgba(207,224,255,0.22)_180deg,rgba(111,184,255,0.16)_185deg,transparent_200deg)] blur-xl" />
-      <div aria-hidden className="absolute inset-x-0 top-[44%] -z-10 h-[40rem] [background:linear-gradient(to_bottom,transparent,rgba(3,5,10,1)),repeating-linear-gradient(90deg,rgba(148,170,214,0.08)_0_1px,transparent_1px_80px)] [transform:perspective(800px)_rotateX(62deg)] origin-top" />
+      <div aria-hidden className="absolute left-1/2 top-0 -z-10 h-[46rem] w-[min(70rem,140vw)] -translate-x-1/2 bg-[conic-gradient(from_180deg_at_50%_0%,transparent_160deg,rgba(96,165,250,0.16)_175deg,rgba(207,224,255,0.22)_180deg,rgba(96,165,250,0.16)_185deg,transparent_200deg)] blur-xl" />
+      <div aria-hidden className="absolute inset-x-0 top-[44%] -z-10 h-[40rem] [background:linear-gradient(to_bottom,transparent,rgba(8,11,18,1)),repeating-linear-gradient(90deg,rgba(148,170,214,0.08)_0_1px,transparent_1px_80px)] [transform:perspective(800px)_rotateX(62deg)] origin-top" />
 
       <div className="container-x">
         <Reveal className="mx-auto max-w-4xl text-center">
-          <p className="inline-flex items-center gap-3 rounded-full border border-line bg-white/[0.03] px-4 py-1.5 text-[0.8rem] text-silver">
-            <span className="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_10px_#5ee0a8]" aria-hidden />
-            Flagship product · Interactive demo
+          <p className="label inline-flex items-center gap-3 text-silver">
+            <span className="text-cyan">04</span>
+            Our products · VYRON Ops interactive demo
           </p>
           <h2 id="ops-title" className="mt-8 font-display text-[clamp(3.4rem,11vw,10rem)] font-normal leading-[0.9] tracking-[-0.06em] text-fg">
             VYRON <span className="volt">Ops</span>
@@ -82,7 +82,7 @@ export function OpsShowcase() {
             <Reveal key={p.slug} delay={i * 0.08}>
               <Link href={p.href!} className="group relative block overflow-hidden rounded-[2rem] border border-line bg-[linear-gradient(160deg,rgba(255,255,255,0.05),rgba(255,255,255,0)_45%)] p-8 md:p-12">
                 <span aria-hidden className="absolute -bottom-px left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-cyan to-transparent opacity-60 transition-opacity duration-700 group-hover:opacity-100" />
-                <span aria-hidden className="absolute -bottom-40 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(61,123,255,0.22),transparent_65%)] opacity-70 transition-opacity duration-700 group-hover:opacity-100" />
+                <span aria-hidden className="absolute -bottom-40 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.22),transparent_65%)] opacity-70 transition-opacity duration-700 group-hover:opacity-100" />
                 <div className="relative flex flex-wrap items-center justify-between gap-3">
                   <span className="rounded-full bg-volt/15 px-3 py-1 text-[0.75rem] text-blue-soft ring-1 ring-inset ring-volt/40">{p.status}</span>
                   <span className="text-[0.78rem] text-dim">{p.origin}</span>

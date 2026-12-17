@@ -8,7 +8,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "h-13 bg-volt pl-7 pr-3 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_1px_rgba(143,179,255,0.45),0_14px_44px_-10px_rgba(47,107,255,0.85)] hover:bg-[#4f88ff] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_0_0_1px_rgba(207,224,255,0.7),0_18px_60px_-8px_rgba(47,107,255,1)] active:scale-[0.98] before:absolute before:inset-y-0 before:left-0 before:w-1/3 before:-translate-x-[120%] before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent hover:before:animate-[sweep_0.9s_ease-out]",
+    "h-13 bg-volt pl-7 pr-3 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_30px_-14px_rgba(37,99,235,0.7)] hover:bg-[#3b74f0] active:scale-[0.98] before:absolute before:inset-y-0 before:left-0 before:w-1/3 before:-translate-x-[120%] before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent hover:before:animate-[sweep_0.9s_ease-out]",
   ghost:
     "h-13 bg-white/[0.03] pl-7 pr-3 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_0_1px_rgba(178,196,232,0.28)] backdrop-blur-md hover:bg-white/[0.07] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_0_0_1px_rgba(207,224,255,0.6)] active:scale-[0.98]",
   link: "h-auto px-0 text-fg underline-offset-[6px] hover:underline",

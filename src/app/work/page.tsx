@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { coreViews } from "@/content/core";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
@@ -27,7 +27,7 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
-        image={photos.codeCloseup}
+        image={coreViews.side}
         index="W/00"
         crumbs={[{ name: "Work", path: "/work" }]}
         label="Selected work"

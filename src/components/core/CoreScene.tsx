@@ -250,20 +250,12 @@ function Dust({ count }: { count: number }) {
 }
 
 /* ------------------------------------------------------------- environment */
-function Environment() {
-  const { gl, scene } = useThree();
-  useEffect(() => {
-    const pmrem = new THREE.PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = env;
-    scene.environmentIntensity = 0.45;
-    return () => {
-      scene.environment = null;
-      env.dispose();
-      pmrem.dispose();
-    };
-  }, [gl, scene]);
-  return null;
+/** Procedural studio reflections (no HDR download), set once when the canvas is created. */
+function applyEnvironment(gl: THREE.WebGLRenderer, scene: THREE.Scene) {
+  const pmrem = new THREE.PMREMGenerator(gl);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.45;
+  pmrem.dispose();
 }
 
 /* ------------------------------------------------------------- rig */
@@ -271,7 +263,8 @@ const pointer = { x: 0, y: 0 };
 
 function Rig({ animate }: { animate: boolean }) {
   const group = useRef<THREE.Group>(null);
-  const { size, camera } = useThree();
+  const placed = useRef(false);
+  const { size } = useThree();
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -288,11 +281,13 @@ function Rig({ animate }: { animate: boolean }) {
     const aspect = size.width / size.height;
     // Sit to the right of the headline on wide screens; centred and smaller on portrait.
     const wide = aspect > 1.15;
-    const targetX = wide ? Math.min(2.6, (aspect - 1) * 3.2) : 0;
-    const targetY = wide ? 0 : 0.9;
-    const scale = wide ? 1 : 0.78;
+    const targetX = wide ? Math.min(3, (aspect - 1) * 4.2) : 0;
+    const targetY = wide ? 0 : 1.6;
+    const scale = wide ? 1 : 0.52;
     const scroll = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
-    const k = animate ? Math.min(1, dt * 2.5) : 1;
+    // Snap into place on the first frame, then ease.
+    const k = animate && placed.current ? Math.min(1, dt * 2.5) : 1;
+    placed.current = true;
     g.position.x += (targetX - g.position.x) * k;
     g.position.y += (targetY + scroll * 1.2 - g.position.y) * k;
     g.scale.setScalar(scale * (1 - scroll * 0.12));
@@ -303,9 +298,10 @@ function Rig({ animate }: { animate: boolean }) {
     g.rotation.x += (rx - g.rotation.x) * k;
     g.rotation.y += (ry - g.rotation.y) * k;
     // Gentle camera parallax.
-    camera.position.x += (pointer.x * 0.35 - camera.position.x) * k * 0.5;
-    camera.position.y += (-pointer.y * 0.2 + 0.2 - camera.position.y) * k * 0.5;
-    camera.lookAt(0, 0, 0);
+    const cam = state.camera;
+    cam.position.x += (pointer.x * 0.35 - cam.position.x) * k * 0.5;
+    cam.position.y += (-pointer.y * 0.2 + 0.2 - cam.position.y) * k * 0.5;
+    cam.lookAt(0, 0, 0);
   });
 
   return (
@@ -343,10 +339,10 @@ export default function CoreScene({
         gl.toneMappingExposure = 1.05;
         scene.background = new THREE.Color(BG);
         scene.fog = new THREE.Fog(BG, 9, 22);
+        applyEnvironment(gl, scene);
         onReady?.();
       }}
     >
-      <Environment />
       <ambientLight intensity={0.08} />
       <directionalLight position={[-4, 6, 5]} intensity={1.6} color="#e8eefc" castShadow={!compact} shadow-mapSize={[1024, 1024]} />
       <directionalLight position={[5, -2, -4]} intensity={2.4} color="#3b82f6" />

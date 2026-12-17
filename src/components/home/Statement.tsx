@@ -3,12 +3,12 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 
-/** Each entry is one word; `a` marks the words set in the serif accent. */
+/** Each entry is one word; `a` marks the words set in electric blue. */
 const WORDS: { w: string; a?: boolean }[] = [
-  { w: "Most" }, { w: "businesses" }, { w: "don't" }, { w: "need" }, { w: "more" }, { w: "software." },
-  { w: "They" }, { w: "need" }, { w: "systems" }, { w: "that" },
-  { w: "read,", a: true }, { w: "reason", a: true }, { w: "and" }, { w: "act,", a: true },
-  { w: "and" }, { w: "show" }, { w: "their" }, { w: "work." },
+  { w: "VYRON" }, { w: "engineers" }, { w: "intelligent" }, { w: "systems" }, { w: "for" }, { w: "modern" }, { w: "businesses:" },
+  { w: "software" }, { w: "that" },
+  { w: "reads,", a: true }, { w: "reasons", a: true }, { w: "and" }, { w: "acts,", a: true },
+  { w: "and" }, { w: "shows" }, { w: "its" }, { w: "work." },
 ];
 
 function Word({ word, accent, range, progress }: { word: string; accent?: boolean; range: [number, number]; progress: MotionValue<number> }) {
@@ -34,20 +34,20 @@ export function Statement() {
   return (
     <section id="statement" aria-labelledby="statement-title" className="relative isolate overflow-hidden py-32 md:py-48">
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-blue/60 to-transparent" />
-      <div aria-hidden className="absolute left-1/2 top-0 -z-10 h-[34rem] w-[70rem] -translate-x-1/2 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(61,123,255,0.18),transparent_70%)]" />
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-2">
-            <p className="flex items-center gap-3 text-[0.8rem] text-dim">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
-              Positioning
+            <p className="label flex items-center gap-3 text-silver">
+              <span aria-hidden className="h-px w-8 bg-gradient-to-r from-cyan to-transparent" />
+              <span className="text-cyan">02</span>
+              Company
             </p>
             <div aria-hidden className="relative mt-8 hidden h-64 w-px bg-line lg:block">
-              <motion.span style={reduce ? { height: "100%" } : { height: beam }} className="absolute left-0 top-0 w-px bg-gradient-to-b from-cyan to-volt shadow-[0_0_12px_#6fb8ff]" />
+              <motion.span style={reduce ? { height: "100%" } : { height: beam }} className="absolute left-0 top-0 w-px bg-gradient-to-b from-cyan to-volt" />
             </div>
           </div>
           <div ref={ref} className="lg:col-span-10">
-            <h2 id="statement-title" className="font-display text-[clamp(2.3rem,6.2vw,6.8rem)] font-normal leading-[1.02] tracking-[-0.045em] text-fg">
+            <h2 id="statement-title" className="font-display text-[clamp(2.2rem,5.4vw,5.8rem)] font-normal leading-[1.02] tracking-[-0.045em] text-fg">
               {reduce
                 ? WORDS.map((x) => x.w).join(" ")
                 : WORDS.map((x, i) => (

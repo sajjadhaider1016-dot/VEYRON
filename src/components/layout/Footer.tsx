@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="relative isolate overflow-hidden bg-ink">
       {/* Horizon light */}
       <div aria-hidden className="beam absolute inset-x-0 top-0 opacity-70" />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[28rem] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(47,107,255,0.16),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[28rem] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(37,99,235,0.16),transparent_70%)]" />
 
       <div className="container-x pt-20 md:pt-28">
         <div className="grid gap-16 lg:grid-cols-12">

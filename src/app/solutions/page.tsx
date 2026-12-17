@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { coreViews } from "@/content/core";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -28,7 +28,7 @@ export default function SolutionsPage() {
   return (
     <>
       <PageHero
-        image={photos.towersUpward}
+        image={coreViews.front}
         index="S/00"
         crumbs={[{ name: "Solutions", path: "/solutions" }]}
         label="VYRON AI Solutions"

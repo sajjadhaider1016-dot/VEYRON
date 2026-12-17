@@ -2,20 +2,23 @@
 
 17 December 2026 · Branch `vyron-build`, PR #1. **Nothing is deployed.**
 
-## 0. Latest pass: photo and video rebuild (v4)
+## 0. Latest pass: premium cinematic 3D transformation (v6)
 
-The founder rejected the previous site and then the coded 3D hero. The site now uses professional stock photography and film.
+Built from the founder's master brief, starting from the restored v4 code. Earlier versions stay in git history (v4: 20651a4, v5: b476c9e).
 
-| Change | Evidence |
-| --- | --- |
-| Coded 3D removed; `three`, `@react-three/fiber`, `@react-three/postprocessing`, `postprocessing` uninstalled | `package.json`; build output has no WebGL chunk |
-| 3 videos + 21 photos, licensed (Pexels / Unsplash), self-hosted and credited | `public/media/`, `src/content/media.ts`, `MEDIA_CREDITS.md` |
-| New homepage (11 distinct sections) and photographic heroes on every inner page | Screenshots in `/mnt/project-files/vyron-redesign/v4-media/` |
-| Broadened beyond property: business operations leads, real estate last; Ops framed as a general business inbox | `src/content/industries.ts`, Ops page copy |
-| Quality gates on the production build | lint clean, typecheck clean, 18/18 unit tests, `next build` passes (39 pages), `npm audit --omit=dev` 0 vulnerabilities, 390 px overflow check on 22 routes, contact → PostgreSQL → admin flow, Ops paste/override/approve |
+**Visual transformation.** Brief palette and typography on every page; the VYRON Intelligence Core (a real-time metal sculpture) as the hero; stock photos and video removed in favour of renders of the core; restrained glows.
 
-Media to-do before launch: photographer names could not be fetched in the build environment (only the image CDNs were reachable). Credit is not required by either licence, but `MEDIA_CREDITS.md` lists every source link if you want visible credits.
+**Pages updated.** Homepage (12 sections), Solutions, AI Automation, AI Agents, Document Intelligence, Custom AI Development, Products, VYRON Ops, InsightDocs, PDFora, Industries (5), Work, Pricing, Insights and articles, About, Contact, legal pages, 404. Inner pages share the new design system and each keeps its own composition (spec sheets, launch layouts, company profile, estimator).
 
+**3D and motion.** Intelligence Core with pointer response, parallax, scroll lift, bloom, adaptive quality and still-image fallback; ecosystem connection pulses; scroll-filled process track; word-by-word statement; magnetic CTAs; page transitions; reduced-motion respected.
+
+**Functionality preserved and tested.** Contact form to PostgreSQL, discovery-call requests (now also via `?call=1`), private admin with scrypt password and signed session, lead status and notes, Ops demo (sample inbox, paste API, override, approve), pricing estimator, Insights search and filter, all routes and redirects.
+
+**New dependencies.** `three`, `@react-three/fiber`, `postprocessing`, `@react-three/postprocessing` (dev: `@types/three`). GSAP was not added: motion and Lenis already cover the animation needs.
+
+**Results.** Lint clean, typecheck clean, 18/18 unit tests, `next build` passes (39 pages), no console errors on the tested pages, no horizontal overflow at 390 px on 19 routes.
+
+**Remaining issues.** The 3D renders were checked in a software renderer; frame rate on real GPUs has not been measured. Founder details, social links, business email and production environment variables still need to be supplied. Nothing is deployed.
 
 ## 1. What works (verified)
 

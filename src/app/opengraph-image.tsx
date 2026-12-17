@@ -35,18 +35,18 @@ export default function OpengraphImage() {
               width: n.s,
               height: n.s,
               borderRadius: 999,
-              background: i % 4 === 0 ? "#53D7F2" : "#6D9DFF",
+              background: i % 4 === 0 ? "#60A5FA" : "#6D9DFF",
               opacity: 0.85,
             }}
           />
         ))}
         <div style={{ position: "absolute", left: 760, top: 195, width: 240, height: 240, borderRadius: 999, border: "1px solid rgba(83,215,242,0.35)", display: "flex" }} />
-        <div style={{ position: "absolute", left: 830, top: 265, width: 100, height: 100, borderRadius: 999, background: "radial-gradient(circle, rgba(83,215,242,0.9), rgba(57,123,255,0.25) 55%, rgba(57,123,255,0) 75%)", display: "flex" }} />
+        <div style={{ position: "absolute", left: 830, top: 265, width: 100, height: 100, borderRadius: 999, background: "radial-gradient(circle, rgba(83,215,242,0.9), rgba(37,99,235,0.25) 55%, rgba(37,99,235,0) 75%)", display: "flex" }} />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "72px 80px", width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <svg width="52" height="52" viewBox="0 0 32 32">
               <path d="M4.5 6.5h5.8L16 19.4l5.7-12.9h5.8L18.6 26h-5.2z" fill="#397BFF" />
-              <circle cx="16" cy="8.6" r="2.15" fill="#53D7F2" />
+              <circle cx="16" cy="8.6" r="2.15" fill="#60A5FA" />
             </svg>
             <div style={{ fontSize: 30, letterSpacing: 12, fontWeight: 600 }}>VYRON</div>
           </div>

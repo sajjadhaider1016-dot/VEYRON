@@ -47,7 +47,7 @@ export function OpsInterface({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`overflow-hidden border border-line-strong bg-[#08090c] text-left shadow-[0_60px_160px_-40px_rgba(57,123,255,0.35),0_0_0_1px_rgba(255,255,255,0.03)] ${className}`}
+      className={`overflow-hidden border border-line-strong bg-[#08090c] text-left shadow-[0_60px_160px_-40px_rgba(37,99,235,0.35),0_0_0_1px_rgba(255,255,255,0.03)] ${className}`}
       role="img"
       aria-label={`VYRON Ops review screen with sample data: ${l.propertyName.value}, net operating income ${formatMetric(m.netOperatingIncome.value, "currency")}, cap rate ${formatMetric(m.capRate.value, "percent")}, awaiting human review.`}
     >
@@ -56,7 +56,7 @@ export function OpsInterface({ className = "" }: { className?: string }) {
         <div className="flex items-center gap-3">
           <svg viewBox="0 0 32 32" className="h-4 w-4" aria-hidden>
             <path d="M4.5 6.5h5.8L16 19.4l5.7-12.9h5.8L18.6 26h-5.2z" fill="#C9CED8" />
-            <circle cx="16" cy="8.6" r="2.15" fill="#53D7F2" />
+            <circle cx="16" cy="8.6" r="2.15" fill="#60A5FA" />
           </svg>
           <span className="label text-fg">VYRON Ops</span>
           <span className="label hidden text-dim sm:inline">/ Inbox / {l.propertyName.value}</span>

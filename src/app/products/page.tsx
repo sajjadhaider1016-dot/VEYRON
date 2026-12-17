@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
+import { coreViews } from "@/content/core";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -28,7 +28,7 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero
-        image={photos.circuitGlass}
+        image={coreViews.front}
         index="P/00"
         crumbs={[{ name: "Products", path: "/products" }]}
         label="VYRON Products"
@@ -75,7 +75,7 @@ export default function ProductsPage() {
               id={p.slug}
               className={`relative isolate overflow-hidden border-b hairline ${flagship ? "bg-ink-2" : ""}`}
             >
-              {flagship && <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[40rem] w-[40rem] bg-[radial-gradient(circle,rgba(57,123,255,0.2),transparent_65%)]" />}
+              {flagship && <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[40rem] w-[40rem] bg-[radial-gradient(circle,rgba(37,99,235,0.2),transparent_65%)]" />}
               <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-3">

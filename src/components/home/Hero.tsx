@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ButtonLink } from "@/components/ui/Button";
 import { CoreStage } from "@/components/core/CoreStage";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -90,10 +91,14 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1.05, ease }}
           >
-            <ButtonLink href="/solutions">Explore Our Solutions</ButtonLink>
-            <ButtonLink href="/contact?call=1" variant="ghost">
-              Book a Discovery Call
-            </ButtonLink>
+            <Magnetic>
+              <ButtonLink href="/solutions">Explore Our Solutions</ButtonLink>
+            </Magnetic>
+            <Magnetic>
+              <ButtonLink href="/contact?call=1" variant="ghost">
+                Book a Discovery Call
+              </ButtonLink>
+            </Magnetic>
           </motion.div>
         </div>
       </motion.div>

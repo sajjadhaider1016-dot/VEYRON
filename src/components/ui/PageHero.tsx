@@ -1,21 +1,26 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
-import type { Photo } from "@/content/media";
+import type { CoreView } from "@/content/core";
 
-/** Photographic backdrop: the image sits behind a dark grade so type stays readable. */
-function Backdrop({ image, align = "left" }: { image: Photo; align?: "left" | "center" }) {
+/** The Intelligence Core still, set to the right of the headline (or centred behind it). */
+function Backdrop({ image, align = "left" }: { image: CoreView; align?: "left" | "center" }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <Image src={image.src} alt="" fill priority sizes="100vw" className="animate-[fade-zoom_1.4s_var(--ease-out-expo)_both] object-cover opacity-60 motion-reduce:animate-none" />
+      <div
+        className={`absolute top-0 h-full ${
+          align === "center" ? "left-1/2 w-[min(70rem,140vw)] -translate-x-1/2 opacity-25" : "right-[-4%] w-[min(50rem,80vw)] opacity-70 max-lg:opacity-25"
+        }`}
+      >
+        <Image src={image.src} alt="" fill priority sizes="60vw" className="animate-[fade-zoom_1.6s_var(--ease-out-expo)_both] object-contain object-center motion-reduce:animate-none" />
+      </div>
       <div
         className={`absolute inset-0 ${
           align === "center"
-            ? "bg-[radial-gradient(ellipse_70%_70%_at_50%_45%,rgba(3,5,10,0.55),rgba(3,5,10,0.95))]"
-            : "bg-[linear-gradient(90deg,rgba(3,5,10,0.96)_0%,rgba(3,5,10,0.82)_45%,rgba(3,5,10,0.45)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(3,5,10,0.7),rgba(3,5,10,0.92))]"
+            ? "bg-[radial-gradient(ellipse_60%_60%_at_50%_45%,rgba(8,11,18,0.35),rgba(8,11,18,0.95))]"
+            : "bg-[linear-gradient(90deg,rgba(8,11,18,1)_0%,rgba(8,11,18,0.9)_42%,rgba(8,11,18,0.15)_75%)] max-lg:bg-[linear-gradient(180deg,rgba(8,11,18,0.7),rgba(8,11,18,0.95))]"
         }`}
       />
-      <div className="absolute inset-0 bg-[rgba(20,40,90,0.22)] mix-blend-multiply" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
     </div>
   );
@@ -28,7 +33,7 @@ function Atmosphere({ shaft = "right" }: { shaft?: "right" | "center" }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div
-        className={`absolute top-0 h-[120%] w-[38rem] bg-[linear-gradient(180deg,rgba(111,184,255,0.22),rgba(47,107,255,0.06)_45%,transparent_75%)] [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)] ${
+        className={`absolute top-0 h-[120%] w-[38rem] bg-[linear-gradient(180deg,rgba(96,165,250,0.22),rgba(37,99,235,0.06)_45%,transparent_75%)] [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)] ${
           shaft === "center" ? "left-1/2 -translate-x-1/2" : "right-[6%]"
         }`}
       />
@@ -68,8 +73,8 @@ export function PageHero({
   index?: string;
   /** Optional page-specific visual shown beside the headline (editorial) or below it (launch). */
   visual?: ReactNode;
-  /** Optional photograph used as the hero backdrop. */
-  image?: Photo;
+  /** Optional Intelligence Core still used as the hero visual. */
+  image?: CoreView;
 }) {
   const hud = (
     <div className="flex items-center justify-between gap-6">
@@ -79,7 +84,7 @@ export function PageHero({
   );
   const eyebrow = (
     <p className="label flex items-center gap-3 text-silver">
-      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_3px_rgba(47,107,255,0.8)]" />
+      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_3px_rgba(37,99,235,0.8)]" />
       {label}
     </p>
   );
@@ -87,7 +92,7 @@ export function PageHero({
   if (variant === "launch") {
     return (
       <section className="relative isolate overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
-        {image ? <Backdrop image={image} align="center" /> : <Atmosphere shaft="center" />}
+        {image && !visual ? <Backdrop image={image} align="center" /> : <Atmosphere shaft="center" />}
         <div className="container-x">
           {hud}
           <div className="pt-16 text-center md:pt-24">
@@ -105,7 +110,7 @@ export function PageHero({
   if (variant === "blueprint") {
     return (
       <section className="relative isolate overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
-        {image ? <Backdrop image={image} /> : <Atmosphere />}
+        {image && !aside && !visual ? <Backdrop image={image} /> : <Atmosphere />}
         <div aria-hidden className="absolute inset-0 -z-10 [background-image:radial-gradient(rgba(148,170,214,0.16)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_60%_60%_at_70%_40%,black,transparent)]" />
         <div className="container-x">
           {hud}
@@ -129,7 +134,7 @@ export function PageHero({
 
   return (
     <section className="relative isolate overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
-      {image ? <Backdrop image={image} /> : <Atmosphere />}
+      {image && !aside && !visual ? <Backdrop image={image} /> : <Atmosphere />}
       <div className="container-x">
         {hud}
         <div className={`mt-16 grid grid-cols-[minmax(0,1fr)] gap-14 md:mt-24 ${aside || visual ? "lg:grid-cols-12 lg:items-end" : ""}`}>

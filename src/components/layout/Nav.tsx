@@ -71,8 +71,7 @@ export function Nav() {
 
           <ul className="hidden items-center gap-0.5 lg:flex">
             {primaryNav
-              .filter((item) => item.href !== "/contact")
-              .map((item) => {
+                            .map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
                   <li key={item.href}>
@@ -86,7 +85,7 @@ export function Nav() {
                       {item.label}
                       <span
                         aria-hidden
-                        className={`absolute bottom-0.5 left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-cyan shadow-[0_0_10px_2px_rgba(47,107,255,0.9)] transition-opacity duration-300 ${
+                        className={`absolute bottom-0.5 left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-cyan shadow-[0_0_10px_2px_rgba(37,99,235,0.9)] transition-opacity duration-300 ${
                           active ? "opacity-100" : "opacity-0 group-hover:opacity-70"
                         }`}
                       />
@@ -98,11 +97,10 @@ export function Nav() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/contact"
-              aria-current={pathname === "/contact" ? "page" : undefined}
-              className="group hidden h-10 items-center gap-2.5 rounded-full bg-volt pl-5 pr-1.5 text-[0.85rem] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_30px_-8px_rgba(47,107,255,0.9)] transition-colors duration-300 hover:bg-[#4f88ff] sm:inline-flex md:h-11"
+              href="/contact?call=1"
+              className="group hidden h-10 items-center gap-2.5 rounded-full bg-volt pl-5 pr-1.5 text-[0.85rem] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-colors duration-300 hover:bg-[#3b74f0] sm:inline-flex md:h-11"
             >
-              Start a project
+              Book a Call
               <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-volt md:h-8 md:w-8">
                 <svg viewBox="0 0 16 16" className="h-3 w-3 -rotate-45 transition-transform duration-500 group-hover:rotate-0">
                   <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" />
@@ -137,7 +135,7 @@ export function Nav() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <div aria-hidden className="absolute inset-x-0 top-0 h-[60vh] bg-[radial-gradient(70%_60%_at_80%_0%,rgba(47,107,255,0.35),transparent_70%)]" />
+            <div aria-hidden className="absolute inset-x-0 top-0 h-[60vh] bg-[radial-gradient(70%_60%_at_80%_0%,rgba(37,99,235,0.35),transparent_70%)]" />
             <div className="container-x relative flex min-h-full flex-col pb-8 pt-28">
               <p className="label mb-6 text-dim">Menu</p>
               <ul className="flex flex-col">
@@ -163,11 +161,11 @@ export function Nav() {
               <div className="beam mt-10 opacity-60" aria-hidden />
               <div className="mt-auto pt-10">
                 <Link
-                  href="/contact"
+                  href="/contact?call=1"
                   onClick={() => setOpen(false)}
-                  className="flex h-14 w-full items-center justify-center rounded-full bg-volt text-[0.95rem] font-medium text-white shadow-[0_14px_40px_-10px_rgba(47,107,255,0.9)]"
+                  className="flex h-14 w-full items-center justify-center rounded-full bg-volt text-[0.95rem] font-medium text-white"
                 >
-                  Start a project
+                  Book a Call
                 </Link>
               </div>
             </div>

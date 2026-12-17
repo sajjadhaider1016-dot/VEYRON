@@ -27,9 +27,10 @@ export function Divisions() {
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
-            <p className="flex items-center gap-3 text-[0.8rem] text-dim">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
-              Services and engagements
+            <p className="label flex items-center gap-3 text-silver">
+              <span aria-hidden className="h-px w-8 bg-gradient-to-r from-cyan to-transparent" />
+              <span className="text-cyan">05</span>
+              Services
             </p>
             <h2 id="services-title" className="mt-6 max-w-[16ch] font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-normal leading-[1] tracking-[-0.045em] text-fg">
               Engineered engagements, <span className="text-blue-soft">scoped honestly.</span>
@@ -56,7 +57,7 @@ export function Divisions() {
                   sel === i ? "bg-white/[0.04]" : "hover:bg-white/[0.02]"
                 }`}
               >
-                <span aria-hidden className={`absolute inset-y-0 left-0 w-[2px] transition-opacity duration-500 ${sel === i ? "bg-cyan opacity-100 shadow-[0_0_14px_#6fb8ff]" : "opacity-0"}`} />
+                <span aria-hidden className={`absolute inset-y-0 left-0 w-[2px] transition-opacity duration-500 ${sel === i ? "bg-cyan opacity-100" : "opacity-0"}`} />
                 <span className={`font-mono text-xs ${sel === i ? "text-cyan" : "text-dim"}`}>S/0{i + 1}</span>
                 <span className="flex-1">
                   <span className={`block font-display text-[clamp(1.3rem,2vw,1.75rem)] font-normal tracking-[-0.03em] ${sel === i ? "text-fg" : "text-silver"}`}>
@@ -73,7 +74,6 @@ export function Divisions() {
 
           {/* Spec */}
           <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${s.slug}`} className="relative p-6 md:p-10 lg:col-span-7">
-            <div aria-hidden className="absolute right-0 top-0 h-60 w-60 bg-[radial-gradient(circle_at_top_right,rgba(61,123,255,0.2),transparent_70%)]" />
             <p className="relative max-w-xl text-lg leading-relaxed text-silver">{s.summary}</p>
             <dl className="relative mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
               {rows.map((r) => (

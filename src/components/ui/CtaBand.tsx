@@ -19,8 +19,8 @@ export function CtaBand({
   return (
     <section className="relative isolate overflow-hidden">
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-cyan/70 to-transparent shadow-[0_0_40px_6px_rgba(47,107,255,0.5)]" />
-        <div className="absolute left-1/2 top-1/2 h-[36rem] w-[90rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(47,107,255,0.22),transparent_70%)]" />
+        <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-cyan/70 to-transparent shadow-[0_0_40px_6px_rgba(37,99,235,0.5)]" />
+        <div className="absolute left-1/2 top-1/2 h-[36rem] w-[90rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(37,99,235,0.22),transparent_70%)]" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 [background-image:linear-gradient(to_right,rgba(148,170,214,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,170,214,0.08)_1px,transparent_1px)] [background-size:80px_40px] [mask-image:linear-gradient(to_top,black,transparent)] [transform:perspective(600px)_rotateX(55deg)] origin-bottom" />
       </div>
       <div className="container-x relative py-32 text-center md:py-48">
