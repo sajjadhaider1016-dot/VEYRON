@@ -27,7 +27,7 @@ export function CtaBand({
         className="absolute left-1/2 top-full h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 border border-cyan/15"
       />
       <div className="container-x relative py-28 text-center md:py-40">
-        <h2 className="display mx-auto max-w-4xl text-[clamp(2.4rem,6vw,5.2rem)] text-fg">{title}</h2>
+        <h2 className="display mx-auto max-w-5xl text-[clamp(2.6rem,7vw,6.4rem)] text-fg">{title}</h2>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">{body}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <ButtonLink href={primary.href}>{primary.label}</ButtonLink>

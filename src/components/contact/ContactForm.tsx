@@ -11,7 +11,7 @@ type Status =
   | { kind: "error"; message: string; code?: string };
 
 const inputCls =
-  "mt-2 block w-full border bg-ink/60 px-4 py-3 text-[0.95rem] text-fg placeholder:text-dim transition-colors focus:outline-none focus:ring-0";
+  "mt-1 block w-full border-0 border-b bg-transparent px-0 py-3 text-lg text-fg placeholder:text-dim transition-colors focus:outline-none focus:ring-0";
 
 export function ContactForm({ publicEmail }: { publicEmail: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -90,13 +90,13 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
 
   if (status.kind === "success")
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="glass p-8 md:p-10">
+      <div ref={statusRef} tabIndex={-1} role="status" className="ticks border hairline bg-ink-2/70 p-8 md:p-10">
         <span className="flex h-12 w-12 items-center justify-center border border-ok/50 text-ok">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </span>
-        <h2 className="mt-6 text-2xl font-medium tracking-tight text-fg">Thank you. Your inquiry was received.</h2>
+        <h2 className="display mt-6 text-3xl text-fg">Thank you. Your inquiry was received.</h2>
         <p className="mt-3 leading-relaxed text-muted">
           Reference <span className="font-mono text-fg">{status.reference}</span>. We read every inquiry personally and aim to reply within two business
           days.
@@ -121,31 +121,31 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
   const border = (k: keyof Inquiry) => (errors[k] ? "border-bad" : "border-line-strong focus:border-cyan");
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="glass p-6 md:p-10" aria-describedby="form-note">
-      <div className="grid gap-6 md:grid-cols-2">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="" aria-describedby="form-note">
+      <div className="grid gap-x-10 gap-y-9 md:grid-cols-2">
         <div>
-          <label htmlFor="name" className="text-sm text-fg">
+          <label htmlFor="name" className="label text-silver">
             Full name <span className="text-dim">(required)</span>
           </label>
           <input id="name" name="name" autoComplete="name" required className={`${inputCls} ${border("name")}`} {...aria("name")} />
           {err("name")}
         </div>
         <div>
-          <label htmlFor="email" className="text-sm text-fg">
+          <label htmlFor="email" className="label text-silver">
             Work email <span className="text-dim">(required)</span>
           </label>
           <input id="email" name="email" type="email" autoComplete="email" required className={`${inputCls} ${border("email")}`} {...aria("email")} />
           {err("email")}
         </div>
         <div>
-          <label htmlFor="company" className="text-sm text-fg">
+          <label htmlFor="company" className="label text-silver">
             Company <span className="text-dim">(required)</span>
           </label>
           <input id="company" name="company" autoComplete="organization" required className={`${inputCls} ${border("company")}`} {...aria("company")} />
           {err("company")}
         </div>
         <div>
-          <label htmlFor="service" className="text-sm text-fg">
+          <label htmlFor="service" className="label text-silver">
             Service required <span className="text-dim">(required)</span>
           </label>
           <select
@@ -166,7 +166,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
           {err("service")}
         </div>
         <fieldset className="md:col-span-2">
-          <legend className="text-sm text-fg">
+          <legend className="label text-silver">
             Project budget <span className="text-dim">(optional)</span>
           </legend>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -181,7 +181,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
           </div>
         </fieldset>
         <div className="md:col-span-2">
-          <label htmlFor="message" className="text-sm text-fg">
+          <label htmlFor="message" className="label text-silver">
             Message <span className="text-dim">(required)</span>
           </label>
           <textarea
@@ -249,7 +249,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
         <button
           type="submit"
           disabled={status.kind === "submitting"}
-          className="inline-flex h-12 min-w-44 items-center justify-center gap-2 bg-fg px-6 text-sm font-medium text-ink transition-colors hover:bg-white disabled:opacity-60"
+          className="inline-flex h-13 min-w-52 items-center justify-center gap-3 bg-fg px-7 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink shadow-[0_18px_50px_-18px_rgba(57,123,255,0.7)] transition-colors hover:bg-white disabled:opacity-60"
         >
           {status.kind === "submitting" ? (
             <>

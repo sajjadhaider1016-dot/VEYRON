@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { ApproachTimeline as Approach } from "@/components/home/ApproachTimeline";
 import { services } from "@/content/services";
+import { SystemDiagram } from "@/components/solutions/SystemDiagram";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -26,8 +27,10 @@ export default function SolutionsPage() {
   return (
     <>
       <PageHero
+        index="S/00"
         crumbs={[{ name: "Solutions", path: "/solutions" }]}
         label="VYRON AI Solutions"
+        visual={<SystemDiagram />}
         title={
           <>
             Custom AI systems, engineered for <span className="silver">real operations.</span>
@@ -42,36 +45,36 @@ export default function SolutionsPage() {
       />
 
       <section className="border-t hairline" aria-label="Solution areas">
-        <div className="container-x">
-          <ul className="grid lg:grid-cols-3">
-            {services.map((s, i) => (
-              <li key={s.slug} className={`border-b hairline lg:border-b-0 ${i < 2 ? "lg:border-r" : ""}`}>
-                <Link href={`/solutions/${s.slug}`} className="group flex h-full flex-col py-12 lg:px-10 lg:py-16 lg:first:pl-0">
-                  <span className="flex items-center justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center border border-line-strong text-cyan transition-colors group-hover:border-cyan">
-                      <Icon name={s.icon} className="h-6 w-6" />
-                    </span>
-                    <span className="font-mono text-xs text-dim">0{i + 1}</span>
+        <ul>
+          {services.map((s, i) => (
+            <li key={s.slug} className={`border-b hairline ${i % 2 ? "bg-ink-2" : ""}`}>
+              <Link href={`/solutions/${s.slug}`} className="group container-x grid gap-10 py-16 md:py-24 lg:grid-cols-12 lg:items-center">
+                <div className={`lg:col-span-6 ${i % 2 ? "lg:order-2 lg:col-start-7" : ""}`}>
+                  <p className="label flex items-center gap-3 text-dim">
+                    <span className="text-cyan">0{i + 1}</span> Solution
+                  </p>
+                  <h2 className="display mt-6 text-[clamp(2.4rem,5.4vw,5rem)] text-fg transition-transform duration-700 ease-out-expo group-hover:translate-x-2">
+                    {s.name}
+                  </h2>
+                  <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{s.summary}</p>
+                  <span className="label mt-10 inline-flex items-center gap-3 text-fg">
+                    <span className="border-b border-line-strong pb-1 group-hover:border-cyan">Explore {s.name}</span>
+                    <span aria-hidden className="text-cyan transition-transform duration-500 group-hover:translate-x-1.5">→</span>
                   </span>
-                  <h2 className="mt-10 text-3xl font-medium tracking-tight text-fg">{s.name}</h2>
-                  <p className="mt-4 leading-relaxed text-muted">{s.summary}</p>
-                  <ul className="mt-8 space-y-2.5 text-sm text-fg/85">
-                    {s.features.slice(0, 5).map((f) => (
-                      <li key={f.title} className="flex gap-2.5">
-                        <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
-                        {f.title}
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-10 text-sm text-fg">
-                    Explore {s.name}
-                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+                </div>
+                <ul className={`border-t hairline lg:col-span-5 ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
+                  {s.features.slice(0, 5).map((f, j) => (
+                    <li key={f.title} className="flex items-center gap-4 border-b hairline py-4">
+                      <span className="font-mono text-[0.65rem] text-dim">{String(j + 1).padStart(2, "0")}</span>
+                      <Icon name={f.icon} className="h-4 w-4 shrink-0 text-cyan" />
+                      <span className="text-fg/90">{f.title}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <Section aria-labelledby="engagement-title">
@@ -80,20 +83,27 @@ export default function SolutionsPage() {
           title={<span id="engagement-title">Start small. Prove value. Then scale.</span>}
           intro={<p>Every project moves through the same stages, so you can stop at any point with something useful in hand.</p>}
         />
-        <div className="mt-16 grid gap-px overflow-hidden border hairline bg-line md:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-16 grid md:grid-cols-2 lg:grid-cols-4">
           {engagement.map((e, i) => (
-            <div key={e.title} className="bg-ink p-8">
-              <p className="font-mono text-xs text-cyan">Stage 0{i + 1}</p>
-              <h3 className="mt-5 text-xl font-medium text-fg">{e.title}</h3>
+            <li key={e.title} className="relative border-t hairline py-8 pr-8">
+              <span aria-hidden className="absolute -top-px left-0 h-px bg-cyan" style={{ width: `${(i + 1) * 25}%` }} />
+              <p className="mega text-6xl text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.35)]">0{i + 1}</p>
+              <h3 className="display mt-6 text-2xl text-fg">{e.title}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{e.body}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </Section>
 
       <Section aria-labelledby="process-title">
-        <SectionHeader label="Our approach" title={<span id="process-title">Discover → Design → Engineer → Deploy → Improve</span>} />
-        <Approach />
+        <div className="grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeader label="Our approach" title={<span id="process-title">From first conversation to production.</span>} className="!grid-cols-1 [&>div]:!col-span-full" />
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <Approach />
+          </div>
+        </div>
       </Section>
 
       <CtaBand />

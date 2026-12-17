@@ -18,8 +18,27 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero
+        index="I/00"
         crumbs={[{ name: "Industries", path: "/industries" }]}
         label="Industries"
+        visual={
+          <figure className="ticks border hairline bg-ink-2/70 p-6 md:p-8" aria-label="The common pattern across industries">
+            <figcaption className="label mb-6 text-dim">The common pattern</figcaption>
+            <ol className="space-y-3">
+              {[
+                ["Today", "Information arrives unstructured", "text-bad/80"],
+                ["Today", "People re-type it between tools", "text-bad/80"],
+                ["Today", "Decisions wait on manual reports", "text-bad/80"],
+                ["With VYRON", "Structured, checked, source-linked", "text-cyan"],
+              ].map(([k, v, c], i) => (
+                <li key={v} className={`grid grid-cols-[6.5rem_1fr] items-baseline gap-3 border-t pt-3 ${i === 3 ? "border-cyan/40" : "hairline"}`}>
+                  <span className={`label ${c}`}>{k}</span>
+                  <span className={i === 3 ? "text-fg" : "text-muted"}>{v}</span>
+                </li>
+              ))}
+            </ol>
+          </figure>
+        }
         title={
           <>
             Practical AI for teams that run on <span className="silver">information.</span>
@@ -40,14 +59,12 @@ export default function IndustriesPage() {
                 <span className="font-mono text-xs text-dim">0{i + 1}</span>
               </div>
               <div className="md:col-span-5">
-                <span className="flex h-12 w-12 items-center justify-center border border-line-strong text-cyan">
-                  <Icon name={ind.icon} className="h-6 w-6" />
-                </span>
-                <h2 className="mt-6 text-3xl font-medium tracking-tight text-fg md:text-4xl">{ind.name}</h2>
+                <Icon name={ind.icon} className="h-6 w-6 text-cyan" />
+                <h2 className="display mt-6 text-[clamp(2.2rem,4.4vw,4rem)] text-fg">{ind.name}</h2>
                 <p className="mt-4 max-w-md leading-relaxed text-muted">{ind.summary}</p>
               </div>
               <div className="md:col-span-6">
-                <p className="eyebrow mb-4">Typical applications</p>
+                <p className="label mb-4 text-dim">Typical applications</p>
                 <ul className="divide-y divide-line border-y hairline">
                   {ind.applications.map((a) => (
                     <li key={a} className="flex gap-3 py-3.5 text-fg/90">
@@ -57,7 +74,7 @@ export default function IndustriesPage() {
                   ))}
                 </ul>
                 {ind.href && (
-                  <Link href={ind.href} className="mt-6 inline-flex items-center gap-2 text-sm text-fg underline-offset-[6px] hover:underline">
+                  <Link href={ind.href} className="label mt-6 inline-flex items-center gap-2 text-fg underline-offset-[6px] hover:text-cyan">
                     {ind.key === "real-estate" ? "Real estate in depth" : "Business applications in depth"} <span aria-hidden>→</span>
                   </Link>
                 )}

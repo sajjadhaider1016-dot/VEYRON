@@ -25,8 +25,27 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero
+        index="P/00"
         crumbs={[{ name: "Products", path: "/products" }]}
         label="VYRON Products"
+        visual={
+          <figure className="ticks border hairline bg-ink-2/70 p-6 md:p-8" aria-label="Product lineup by stage">
+            <figcaption className="label mb-6 text-dim">Lineup · stage</figcaption>
+            <ol className="space-y-3">
+              {products.map((p, i) => (
+                <li key={p.slug} className="grid grid-cols-[auto_1fr_auto] items-center gap-4 border-t hairline pt-3">
+                  <span className={`h-2 w-2 ${i === 0 ? "animate-[pulse-dot_1.6s_ease-in-out_infinite] bg-cyan" : i === 1 ? "bg-blue" : "bg-steel"}`} aria-hidden />
+                  <span className="font-display text-lg font-semibold tracking-tight text-fg [font-stretch:110%]">{p.name}</span>
+                  <span className="label text-dim">{p.status}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 h-1 w-full bg-white/[0.05]">
+              <div className="h-full w-1/3 bg-gradient-to-r from-blue to-cyan" />
+            </div>
+            <p className="label mt-2 text-dim">1 of 3 available as a demo</p>
+          </figure>
+        }
         title={
           <>
             Our own products, built on <span className="silver">what we learn in the field.</span>
@@ -40,29 +59,32 @@ export default function ProductsPage() {
         }
       />
 
-      <section className="border-t hairline py-20 md:py-28" aria-label="Product lineup">
-        <div className="container-x space-y-6">
-          {products.map((p, i) => {
-            const flagship = i === 0;
-            return (
-              <article
-                key={p.slug}
-                id={p.slug}
-                className={`relative grid gap-10 overflow-hidden border p-8 md:p-12 lg:grid-cols-12 ${
-                  flagship ? "border-blue/40 bg-gradient-to-br from-blue/[0.10] via-ink-2 to-ink" : "hairline bg-ink-2/50"
-                }`}
-              >
-                {flagship && <div aria-hidden className="absolute -right-20 -top-20 h-80 w-80 bg-blue/20 blur-[100px]" />}
-                <div className="relative lg:col-span-6">
+      <section className="border-t hairline" aria-label="Product lineup">
+        {products.map((p, i) => {
+          const flagship = i === 0;
+          return (
+            <article
+              key={p.slug}
+              id={p.slug}
+              className={`relative isolate overflow-hidden border-b hairline ${flagship ? "bg-ink-2" : ""}`}
+            >
+              {flagship && <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[40rem] w-[40rem] bg-[radial-gradient(circle,rgba(57,123,255,0.2),transparent_65%)]" />}
+              <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-12">
+                <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className={`border px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] ${STATUS_CLS[p.status]}`}>{p.status}</span>
-                    <span className="font-mono text-xs text-dim">Product 0{i + 1}</span>
+                    <span className={`label border px-3 py-1 ${STATUS_CLS[p.status]}`}>{p.status}</span>
+                    <span className="label text-dim">Product 0{i + 1}</span>
                   </div>
-                  <h2 className="display mt-8 text-[clamp(2.2rem,4.4vw,3.6rem)] text-fg">{p.name}</h2>
-                  <p className="mt-3 text-xl text-fg/90">{p.positioning}</p>
+                  <h2 className="mt-8">
+                    <span className="label block text-dim">VYRON</span>
+                    <span className={`display mt-2 block text-[clamp(2.8rem,6.4vw,6.4rem)] ${flagship ? "text-fg" : "text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.55)]"}`}>
+                      {p.name.replace("VYRON ", "")}
+                    </span>
+                  </h2>
+                  <p className="display mt-8 text-[clamp(1.3rem,2.2vw,1.9rem)] text-silver">{p.positioning}</p>
                   <p className="mt-5 max-w-xl leading-relaxed text-muted">{p.summary}</p>
                   <p className="mt-5 max-w-xl text-sm leading-relaxed text-dim">{p.statusNote}</p>
-                  <div className="mt-8 flex flex-wrap gap-3">
+                  <div className="mt-10 flex flex-col gap-3 xs:flex-row">
                     {p.href ? (
                       <>
                         <ButtonLink href={`${p.href}#demo`}>Open the interactive demo</ButtonLink>
@@ -77,21 +99,21 @@ export default function ProductsPage() {
                     )}
                   </div>
                 </div>
-                <div className="relative lg:col-span-6">
-                  <p className="eyebrow mb-5">{p.href ? "Capabilities in the demo" : "Planned capabilities"}</p>
-                  <ul className="grid grid-cols-1 gap-px overflow-hidden border hairline bg-line sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+                <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
+                  <p className="label mb-4 text-dim">{p.href ? "Capabilities in the demo" : "Planned capabilities"}</p>
+                  <ul className="border-t hairline">
                     {p.capabilities.map((c) => (
-                      <li key={c.title} className="flex items-center gap-3 bg-ink px-4 py-3.5 text-sm text-fg/90">
-                        <Icon name={c.icon} className="h-4 w-4 text-cyan" />
+                      <li key={c.title} className="flex items-center gap-3 border-b hairline py-3.5 text-sm text-fg/90">
+                        <Icon name={c.icon} className={`h-4 w-4 ${flagship ? "text-cyan" : "text-dim"}`} />
                         {c.title}
                       </li>
                     ))}
                   </ul>
                 </div>
-              </article>
-            );
-          })}
-        </div>
+              </div>
+            </article>
+          );
+        })}
       </section>
 
       <Section aria-labelledby="principles-title">

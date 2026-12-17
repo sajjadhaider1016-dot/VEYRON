@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero } from "@/components/ui/PageHero";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -19,47 +19,50 @@ const next = [
 
 export default function ContactPage() {
   return (
-    <>
-      <PageHero
-        crumbs={[{ name: "Contact", path: "/contact" }]}
-        label="Project inquiry"
-        title={
-          <>
-            Let&rsquo;s build something <span className="silver">intelligent.</span>
-          </>
-        }
-        intro={<p>Tell us what you want to improve. The more specific the workflow, the more useful our first reply will be.</p>}
-      />
-      <section className="border-t hairline pb-28 pt-16 md:pt-24">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <ContactForm publicEmail={site.email} />
-          </div>
-          <aside className="space-y-12 lg:col-span-5 lg:pl-8">
-            <div>
-              <p className="eyebrow">What happens next</p>
-              <ol className="mt-6 space-y-6">
+    <section className="relative isolate overflow-hidden pb-28 pt-28 md:pt-32">
+      <div aria-hidden className="absolute -left-60 top-0 -z-10 h-[50rem] w-[50rem] bg-[radial-gradient(circle,rgba(57,123,255,0.12),transparent_65%)]" />
+      <div className="container-x">
+        <div className="flex items-center justify-between gap-6 border-b hairline pb-5">
+          <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
+          <p className="label hidden text-dim md:block">Project inquiry</p>
+        </div>
+        <div className="mt-14 grid gap-16 md:mt-20 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="label text-cyan">Project inquiry</p>
+              <h1 className="display mt-6 text-[clamp(2.8rem,6vw,5.8rem)] text-fg">
+                Let&rsquo;s build something <span className="silver">intelligent.</span>
+              </h1>
+              <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
+                Tell us what you want to improve. The more specific the workflow, the more useful our first reply will be.
+              </p>
+              <ol className="mt-14 border-t hairline">
                 {next.map((n, i) => (
-                  <li key={n.title} className="flex gap-5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-cyan/50 font-mono text-xs text-cyan">{i + 1}</span>
+                  <li key={n.title} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b hairline py-5">
+                    <span className="font-mono text-xs text-cyan">0{i + 1}</span>
                     <span>
-                      <span className="block font-medium text-fg">{n.title}</span>
+                      <span className="block font-display font-semibold tracking-tight text-fg [font-stretch:108%]">{n.title}</span>
                       <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{n.body}</span>
                     </span>
                   </li>
                 ))}
               </ol>
+              {site.email && (
+                <p className="mt-8">
+                  <span className="label block text-dim">Email</span>
+                  <a href={`mailto:${site.email}`} className="mt-2 inline-block text-lg text-fg hover:text-cyan">
+                    {site.email}
+                  </a>
+                </p>
+              )}
             </div>
-            {site.email && (
-              <div>
-                <p className="eyebrow">Email</p>
-                <a href={`mailto:${site.email}`} className="mt-3 inline-block text-lg text-fg hover:text-cyan">
-                  {site.email}
-                </a>
-              </div>
-            )}
-            <div className=" border hairline p-6">
-              <p className="eyebrow">Privacy notice</p>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <div className="ticks border hairline bg-ink-2/60 p-6 backdrop-blur-sm md:p-10">
+              <ContactForm publicEmail={site.email} />
+            </div>
+            <div className="mt-8 border-l border-cyan/40 pl-5">
+              <p className="label text-dim">Privacy notice</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 We collect only what you enter in this form, use it solely to respond to your inquiry and manage any resulting project
                 discussion, and never sell it or use it for marketing lists. Please do not include confidential documents or personal data
@@ -70,9 +73,9 @@ export default function ContactPage() {
                 .
               </p>
             </div>
-          </aside>
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

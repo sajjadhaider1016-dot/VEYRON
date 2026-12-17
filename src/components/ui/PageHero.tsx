@@ -110,14 +110,14 @@ export function PageHero({
     <section className="relative isolate overflow-hidden pb-20 pt-28 md:pb-28 md:pt-32">
       <div aria-hidden className="absolute -right-[12%] top-10 -z-10 h-[44rem] w-[44rem] bg-[radial-gradient(circle,rgba(57,123,255,0.14),transparent_65%)]" />
       {!visual && (
-        <MarkOutline className="pointer-events-none absolute -right-[8%] top-16 -z-10 hidden h-[46rem] w-[46rem] text-silver/25 lg:block" />
+        <MarkOutline className="pointer-events-none absolute -right-[16%] top-16 -z-10 hidden h-[46rem] w-[46rem] text-silver/15 lg:block" />
       )}
       <div className="container-x">
         {hud}
         <div className={`mt-14 grid gap-14 md:mt-24 ${aside || visual ? "lg:grid-cols-12 lg:items-end" : ""}`}>
           <div className={aside || visual ? "lg:col-span-7" : "max-w-[70rem]"}>
             <p className="label text-cyan">{label}</p>
-            <h1 className="display mt-6 text-[clamp(2.6rem,7.2vw,7rem)] text-fg">{title}</h1>
+            <h1 className={`display mt-6 text-fg ${aside || visual ? "text-[clamp(2.5rem,5.4vw,5.4rem)]" : "text-[clamp(2.6rem,7.2vw,7rem)]"}`}>{title}</h1>
             {intro && <div className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{intro}</div>}
             {children && <div className="mt-10 flex flex-col gap-3 xs:flex-row">{children}</div>}
           </div>

@@ -35,8 +35,31 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        index="C/00"
         crumbs={[{ name: "About", path: "/about" }]}
         label="About VYRON"
+        visual={
+          <figure className="ticks border hairline bg-ink-2/70 p-6 md:p-8">
+            <figcaption className="label mb-5 flex items-center justify-between text-dim">
+              Company profile <Mark className="h-5 w-5" />
+            </figcaption>
+            <dl>
+              {[
+                ["Company", "VYRON"],
+                ["Type", "AI technology company"],
+                ["Leadership", "Founder-led"],
+                ["Divisions", "AI Solutions · Products"],
+                ["Flagship", "VYRON Ops (interactive demo)"],
+                ["Stage", "Early — building carefully"],
+              ].map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[7rem_1fr] gap-4 border-t hairline py-3">
+                  <dt className="label pt-0.5 text-dim">{k}</dt>
+                  <dd className="text-sm text-fg">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </figure>
+        }
         title={
           <>
             Making advanced AI <span className="silver">useful</span> in practical business environments.
@@ -50,23 +73,21 @@ export default function AboutPage() {
         }
       />
 
-      <section className="border-t hairline py-24 md:py-32" aria-label="Mission and vision">
-        <div className="container-x">
-        <div className="grid gap-px overflow-hidden border hairline bg-line md:grid-cols-2">
-          <div className="relative bg-ink p-10 md:p-14">
-            <p className="eyebrow text-cyan">Mission</p>
-            <p className="display mt-6 text-[clamp(1.8rem,3.2vw,2.8rem)] text-fg">
-              Make intelligent technology practical, accessible, and valuable for businesses.
-            </p>
+      <section className="relative isolate overflow-hidden border-t hairline" aria-label="Mission and vision">
+        <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 h-[50rem] w-[50rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,rgba(57,123,255,0.12),transparent_65%)]" />
+        <div className="container-x py-24 md:py-36">
+          <p className="label text-cyan">Mission</p>
+          <p className="display mt-6 max-w-[22ch] text-[clamp(2.2rem,5.4vw,5rem)] text-fg">
+            Make intelligent technology practical, accessible, and <span className="silver">valuable for businesses.</span>
+          </p>
+          <div className="mt-20 grid md:mt-28 md:grid-cols-12">
+            <div className="md:col-span-8 md:col-start-5">
+              <p className="label text-cyan">Vision</p>
+              <p className="display mt-6 text-[clamp(1.8rem,3.6vw,3.2rem)] text-silver">
+                Build a future where intelligent systems make everyday business operations more capable.
+              </p>
+            </div>
           </div>
-          <div className="relative overflow-hidden bg-ink p-10 md:p-14">
-            <Mark className="absolute -bottom-10 -right-10 h-56 w-56 opacity-[0.07]" variant="mono" />
-            <p className="eyebrow text-cyan">Vision</p>
-            <p className="display mt-6 text-[clamp(1.8rem,3.2vw,2.8rem)] text-fg">
-              Build a future where intelligent systems make everyday business operations more capable.
-            </p>
-          </div>
-        </div>
         </div>
       </section>
 
@@ -91,15 +112,15 @@ export default function AboutPage() {
 
       <Section aria-labelledby="model-title">
         <SectionHeader label="Company model" title={<span id="model-title">Two parts, one standard.</span>} />
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
+        <div className="mt-16 grid border-t hairline md:grid-cols-2">
           {[
             ["VYRON AI Solutions", "Custom AI development and automation services: AI automation, AI agents and document intelligence, built around each client's workflows.", "/solutions"],
             ["VYRON Products", "Proprietary AI applications and SaaS products, starting with VYRON Ops for business email and document intelligence.", "/products"],
           ].map(([t, d, href]) => (
-            <Link key={t} href={href} className="group border hairline p-10 transition-colors hover:border-blue/50 hover:bg-blue/[0.04]">
-              <h3 className="text-2xl font-medium tracking-tight text-fg">{t}</h3>
-              <p className="mt-4 leading-relaxed text-muted">{d}</p>
-              <span className="mt-8 inline-flex items-center gap-2 text-sm text-fg">
+            <Link key={t} href={href} className="group border-b hairline py-10 transition-colors odd:md:border-r odd:md:pr-12 even:md:pl-12 hover:bg-white/[0.015]">
+              <h3 className="display text-[clamp(1.8rem,3.4vw,3rem)] text-fg">{t}</h3>
+              <p className="mt-4 max-w-md leading-relaxed text-muted">{d}</p>
+              <span className="label mt-8 inline-flex items-center gap-2 text-fg">
                 Explore <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
               </span>
             </Link>
@@ -109,15 +130,20 @@ export default function AboutPage() {
 
       <Section aria-labelledby="values-title">
         <SectionHeader label="Values" title={<span id="values-title">What we hold ourselves to.</span>} />
-        <div className="mt-16 grid border-l border-t hairline sm:grid-cols-2 lg:grid-cols-3">
-          {values.map((v) => (
-            <div key={v.title} className="border-b border-r hairline p-8 md:p-10">
-              <Icon name={v.icon} className="h-6 w-6 text-cyan" />
-              <h3 className="mt-7 text-xl font-medium tracking-tight text-fg">{v.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{v.body}</p>
-            </div>
+        <ol className="mt-16 grid border-t hairline md:grid-cols-2">
+          {values.map((v, i) => (
+            <li key={v.title} className={`grid grid-cols-[3rem_1fr] gap-4 border-b hairline py-8 ${i % 2 === 0 ? "md:border-r md:pr-10" : "md:pl-10"}`}>
+              <span className="font-mono text-xs text-cyan">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 className="flex items-center gap-3 font-display text-xl font-semibold tracking-tight text-fg [font-stretch:108%] md:text-2xl">
+                  <Icon name={v.icon} className="h-5 w-5 text-cyan" />
+                  {v.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-muted">{v.body}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </Section>
 
       <Section aria-labelledby="founder-title">
@@ -128,7 +154,7 @@ export default function AboutPage() {
       <Section aria-labelledby="commit-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="eyebrow">Our commitments</p>
+            <p className="label text-dim">Our commitments</p>
             <h2 id="commit-title" className="display mt-5 text-[clamp(1.9rem,3.6vw,3rem)] text-fg">
               Trust is earned in the details.
             </h2>

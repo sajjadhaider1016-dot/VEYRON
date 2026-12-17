@@ -16,6 +16,7 @@ export default function ResearchPage() {
   return (
     <>
       <PageHero
+        index="R/00"
         crumbs={[{ name: "Research", path: "/research" }]}
         label="Research & insights"
         title={
