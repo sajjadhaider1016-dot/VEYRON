@@ -2,7 +2,7 @@ import type { Article } from "./types";
 
 const article: Article = {
   slug: "how-document-intelligence-helps-businesses-work-smarter",
-  title: "How Document Intelligence Helps Businesses Work Smarter",
+  title: "Document Intelligence for Modern Businesses",
   description:
     "What document intelligence is, how extraction and source-referenced retrieval work, where it saves time, and the limits every business should understand before relying on it.",
   category: "Document Intelligence",

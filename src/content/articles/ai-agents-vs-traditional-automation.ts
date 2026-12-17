@@ -2,7 +2,7 @@ import type { Article } from "./types";
 
 const article: Article = {
   slug: "ai-agents-vs-traditional-automation",
-  title: "AI Agents vs Traditional Automation: What Businesses Need to Know",
+  title: "How AI Agents Can Improve Business Operations",
   description:
     "How AI agents differ from rule-based automation, when each one is the right tool, and the safeguards an agent needs before it is trusted with real business tasks.",
   category: "Agents",

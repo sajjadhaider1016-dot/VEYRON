@@ -1,9 +1,12 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { adminConfig, isAdmin } from "@/lib/admin/auth";
 import { LoginForm } from "./LoginForm";
 
 async function Gate() {
+  // Environment variables are read per request, never baked in at build time.
+  await connection();
   if (!adminConfig().enabled)
     return (
       <div className="mt-10 max-w-xl border border-line-strong p-6 text-sm leading-relaxed text-muted">

@@ -33,7 +33,9 @@ export default function PrivacyPage() {
       <h3>Project inquiries</h3>
       <p>
         When you submit the contact form, we collect the details you enter: your name, work email, company, the service you are interested
-        in, an optional budget range and your message. We also record the date and time of submission and a reference number.
+        in and your message, plus anything optional you choose to add: website, industry, a budget range, your preferred contact
+        method, a phone number (only if you choose phone contact), a discovery-call request with your availability, and a summary from
+        the pricing estimator. We also record the date and time of submission and a reference number.
       </p>
       <h3>VYRON Ops demo</h3>
       <p>
@@ -45,7 +47,8 @@ export default function PrivacyPage() {
       <p>
         Like most websites, our hosting provider processes technical data such as IP addresses and request logs to deliver the site and
         protect it from abuse. We use IP addresses temporarily, in memory, to rate-limit form submissions. We do not use advertising
-        cookies or third-party analytics trackers on this website.
+        cookies or third-party analytics trackers on this website. Visitors receive no cookies; a single session cookie is used only by
+        the site owner to sign in to a private administration area.
       </p>
 
       <h2 id="use">How we use it</h2>

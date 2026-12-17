@@ -14,11 +14,12 @@ export function adminConfig() {
 }
 
 export async function isAdmin() {
+  // Read request data first: configuration and time must be evaluated per
+  // request, never during the build-time prerender of the page shell.
+  const store = await cookies();
+  await io();
   const cfg = adminConfig();
   if (!cfg.enabled) return false;
-  const store = await cookies();
-  // Session expiry depends on the current time, so this must run per request.
-  await io();
   return verifySessionToken(store.get(SESSION_COOKIE)?.value, cfg.secret);
 }
 

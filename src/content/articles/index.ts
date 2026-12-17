@@ -2,20 +2,22 @@
  * Article registry. To publish a new article:
  * 1. Create a file in this folder exporting an `Article` (see types.ts).
  * 2. Import it and add it to `all` below.
- * Sitemap, research index, search, related articles and structured data update automatically.
+ * Sitemap, insights index, search, related articles and structured data update automatically.
  */
 import type { Article, ArticleCategory } from "./types";
 import automation from "./ai-automation-business-operations";
 import agents from "./ai-agents-vs-traditional-automation";
 import documents from "./document-intelligence-work-smarter";
+import startups from "./custom-ai-systems-for-startups";
+import realEstate from "./ai-automation-real-estate";
 
 export type { Article, ArticleCategory } from "./types";
 
-const all: Article[] = [automation, agents, documents];
+const all: Article[] = [automation, agents, documents, startups, realEstate];
 
 export const articles = [...all].sort((a, b) => b.published.localeCompare(a.published) || a.title.localeCompare(b.title));
 
-export const categories: ArticleCategory[] = ["Automation", "Agents", "Document Intelligence"];
+export const categories: ArticleCategory[] = ["Automation", "Agents", "Document Intelligence", "Custom AI"];
 
 export function getArticle(slug: string) {
   return articles.find((a) => a.slug === slug);

@@ -1,4 +1,4 @@
-export type ArticleCategory = "Automation" | "Agents" | "Document Intelligence";
+export type ArticleCategory = "Automation" | "Agents" | "Document Intelligence" | "Custom AI";
 
 export type Article = {
   slug: string;

@@ -1,11 +1,11 @@
-# VYRON — AI Systems That Move Business Forward.
+# VYRON — Intelligence engineered into the way business works.
 
 Company website and first-product demonstration for **VYRON**, a founder-led AI technology company building intelligent products, autonomous agents and business automation systems.
 
-- **Website:** 15 routes + 3 research articles, dark premium design system, interactive 3D intelligence core.
+- **Website:** 27 public routes + 5 Insights articles, dark premium design system, interactive 3D intelligence core, pricing estimator, qualified lead capture and a private admin lead pipeline.
 - **VYRON Ops demo:** sample inbox → classification → field extraction with source lines → validation → deterministic financial metrics → report → human approval.
 - **Lead capture:** validated, spam-protected contact form that stores inquiries in PostgreSQL and/or emails them via Resend — and never shows success unless the inquiry was actually saved.
-- **Business launch kit:** ten practical documents in [`/business`](business).
+- **Business kit:** operating documents and marketing assets in [`/business`](business); audits and strategy in [`/strategy`](strategy).
 
 > Nothing is deployed publicly. See [Deployment](#deployment) when you are ready.
 
@@ -101,18 +101,29 @@ All variables are documented in [`.env.example`](.env.example). Summary:
 
 | Route | Notes |
 | --- | --- |
-| `/` | Hero with 3D core, intro, capabilities, VYRON Ops feature, industries tabs, approach, principles, research, CTA |
-| `/about` | Mission, vision, values, company model, founder profile component, commitments |
-| `/solutions` | Overview + engagement model |
-| `/solutions/ai-automation` · `/solutions/ai-agents` · `/solutions/document-intelligence` | Problem, solution, features (standard vs custom scope), use cases, workflow, safeguards, FAQ, CTA |
-| `/products` | VYRON Ops (interactive demo), VYRON Agents (in development), VYRON Intelligence (coming soon) |
+| `/` | 3D hero, company statement, two divisions, What We Build (4 services with visuals and CTAs), VYRON Ops showcase, InsightDocs and PDFora, industries (problem and solution), 6-step engineering approach, selected work, final CTA |
+| `/solutions` | Overview, service rows, service catalog (smaller offerings), engagement stages, approach |
+| `/solutions/ai-automation` · `/ai-agents` · `/document-intelligence` · `/custom-ai-development` | Problem, impact, solution, capabilities, use cases, safeguards, deliverables, technologies, catalog entry (customer, scope, complexity, timeline estimate, maintenance, pricing model), process, FAQ, CTA, Service JSON-LD |
+| `/products` | VYRON Ops (interactive demo), InsightDocs and PDFora (in development), VYRON Agents (in development), VYRON Intelligence (coming soon) |
 | `/products/vyron-ops` | Product page + interactive demo |
-| `/industries` · `/industries/real-estate` · `/industries/business` | Applications by sector |
-| `/research` · `/research/[slug]` | Article index with search + category filter; article pages with TOC, related articles, Article schema |
-| `/contact` | Inquiry form + privacy notice |
+| `/products/insightdocs` · `/products/pdfora` | Founder-built products, verified from their repositories, honest status block |
+| `/industries` · `/industries/real-estate` · `/industries/professional-services` · `/industries/startups` | Applications by sector |
+| `/work` | Selected work labelled by kind (proprietary product, platform, research, experimental). No client work claimed |
+| `/insights` · `/insights/[slug]` | 5 articles with search and category filter (old `/research` URLs redirect permanently) |
+| `/pricing` | Engagement models, project estimator, service catalog table, planned product tiers, billing by invoice, FAQ. Prices from `src/content/pricing.ts` (all null by default) |
+| `/contact` | Qualified inquiry form + discovery-call request (`?service=`, `?estimate=`, `?call=1` prefill) |
+| `/admin` · `/admin/leads` | Private lead pipeline. Disabled unless `ADMIN_*` env vars are set. `noindex`, not in sitemap, blocked in robots.txt |
 | `/privacy` · `/terms` | Legal pages (have them reviewed) |
 | `/sitemap.xml` · `/robots.txt` · `/opengraph-image` · `/manifest.webmanifest` · `/icon.svg` · `/apple-icon` | Generated metadata routes |
 | `POST /api/contact` · `POST /api/ops/extract` | API routes (not indexed) |
+
+## Admin lead pipeline
+
+1. `npm run admin:hash` prints `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`. Put them in your environment (never in git).
+2. Set `DATABASE_URL`. The `inquiries` table is created and upgraded automatically (see `db/schema.sql`).
+3. Sign in at `/admin`. Leads move through New → Contacted → Discovery → Proposal sent → Negotiation → Won / Lost, with private notes.
+
+Security: scrypt password hash with constant-time comparison; HMAC-signed, HttpOnly, SameSite=Strict, Secure (production) session cookie scoped to `/admin`, 8-hour expiry; 5 login attempts per 15 minutes per IP; the proxy redirects unauthenticated requests and every page and server action checks the session again.
 
 ## Architecture
 
@@ -125,19 +136,21 @@ src/
     three/                HeroCore (loader, WebGL detection, pause offscreen), CoreScene (R3F), CoreFallback (SVG)
     ops/OpsDemo.tsx       VYRON Ops interactive demo
     contact/ContactForm.tsx
-    home/ solutions/ research/ about/ ui/
-  content/                Typed site content (services, products, industries, articles, founder, site config)
+    home/ solutions/ insights/ products/ pricing/ about/ ui/
+  content/                Typed site content (services, products, product-details, portfolio, pricing, industries, articles, founder, site config)
   lib/
     finance.ts            Deterministic finance engine (+ finance.test.ts)
     ops/extract.ts        Rule-based classifier/extractor + `Extractor` interface (+ tests)
     ops/report.ts         Markdown report builder
     ops/samples.ts        Fictional sample inbox
     contact/              zod schema + storage adapters (Postgres / file / Resend)
+    admin/                Password hashing, signed sessions, lead queries
     rate-limit.ts         In-memory rate limiter
     seo.ts                Metadata + JSON-LD helpers
     markdown.tsx          Safe Markdown subset renderer for articles
-  proxy.ts                Returns real 404s for unknown article slugs
-business/                 Launch documents
+  proxy.ts                Real 404s for unknown article slugs; redirects unauthenticated /admin/* requests
+business/                 Operating documents (plan, revenue model, catalog, playbook, policies, tracker) and marketing/ assets
+strategy/                 Audits, strategy, architecture and roadmap
 db/schema.sql             Postgres schema
 ```
 
@@ -153,11 +166,11 @@ GPR = monthly rent × 12 · Vacancy = GPR × vacancy% · EGI = GPR − vacancy +
 
 ## SEO
 
-Per-page titles, descriptions and canonicals (`pageMetadata` in `src/lib/seo.ts`); Open Graph + Twitter cards with a generated image; XML sitemap; robots.txt (blocks everything on non-production deployments and `/api/` in production); JSON-LD for Organization, WebSite, BreadcrumbList (every inner page), Article, FAQPage, and SoftwareApplication (VYRON Ops only); semantic headings (one H1 per page); 404s return HTTP 404 with `noindex`.
+Per-page titles, descriptions and canonicals (`pageMetadata` in `src/lib/seo.ts`); Open Graph + Twitter cards with a generated image; XML sitemap; robots.txt (blocks everything on non-production deployments and `/api/` in production); JSON-LD for Organization, WebSite, BreadcrumbList (every inner page), Article, FAQPage, Service (each service page) and SoftwareApplication (VYRON Ops only); semantic headings (one H1 per page); 404s return HTTP 404 with `noindex`.
 
 ## Security
 
-CSP and security headers (`next.config.ts`), secrets only in server env vars, `server-only` guard on storage code, zod validation on every input, request size limits, honeypot + minimum fill time + per-IP rate limiting, parameterised SQL, HTML-escaped email bodies, generic error messages, `npm audit` clean at time of writing. See [`business/PRIVACY_AND_SECURITY.md`](business/PRIVACY_AND_SECURITY.md).
+CSP and security headers (`next.config.ts`), secrets only in server env vars, `server-only` guard on storage code, zod validation on every input, request size limits, honeypot + minimum fill time + per-IP rate limiting, parameterised SQL, HTML-escaped email bodies, generic error messages, `npm audit` clean at time of writing. See [`business/SECURITY_POLICY.md`](business/SECURITY_POLICY.md) and [`business/PRIVACY_POLICY.md`](business/PRIVACY_POLICY.md).
 
 Known limitation: the rate limiter is in-memory per server instance. For strict limits on serverless hosting, back it with Redis/Upstash or Postgres.
 
@@ -172,7 +185,7 @@ The Three.js bundle loads only on the homepage, after hydration; the scene pause
 
 1. Push this repository to GitHub (already connected: `sajjadhaider1016-dot/VEYRON`).
 2. In Vercel: **Add New → Project → Import** the repository. Framework preset: Next.js. Build command `npm run build`. Node 20+.
-3. Add environment variables (Production): `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `DATABASE_URL` (e.g. Neon/Supabase with `sslmode=require`), and optionally `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
+3. Add environment variables (Production): `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `DATABASE_URL` (e.g. Neon/Supabase with `sslmode=require`), and optionally `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`.
 4. Deploy. Add your domain under **Settings → Domains**, then redeploy so `NEXT_PUBLIC_SITE_URL` is baked in.
 5. Submit a test inquiry and confirm it appears in the `inquiries` table / your inbox.
 6. Submit `https://yourdomain/sitemap.xml` to Google Search Console.
@@ -183,4 +196,4 @@ Full checklist: [`business/LAUNCH_CHECKLIST.md`](business/LAUNCH_CHECKLIST.md).
 
 ## Remaining work
 
-See [`business/ROADMAP.md`](business/ROADMAP.md). Main items: AI extractor implementation, PDF ingestion, inbox OAuth integration, admin area with authentication, shared rate limiting, legal review, verified founder content.
+See [`business/PRODUCT_ROADMAP.md`](business/PRODUCT_ROADMAP.md) and [`FINAL_REPORT.md`](FINAL_REPORT.md). Main items: AI extractor implementation, PDF ingestion, inbox OAuth integration, shared rate limiting, online payments (after a merchant account exists), legal review, verified founder content, written confirmation of product ownership.

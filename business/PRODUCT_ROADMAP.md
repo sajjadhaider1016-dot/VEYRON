@@ -1,4 +1,4 @@
-# VYRON Roadmap
+# VYRON Product Roadmap
 
 December 2026 · Updated as evidence comes in. Dates are targets, not commitments.
 
@@ -6,14 +6,19 @@ December 2026 · Updated as evidence comes in. Dates are targets, not commitment
 
 | Area | Status |
 | --- | --- |
-| Company website (15 routes, responsive, SEO, 3D hero) | Built |
+| Company website (25+ routes incl. pricing, work, 4 service pages, 3 industry pages, responsive, SEO, 3D hero) | Built |
+| InsightDocs (founder-built, private repo) | In development; core features verified by its own tests; no public instance |
+| PDFora (founder-built, private repo) | In development; needs external services + licence review (MuPDF AGPL) before a public service |
+| NEXORA AI (founder-built, private repo) | MVP built, not deployed; overlaps with planned VYRON Agents (decision pending) |
+| Private admin lead pipeline | Built; needs `ADMIN_*` env vars and `DATABASE_URL` |
+| Pricing page + estimator | Built; all prices null until set |
 | VYRON Ops interactive demo | Built — sample inbox, rule-based classification and extraction with source lines, deterministic finance engine (17 metrics), editable assumptions, reviewer-entered values, report download, activity log, approval workflow |
 | `POST /api/ops/extract` | Built — rule-based extractor behind an `Extractor` interface, rate-limited, no storage |
 | Contact & lead capture | Built — validation, spam protection, rate limiting; stores to Postgres, local file (dev/self-hosted) and/or emails via Resend once configured |
-| Research system | Built — 3 articles, search, categories, related articles, Article schema |
+| Insights system | Built — 5 articles, search, categories, related articles, Article schema |
 | AI model integration | **Not built.** Interface exists; no provider connected |
 | Email provider integrations (Gmail / Microsoft 365) | **Not built** |
-| Accounts, auth, billing, dashboards | **Not built** |
+| Customer accounts, online billing, product dashboards | **Not built** (manual invoicing only) |
 
 Services (AI Automation, AI Agents, Document Intelligence) are available as custom projects.
 

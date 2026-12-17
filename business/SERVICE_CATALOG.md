@@ -17,6 +17,8 @@ What every quote must state: scope boundaries, assumptions, client responsibilit
 
 ---
 
+> Published pricing lives in `src/content/pricing.ts` (all prices `null` until the founder decides). Figures in this document are internal planning ranges, not company prices.
+
 ## 1. AI Automation
 
 **For:** teams re-typing information from emails and documents, assembling recurring reports, or chasing routine follow-ups.
@@ -63,7 +65,21 @@ What every quote must state: scope boundaries, assumptions, client responsibilit
 
 **Boundaries:** supports professional review; does not provide legal, financial or tax advice.
 
-## 4. VYRON Ops early access (design partners)
+## 4. Custom AI Development
+
+| | |
+| --- | --- |
+| Ideal customer | Startups and businesses that need a custom AI product, internal tool or AI feature |
+| Typical scope | Agreed per project in a written solution design |
+| Deliverables | Solution design, source code with tests in the client's repository, deployed app, evaluation set and usage controls, documentation |
+| Complexity | High |
+| Timeline estimate | 4 to 12+ weeks, confirmed after discovery |
+| Maintenance | Monthly support or retainer |
+| Pricing model | Custom quote, milestone-based; hosting, AI usage and support separate |
+
+Smaller offerings sold inside the four services: business chatbots, email processing, automated reporting, data analysis, system integrations, web applications, AI consulting (fixed-scope review). The website catalog is `additionalOfferings` in `src/content/services.ts`.
+
+## 5. VYRON Ops early access (design partners)
 
 - Up to 3 businesses that process listings, invoices or similar documents by email.
 - Reduced-fee pilot in exchange for structured feedback and, only with written permission, a case study.
@@ -71,7 +87,7 @@ What every quote must state: scope boundaries, assumptions, client responsibilit
 
 ## Ongoing maintenance options
 
-| Tier | Includes | Suggested |
+| Tier | Includes | Internal planning range (founder to confirm; not published) |
 | --- | --- | --- |
 | **Essential** | Monitoring, monthly health check, critical fixes (2 business days) | $400–$700 / month |
 | **Standard** | Essential + model/prompt updates, 4 hrs improvements, monthly report | $900–$1,500 / month |

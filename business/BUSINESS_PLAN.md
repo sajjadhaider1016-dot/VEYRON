@@ -40,7 +40,7 @@ Ideal first client: a business that receives **20+ structured-but-varied emails 
 
 ## 5. Services (see SERVICE_CATALOG.md)
 
-AI Automation · AI Agents · Document Intelligence — each sold as Discovery → Pilot → Implementation → Support.
+AI Automation · AI Agents · Document Intelligence · Custom AI Development (plus smaller offerings such as AI consulting, chatbots, reporting and integrations), each sold as Discovery → Pilot or fixed scope → Implementation → Support. Pricing models: see [REVENUE_MODEL.md](REVENUE_MODEL.md).
 
 ## 6. Product strategy
 
@@ -49,6 +49,8 @@ AI Automation · AI Agents · Document Intelligence — each sold as Discovery �
 | Now | Interactive demo (sample data, rule-based) | Concept, delivered as custom projects | Concept, delivered as custom projects |
 | Next | Design-partner pilots: real inbox connection, AI extraction behind existing validation | Internal toolkit reused across client agent projects | Retrieval toolkit reused across document projects |
 | Later | Self-serve SaaS with team accounts and billing | Configurable agent platform | Knowledge workspace |
+
+Founder-built products now shown on the site (ownership to be confirmed in writing, see `strategy/EXISTING_PROJECTS_AUDIT.md`): **InsightDocs** (document intelligence, in development) and **PDFora** (PDF workspace, in development). InsightDocs is the likely engine for VYRON Intelligence; NEXORA AI overlaps with VYRON Agents (decide one platform). Roadmap: [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md).
 
 Principle: **a capability becomes a product only after it has worked for at least three clients.**
 

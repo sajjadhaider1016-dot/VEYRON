@@ -2,7 +2,7 @@ import type { Article } from "./types";
 
 const article: Article = {
   slug: "how-ai-automation-is-changing-business-operations",
-  title: "How AI Automation Is Changing Modern Business Operations",
+  title: "How AI Automation Reduces Repetitive Business Work",
   description:
     "A practical look at what AI automation can and cannot do in day-to-day operations, where it fits alongside traditional automation, and how to introduce it without losing control.",
   category: "Automation",

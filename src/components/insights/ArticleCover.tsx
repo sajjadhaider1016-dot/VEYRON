@@ -48,6 +48,29 @@ export function ArticleCover({ category, className = "" }: { category: ArticleCa
             ))}
           </g>
         )}
+        {category === "Custom AI" && (
+          <g fill="none">
+            {[0, 1, 2, 3].map((r) =>
+              [0, 1, 2].map((c) => (
+                <rect
+                  key={`${r}-${c}`}
+                  x={150 + c * 70}
+                  y={38 + r * 46}
+                  width="56"
+                  height="30"
+                  fill="#050608"
+                  stroke={r === 2 ? "#53D7F2" : "rgba(201,206,216,0.35)"}
+                  strokeOpacity={r === 2 ? 0.8 : 1}
+                />
+              )),
+            )}
+            {[0, 1, 2].map((r) => (
+              <path key={r} d={`M 178 ${68 + r * 46} V ${84 + r * 46} M 248 ${68 + r * 46} V ${84 + r * 46} M 318 ${68 + r * 46} V ${84 + r * 46}`} stroke="rgba(201,206,216,0.25)" strokeDasharray="2 3" />
+            ))}
+            <path d="M 378 145 C 396 145, 396 53, 378 53" stroke="#53D7F2" strokeOpacity="0.6" strokeDasharray="3 4" />
+            <circle cx="378" cy="53" r="3" fill="#53D7F2" />
+          </g>
+        )}
       </svg>
     </div>
   );

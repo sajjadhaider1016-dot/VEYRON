@@ -1,8 +1,10 @@
-# VYRON Privacy & Security Practices
+# VYRON Security Policy
 
 Internal operating standard · December 2026
 
 > This document describes how VYRON intends to handle data and security. It is not a certification and makes no claim of compliance with any standard (e.g. SOC 2, ISO 27001). Have legal obligations for your jurisdiction and target markets reviewed by a qualified professional.
+
+Data handling and personal data: see [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
 ## 1. Data handling principles
 
@@ -38,6 +40,7 @@ Internal operating standard · December 2026
 | No secrets in the browser | Only `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL` are public; server modules import `server-only` |
 | Input validation | Shared zod schemas validate on client and server (`src/lib/contact/schema.ts`); size limits on all request bodies |
 | Spam/abuse protection | Honeypot field, minimum fill time, per-IP rate limiting (`src/lib/rate-limit.ts`) |
+| Admin authentication | `/admin` disabled unless `ADMIN_PASSWORD_HASH` (scrypt) and `ADMIN_SESSION_SECRET` are set; HMAC-signed, HttpOnly, SameSite=Strict, Secure (prod) cookie scoped to `/admin`, 8-hour expiry; login rate limit 5 per 15 min per IP; proxy redirect plus page-level and server-action session checks; `noindex` and `no-store` headers |
 | Safe output | React escaping; JSON-LD serialised with `<` escaped; email notifications HTML-escaped |
 | Security headers | CSP, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, HSTS (`next.config.ts`) |
 | Database | Parameterised queries via `postgres` tagged templates; TLS connection string recommended |

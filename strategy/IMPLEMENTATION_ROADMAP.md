@@ -12,6 +12,7 @@
 | P2 | Billing readiness | Manual invoicing path; provider research documented |
 | P3 | VYRON Ops demo | Done (previous pass), retained |
 | P4 | Insights (5 articles), SEO incl. Service schema | Done |
+| P2 | Admin + estimator verified on a production build (Postgres, login, rate limit, status, notes, sign-out) | Done |
 | P4 | Marketing assets, business operating docs | Done |
 | P4 | Analytics | Not added (needs a privacy-friendly provider choice + consent decision) |
 

@@ -95,7 +95,29 @@ export default function PricingPage() {
 
       <Section aria-labelledby="catalog-title">
         <SectionHeader label="Service catalog" title={<span id="catalog-title">What each service usually involves.</span>} />
-        <div className="mt-14 overflow-x-auto border hairline">
+        <ul className="mt-14 border-t hairline md:hidden">
+          {services.map((s) => (
+            <li key={s.slug} className="border-b hairline py-6">
+              <a href={`/solutions/${s.slug}`} className="font-display text-xl font-semibold text-fg [font-stretch:108%]">
+                {s.name}
+              </a>
+              <dl className="mt-3 space-y-2 text-sm">
+                {[
+                  ["Ideal customer", s.catalog.idealCustomer],
+                  ["Complexity", s.catalog.complexity],
+                  ["Timeline", s.catalog.timelineEstimate],
+                  ["Pricing model", s.catalog.pricingModel],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="label text-dim">{k}</dt>
+                    <dd className="mt-0.5 leading-relaxed text-muted">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-14 hidden overflow-x-auto border hairline md:block">
           <table className="w-full min-w-[56rem] text-left text-sm">
             <thead className="bg-ink-2">
               <tr>

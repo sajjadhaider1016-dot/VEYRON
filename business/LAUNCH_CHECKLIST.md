@@ -32,6 +32,8 @@ Work top to bottom. Nothing here has been purchased or deployed on your behalf.
 | `CONTACT_TO_EMAIL` | With Resend | Inbox that receives inquiries |
 | `CONTACT_FROM_EMAIL` | With Resend | e.g. `VYRON Website <website@yourdomain>` (verified domain) |
 | `CONTACT_RATE_LIMIT` | Optional | Default 5 per IP per 10 min |
+| `ADMIN_PASSWORD_HASH` | For `/admin` | Output of `npm run admin:hash` (scrypt; the password itself is never stored) |
+| `ADMIN_SESSION_SECRET` | For `/admin` | Output of `npm run admin:hash` (32+ random bytes). Changing it signs everyone out |
 
 Redeploy after changing `NEXT_PUBLIC_*` variables (they are inlined at build time).
 
@@ -40,6 +42,7 @@ Redeploy after changing `NEXT_PUBLIC_*` variables (they are inlined at build tim
 - [ ] Create a Postgres database (Neon, Supabase, Vercel Postgres/Neon, RDS…).
 - [ ] Optionally run `db/schema.sql` (the API also creates the table on first insert).
 - [ ] Submit a test inquiry on the live site; confirm the row exists and the email arrives.
+- [ ] Run `npm run admin:hash`, set both `ADMIN_*` variables, sign in at `/admin`, confirm the test lead appears in `/admin/leads`, change its status, sign out.
 - [ ] Test the failure path: temporarily remove `DATABASE_URL` and Resend in a preview → form shows "not enabled" and **no** success message.
 
 ## 6. Content
@@ -47,6 +50,8 @@ Redeploy after changing `NEXT_PUBLIC_*` variables (they are inlined at build tim
 - [ ] Fill `src/content/founder.ts` with verified information (and add `/public/founder.jpg` if desired).
 - [ ] Add real social profiles to `socialLinks` in `src/content/site.ts`.
 - [ ] Review Privacy Policy and Terms with a qualified professional; update the "Last updated" dates.
+- [ ] Confirm in writing that InsightDocs and PDFora may be presented under VYRON (see `strategy/EXISTING_PROJECTS_AUDIT.md`); otherwise remove them from `src/content/products.ts` and `src/content/portfolio.ts`.
+- [ ] Decide prices (or keep "Quoted after discovery"): `src/content/pricing.ts`.
 - [ ] Proofread all pages.
 
 ## 7. Testing (run before every release)

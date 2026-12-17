@@ -284,7 +284,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
               className="mt-1 h-4 w-4 shrink-0 accent-[#53D7F2]"
             />
             <span>
-              Request a free 30-minute discovery call
+              Request a free discovery call
               <span className="block text-sm text-muted">
                 There is no automatic booking. We reply by email with times that suit your availability.
               </span>
