@@ -151,7 +151,7 @@ export function Nav() {
                     <Link
                       href={item.href}
                       aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                      className="group flex items-baseline gap-4 py-2.5 font-display text-[2.6rem] font-light leading-none tracking-[-0.05em] text-fg/90 aria-[current=page]:text-cyan"
+                      className="group flex items-baseline gap-4 py-2.5 font-display text-[2.6rem] font-normal leading-none tracking-[-0.05em] text-fg/90 aria-[current=page]:text-cyan"
                       onClick={() => setOpen(false)}
                     >
                       <span className="w-7 font-mono text-[0.65rem] tracking-[0.18em] text-dim">0{i + 1}</span>

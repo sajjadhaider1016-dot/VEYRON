@@ -31,7 +31,7 @@ export function OpsShowcase() {
             <span className="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_10px_#5ee0a8]" aria-hidden />
             Flagship product · Interactive demo
           </p>
-          <h2 id="ops-title" className="mt-8 font-display text-[clamp(3.4rem,11vw,10rem)] font-extralight leading-[0.9] tracking-[-0.06em] text-fg">
+          <h2 id="ops-title" className="mt-8 font-display text-[clamp(3.4rem,11vw,10rem)] font-normal leading-[0.9] tracking-[-0.06em] text-fg">
             VYRON <span className="volt">Ops</span>
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-[clamp(1.1rem,1.8vw,1.4rem)] font-light text-silver">
@@ -87,7 +87,7 @@ export function OpsShowcase() {
                   <span className="rounded-full bg-volt/15 px-3 py-1 text-[0.75rem] text-blue-soft ring-1 ring-inset ring-volt/40">{p.status}</span>
                   <span className="text-[0.78rem] text-dim">{p.origin}</span>
                 </div>
-                <h3 className="relative mt-16 font-display text-[clamp(2.4rem,5vw,4.2rem)] font-extralight tracking-[-0.05em] text-fg">
+                <h3 className="relative mt-16 font-display text-[clamp(2.4rem,5vw,4.2rem)] font-normal tracking-[-0.05em] text-fg">
                   {p.name}
                 </h3>
                 <p className="relative mt-3 text-lg font-light text-silver">{p.positioning}</p>

@@ -25,8 +25,8 @@ export function Engineering() {
             <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
             Engineering methodology
           </p>
-          <h2 id="approach-title" className="mt-6 max-w-[15ch] font-display text-[clamp(2.4rem,5.4vw,5.4rem)] font-light leading-[0.98] tracking-[-0.045em] text-fg">
-            Models for understanding. <span className="font-serif italic font-normal text-blue-soft">Code for certainty.</span>
+          <h2 id="approach-title" className="mt-6 max-w-[15ch] font-display text-[clamp(2.4rem,5.4vw,5.4rem)] font-normal leading-[0.98] tracking-[-0.045em] text-fg">
+            Models for understanding. <span className="text-blue-soft">Code for certainty.</span>
           </h2>
           <p className="mt-8 max-w-lg text-lg leading-relaxed text-silver">
             AI models are powerful and fallible. The system around them decides whether they can be trusted. Every VYRON
@@ -46,7 +46,7 @@ export function Engineering() {
                 <span aria-hidden className="mt-6 hidden h-24 items-end xl:flex">
                   <span className="w-1.5 rounded-full bg-gradient-to-t from-volt/30 to-cyan shadow-[0_0_14px_rgba(111,184,255,0.5)]" style={{ height: `${28 + i * 14}%` }} />
                 </span>
-                <h3 className="mt-6 font-display text-2xl font-light tracking-[-0.03em] text-fg">{s.step}</h3>
+                <h3 className="mt-6 font-display text-2xl font-normal tracking-[-0.03em] text-fg">{s.step}</h3>
                 <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">{s.body}</p>
               </Reveal>
             </li>

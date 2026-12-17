@@ -79,8 +79,8 @@ export function Capabilities() {
               <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
               Capabilities
             </p>
-            <h2 id="cap-title" className="mt-6 font-display text-[clamp(2.3rem,4.6vw,4.4rem)] font-light leading-[1] tracking-[-0.045em] text-fg">
-              Four ways we put <span className="font-serif italic font-normal text-blue-soft">AI to work.</span>
+            <h2 id="cap-title" className="mt-6 font-display text-[clamp(2.3rem,4.6vw,4.4rem)] font-normal leading-[1] tracking-[-0.045em] text-fg">
+              Four ways we put <span className="text-blue-soft">AI to work.</span>
             </h2>
             <ol className="mt-12 hidden lg:block">
               {caps.map((c, i) => (
@@ -94,7 +94,7 @@ export function Capabilities() {
                       className={`h-px transition-all duration-700 ease-out-expo ${active === i ? "w-14 bg-cyan shadow-[0_0_10px_#6fb8ff]" : "w-6 bg-line-strong"}`}
                     />
                     <span className="font-mono text-xs">0{i + 1}</span>
-                    <span className="font-display text-2xl font-light tracking-[-0.03em]">{c.name}</span>
+                    <span className="font-display text-2xl font-normal tracking-[-0.03em]">{c.name}</span>
                   </a>
                 </li>
               ))}
@@ -133,7 +133,7 @@ export function Capabilities() {
               <div className="mt-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-start">
                 <div>
                   <p className="font-mono text-xs text-blue-soft">0{i + 1} / {c.line}</p>
-                  <h3 id={`cap-${c.slug}-title`} className="mt-3 font-display text-[clamp(1.8rem,3vw,2.6rem)] font-light tracking-[-0.035em] text-fg">
+                  <h3 id={`cap-${c.slug}-title`} className="mt-3 font-display text-[clamp(1.8rem,3vw,2.6rem)] font-normal tracking-[-0.035em] text-fg">
                     {c.name}
                   </h3>
                   <p className="mt-4 max-w-xl leading-relaxed text-muted">{c.body}</p>

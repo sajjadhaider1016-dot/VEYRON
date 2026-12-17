@@ -17,7 +17,7 @@ function Word({ word, accent, range, progress }: { word: string; accent?: boolea
   return (
     <motion.span
       style={{ opacity, filter: blur }}
-      className={`inline-block pr-[0.24em] ${accent ? "font-serif italic font-normal tracking-[-0.01em] text-blue-soft" : ""}`}
+      className={`inline-block pr-[0.24em] ${accent ? "tracking-[-0.01em] text-blue-soft" : ""}`}
     >
       {word}
     </motion.span>
@@ -47,7 +47,7 @@ export function Statement() {
             </div>
           </div>
           <div ref={ref} className="lg:col-span-10">
-            <h2 id="statement-title" className="font-display text-[clamp(2.3rem,6.2vw,6.8rem)] font-light leading-[1.02] tracking-[-0.045em] text-fg">
+            <h2 id="statement-title" className="font-display text-[clamp(2.3rem,6.2vw,6.8rem)] font-normal leading-[1.02] tracking-[-0.045em] text-fg">
               {reduce
                 ? WORDS.map((x) => x.w).join(" ")
                 : WORDS.map((x, i) => (

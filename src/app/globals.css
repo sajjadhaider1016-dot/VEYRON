@@ -1,33 +1,33 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   VYRON design tokens · v3 "Architectural Engine"
-   Night-architecture palette: blue-black space, machined silver, electric-blue light.
+   VYRON design tokens · v6 "Intelligence Core"
+   Deep navy-black, machined metal, electric blue used sparingly.
    --------------------------------------------------------------------------- */
 @theme {
-  --color-ink: #03050a;
-  --color-ink-2: #070b13;
-  --color-ink-3: #0d1320;
-  --color-line: rgb(148 170 214 / 0.13);
-  --color-line-strong: rgb(178 196 232 / 0.26);
-  --color-blue: #2f6bff;
-  --color-blue-soft: #8fb3ff;
-  --color-cyan: #6fb8ff;
-  --color-volt: #3d7bff;
-  --color-ice: #cfe0ff;
-  --color-fg: #f5f7fb;
-  --color-silver: #c3cad8;
-  --color-steel: #586274;
-  --color-muted: #9aa4b6;
-  --color-dim: #7b8598;
-  --color-ok: #5ee0a8;
-  --color-warn: #f5b84b;
-  --color-bad: #ff7a8a;
+  --color-ink: #080b12;
+  --color-ink-2: #0d1220;
+  --color-ink-3: #111827;
+  --color-line: rgb(148 163 184 / 0.14);
+  --color-line-strong: rgb(148 163 184 / 0.28);
+  --color-blue: #2563eb;
+  --color-blue-soft: #93c5fd;
+  --color-cyan: #60a5fa;
+  --color-volt: #2563eb;
+  --color-ice: #dbeafe;
+  --color-fg: #f8fafc;
+  --color-silver: #cbd5e1;
+  --color-steel: #475569;
+  --color-muted: #94a3b8;
+  --color-dim: #8190a6;
+  --color-ok: #4ade80;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --breakpoint-xs: 26rem;
@@ -61,7 +61,7 @@ html {
 
 body {
   background:
-    radial-gradient(120% 60% at 50% -10%, rgb(47 107 255 / 0.10), transparent 60%),
+    radial-gradient(120% 60% at 50% -10%, rgb(37 99 235 / 0.06), transparent 60%),
     var(--color-ink);
   color: var(--color-fg);
   font-family: var(--font-sans);
@@ -129,11 +129,11 @@ body > * {
   color: var(--color-muted);
 }
 
-/* Editorial display type: light weight, tight tracking, large scale. */
+/* Editorial display type: Space Grotesk, tight tracking, large scale. */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 300;
-  letter-spacing: -0.045em;
+  font-weight: 400;
+  letter-spacing: -0.04em;
   line-height: 1;
   text-wrap: balance;
 }
@@ -141,14 +141,14 @@ body > * {
 /* Monumental type for hero and closing moments. */
 @utility mega {
   font-family: var(--font-display);
-  font-weight: 200;
-  letter-spacing: -0.065em;
+  font-weight: 400;
+  letter-spacing: -0.055em;
   line-height: 0.88;
 }
 
 /* Machined-metal text fill. */
 @utility silver {
-  background: linear-gradient(172deg, #ffffff 0%, #dfe6f2 30%, #8f9bb2 58%, #e9eef8 78%, #9fb0cf 100%);
+  background: linear-gradient(175deg, #f8fafc 0%, #e2e8f0 45%, #94a3b8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -156,10 +156,7 @@ body > * {
 
 /* Electric light text fill. */
 @utility volt {
-  background: linear-gradient(100deg, #cfe0ff 0%, #6fb8ff 45%, #2f6bff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-blue-soft);
 }
 
 @utility label {
@@ -170,10 +167,7 @@ body > * {
 }
 
 @utility serif-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  color: var(--color-blue-soft);
 }
 
 @utility hairline {
@@ -195,10 +189,7 @@ body > * {
 }
 
 @utility text-gradient {
-  background: linear-gradient(100deg, #f5f7fb 10%, #c3cad8 45%, #8fb3ff 80%, #6fb8ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-fg);
 }
 
 /* Chamfered architectural panel: cut corners, metal edge, inner light. */
@@ -389,4 +380,11 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes fade-zoom {
   from { opacity: 0; transform: scale(1.06); }
   to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  30% { opacity: 1; }
+  80% { transform: translate(-50%, 14px); opacity: 0; }
+  100% { opacity: 0; }
 }

@@ -25,8 +25,8 @@ export function IndustriesEditorial() {
               <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
               Industry applications
             </p>
-            <h2 id="industries-title" className="mt-6 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-light leading-[1] tracking-[-0.045em] text-fg">
-              Where information <span className="font-serif italic font-normal text-blue-soft">piles up,</span> we build.
+            <h2 id="industries-title" className="mt-6 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-normal leading-[1] tracking-[-0.045em] text-fg">
+              Where information <span className="text-blue-soft">piles up,</span> we build.
             </h2>
           </div>
           <p className="max-w-md text-lg leading-relaxed text-muted lg:col-span-5">
@@ -69,7 +69,7 @@ export function IndustriesEditorial() {
               />
               <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/75 to-ink/30" />
               <p className="font-mono text-xs text-silver">IND/0{sel + 1}</p>
-              <h3 className="mt-6 font-display text-[clamp(2.4rem,5vw,4.6rem)] font-extralight leading-[0.95] tracking-[-0.05em] text-fg">
+              <h3 className="mt-6 font-display text-[clamp(2.4rem,5vw,4.6rem)] font-normal leading-[0.95] tracking-[-0.05em] text-fg">
                 {ind.name}
               </h3>
               <p className="mt-6 leading-relaxed text-silver">{ind.summary}</p>

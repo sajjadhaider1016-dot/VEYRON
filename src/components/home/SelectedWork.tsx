@@ -19,8 +19,8 @@ export function SelectedWork() {
               <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
               Selected projects
             </p>
-            <h2 id="work-title" className="mt-6 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-light leading-[1] tracking-[-0.045em] text-fg">
-              Built, not <span className="font-serif italic font-normal text-blue-soft">just described.</span>
+            <h2 id="work-title" className="mt-6 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-normal leading-[1] tracking-[-0.045em] text-fg">
+              Built, not <span className="text-blue-soft">just described.</span>
             </h2>
           </div>
           <div className="lg:col-span-4">
@@ -57,7 +57,7 @@ export function SelectedWork() {
                 <span className="rounded-full bg-volt/20 px-3 py-1 text-blue-soft ring-1 ring-inset ring-volt/40">{lead.kind}</span>
                 <span className="rounded-full bg-ink/70 px-3 py-1 text-silver ring-1 ring-inset ring-line">{lead.status}</span>
               </div>
-              <h3 className="mt-5 font-display text-[clamp(2rem,4vw,3.4rem)] font-light tracking-[-0.045em] text-fg">{lead.name}</h3>
+              <h3 className="mt-5 font-display text-[clamp(2rem,4vw,3.4rem)] font-normal tracking-[-0.045em] text-fg">{lead.name}</h3>
               <p className="mt-3 max-w-xl leading-relaxed text-silver">{lead.summary}</p>
               <p className="mt-3 max-w-xl text-[0.8rem] text-dim">Screenshot from the project&apos;s repository. {lead.note}</p>
             </div>
@@ -71,7 +71,7 @@ export function SelectedWork() {
                   href={`/work#${w.slug}`}
                   className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] border border-line p-6 transition-colors duration-500 hover:border-cyan/40 hover:bg-white/[0.02]"
                 >
-                  <span aria-hidden className="absolute -right-2 -top-6 font-display text-[6rem] font-extralight leading-none tracking-[-0.06em] text-white/[0.04]">
+                  <span aria-hidden className="absolute -right-2 -top-6 font-display text-[6rem] font-normal leading-none tracking-[-0.06em] text-white/[0.04]">
                     {String(i + 2).padStart(2, "0")}
                   </span>
                   <p className="text-[0.75rem] text-blue-soft">{w.kind}</p>

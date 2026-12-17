@@ -31,8 +31,8 @@ export function Divisions() {
               <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
               Services and engagements
             </p>
-            <h2 id="services-title" className="mt-6 max-w-[16ch] font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-light leading-[1] tracking-[-0.045em] text-fg">
-              Engineered engagements, <span className="font-serif italic font-normal text-blue-soft">scoped honestly.</span>
+            <h2 id="services-title" className="mt-6 max-w-[16ch] font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-normal leading-[1] tracking-[-0.045em] text-fg">
+              Engineered engagements, <span className="text-blue-soft">scoped honestly.</span>
             </h2>
           </div>
           <Link href="/pricing" className="group inline-flex items-center gap-2 text-[0.9rem] text-fg">
@@ -59,7 +59,7 @@ export function Divisions() {
                 <span aria-hidden className={`absolute inset-y-0 left-0 w-[2px] transition-opacity duration-500 ${sel === i ? "bg-cyan opacity-100 shadow-[0_0_14px_#6fb8ff]" : "opacity-0"}`} />
                 <span className={`font-mono text-xs ${sel === i ? "text-cyan" : "text-dim"}`}>S/0{i + 1}</span>
                 <span className="flex-1">
-                  <span className={`block font-display text-[clamp(1.3rem,2vw,1.75rem)] font-light tracking-[-0.03em] ${sel === i ? "text-fg" : "text-silver"}`}>
+                  <span className={`block font-display text-[clamp(1.3rem,2vw,1.75rem)] font-normal tracking-[-0.03em] ${sel === i ? "text-fg" : "text-silver"}`}>
                     {x.name}
                   </span>
                   <span className="mt-1 block text-[0.85rem] text-dim">{x.capability}</span>

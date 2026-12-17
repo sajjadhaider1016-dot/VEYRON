@@ -17,8 +17,8 @@ export function ClosingPortal() {
           <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
           Start here
         </p>
-        <h2 id="cta-title" className="mt-10 max-w-[17ch] font-display text-[clamp(2.6rem,6.4vw,6.6rem)] font-light leading-[0.98] tracking-[-0.05em] text-fg">
-          Your next advantage starts with <span className="font-serif italic font-normal text-blue-soft">intelligent systems.</span>
+        <h2 id="cta-title" className="mt-10 max-w-[17ch] font-display text-[clamp(2.6rem,6.4vw,6.6rem)] font-normal leading-[0.98] tracking-[-0.05em] text-fg">
+          Your next advantage starts with <span className="text-blue-soft">intelligent systems.</span>
         </h2>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-silver">
           Tell us about the workflow, the documents or the decision you want to improve. You&apos;ll get an honest answer on

@@ -28,8 +28,8 @@ export function Research() {
               <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_#6fb8ff]" aria-hidden />
               Research and insights
             </p>
-            <h2 id="research-title" className="mt-6 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-light leading-[1] tracking-[-0.045em] text-fg">
-              Notes from the <span className="font-serif italic font-normal text-blue-soft">workbench.</span>
+            <h2 id="research-title" className="mt-6 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-normal leading-[1] tracking-[-0.045em] text-fg">
+              Notes from the <span className="text-blue-soft">workbench.</span>
             </h2>
           </div>
           <Link href="/insights" className="group inline-flex items-center gap-2 text-[0.9rem] text-fg">
@@ -54,7 +54,7 @@ export function Research() {
               </span>
             </div>
             <p className="mt-6 text-[0.8rem] text-dim">{fmt(lead.published)}</p>
-            <h3 className="mt-2 max-w-2xl font-display text-[clamp(1.7rem,2.8vw,2.5rem)] font-light leading-[1.1] tracking-[-0.035em] text-fg transition-colors group-hover:text-blue-soft">
+            <h3 className="mt-2 max-w-2xl font-display text-[clamp(1.7rem,2.8vw,2.5rem)] font-normal leading-[1.1] tracking-[-0.035em] text-fg transition-colors group-hover:text-blue-soft">
               {lead.title}
             </h3>
             <p className="mt-4 max-w-xl leading-relaxed text-muted">{lead.description}</p>
