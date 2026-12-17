@@ -1,0 +1,265 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { BUDGETS, fieldErrors, inquirySchema, SERVICES, type FieldErrors, type Inquiry } from "@/lib/contact/schema";
+
+type Status =
+  | { kind: "idle" }
+  | { kind: "submitting" }
+  | { kind: "success"; reference: string }
+  | { kind: "error"; message: string; code?: string };
+
+const inputCls =
+  "mt-2 block w-full rounded-xl border bg-ink/60 px-4 py-3 text-[0.95rem] text-fg placeholder:text-dim transition-colors focus:outline-none focus:ring-0";
+
+export function ContactForm({ publicEmail }: { publicEmail: string }) {
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const startedAt = useRef(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  const statusRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+    // Preselect a service from ?service=… links on solution pages.
+    const wanted = new URLSearchParams(window.location.search).get("service");
+    const select = formRef.current?.elements.namedItem("service") as HTMLSelectElement | null;
+    if (wanted && select) {
+      const match = SERVICES.find((s) => s.toLowerCase().startsWith(wanted.toLowerCase()));
+      if (match) select.value = match;
+    }
+  }, []);
+
+  const read = (form: HTMLFormElement) => {
+    const fd = new FormData(form);
+    return {
+      name: String(fd.get("name") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      company: String(fd.get("company") ?? ""),
+      service: String(fd.get("service") ?? ""),
+      budget: String(fd.get("budget") ?? ""),
+      message: String(fd.get("message") ?? ""),
+      consent: fd.get("consent") === "on",
+      website: String(fd.get("website") ?? ""),
+    };
+  };
+
+  const validateField = (name: keyof Inquiry) => {
+    if (!formRef.current) return;
+    const data = read(formRef.current);
+    const res = inquirySchema.safeParse(data);
+    const errs = res.success ? {} : fieldErrors(res.error);
+    setErrors((prev) => ({ ...prev, [name]: errs[name] }));
+  };
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = read(form);
+    const parsed = inquirySchema.safeParse(data);
+    if (!parsed.success) {
+      const errs = fieldErrors(parsed.error);
+      setErrors(errs);
+      const first = Object.keys(errs)[0];
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    setErrors({});
+    setStatus({ kind: "submitting" });
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...parsed.data, website: data.website, startedAt: startedAt.current }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.ok) {
+        setStatus({ kind: "success", reference: json.reference });
+        form.reset();
+      } else {
+        if (json.fields) setErrors(json.fields);
+        setStatus({ kind: "error", message: json.error || "Something went wrong. Your message was not sent.", code: json.code });
+      }
+    } catch {
+      setStatus({ kind: "error", message: "Network error. Please check your connection and try again. Your message was not sent." });
+    }
+    requestAnimationFrame(() => statusRef.current?.focus());
+  };
+
+  if (status.kind === "success")
+    return (
+      <div ref={statusRef} tabIndex={-1} role="status" className="glass rounded-2xl p-8 md:p-10">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ok/50 text-ok">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+        </span>
+        <h2 className="mt-6 text-2xl font-medium tracking-tight text-fg">Thank you. Your inquiry was received.</h2>
+        <p className="mt-3 leading-relaxed text-muted">
+          Reference <span className="font-mono text-fg">{status.reference}</span>. We read every inquiry personally and aim to reply within two business
+          days.
+        </p>
+        <button onClick={() => setStatus({ kind: "idle" })} className="mt-8 text-sm text-fg underline underline-offset-4 hover:text-cyan">
+          Send another inquiry
+        </button>
+      </div>
+    );
+
+  const err = (k: keyof Inquiry) =>
+    errors[k] ? (
+      <p id={`${k}-error`} className="mt-2 text-sm text-bad">
+        {errors[k]}
+      </p>
+    ) : null;
+  const aria = (k: keyof Inquiry) => ({
+    "aria-invalid": !!errors[k],
+    "aria-describedby": errors[k] ? `${k}-error` : undefined,
+    onBlur: () => validateField(k),
+  });
+  const border = (k: keyof Inquiry) => (errors[k] ? "border-bad" : "border-line-strong focus:border-cyan");
+
+  return (
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="glass rounded-2xl p-6 md:p-10" aria-describedby="form-note">
+      <div className="grid gap-6 md:grid-cols-2">
+        <div>
+          <label htmlFor="name" className="text-sm text-fg">
+            Full name <span className="text-dim">(required)</span>
+          </label>
+          <input id="name" name="name" autoComplete="name" required className={`${inputCls} ${border("name")}`} {...aria("name")} />
+          {err("name")}
+        </div>
+        <div>
+          <label htmlFor="email" className="text-sm text-fg">
+            Work email <span className="text-dim">(required)</span>
+          </label>
+          <input id="email" name="email" type="email" autoComplete="email" required className={`${inputCls} ${border("email")}`} {...aria("email")} />
+          {err("email")}
+        </div>
+        <div>
+          <label htmlFor="company" className="text-sm text-fg">
+            Company <span className="text-dim">(required)</span>
+          </label>
+          <input id="company" name="company" autoComplete="organization" required className={`${inputCls} ${border("company")}`} {...aria("company")} />
+          {err("company")}
+        </div>
+        <div>
+          <label htmlFor="service" className="text-sm text-fg">
+            Service required <span className="text-dim">(required)</span>
+          </label>
+          <select
+            id="service"
+            name="service"
+            required
+            defaultValue=""
+            className={`${inputCls} ${border("service")} appearance-none bg-[url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%239AA7BD' stroke-width='1.5'/></svg>")] bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-10`}
+            {...aria("service")}
+          >
+            <option value="" disabled>
+              Select a service
+            </option>
+            {SERVICES.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+          {err("service")}
+        </div>
+        <fieldset className="md:col-span-2">
+          <legend className="text-sm text-fg">
+            Project budget <span className="text-dim">(optional)</span>
+          </legend>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {BUDGETS.map((b) => (
+              <label key={b} className="cursor-pointer">
+                <input type="radio" name="budget" value={b} className="peer sr-only" />
+                <span className="inline-block rounded-full border border-line-strong px-4 py-2 text-sm text-muted transition-colors peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-fg">
+                  {b}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div className="md:col-span-2">
+          <label htmlFor="message" className="text-sm text-fg">
+            Message <span className="text-dim">(required)</span>
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows={6}
+            required
+            placeholder="What process, documents or decisions do you want to improve? What tools do you use today?"
+            className={`${inputCls} ${border("message")} resize-y`}
+            {...aria("message")}
+          />
+          {err("message")}
+        </div>
+
+        {/* Honeypot: invisible to people, attractive to bots. */}
+        <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor="website">Website</label>
+          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
+
+        <div className="md:col-span-2">
+          <label className="flex items-start gap-3 text-sm leading-relaxed text-muted">
+            <input
+              type="checkbox"
+              name="consent"
+              className="mt-1 h-4 w-4 shrink-0 accent-[#53D7F2]"
+              aria-invalid={!!errors.consent}
+              aria-describedby={errors.consent ? "consent-error" : undefined}
+            />
+            <span>
+              I agree that VYRON may use these details to respond to my inquiry, as described in the{" "}
+              <Link href="/privacy" className="text-fg underline underline-offset-4 hover:text-cyan">
+                privacy policy
+              </Link>
+              .
+            </span>
+          </label>
+          {err("consent")}
+        </div>
+      </div>
+
+      <div ref={status.kind === "error" ? statusRef : undefined} tabIndex={-1} aria-live="polite" className="mt-6 outline-none">
+        {status.kind === "error" && (
+          <div role="alert" className="rounded-xl border border-bad/50 bg-bad/5 p-4 text-sm leading-relaxed text-bad">
+            <p>{status.message}</p>
+            {status.code === "not_configured" || status.code === "server_error" ? (
+              publicEmail ? (
+                <p className="mt-2 text-fg/90">
+                  Please email us directly at{" "}
+                  <a href={`mailto:${publicEmail}`} className="underline underline-offset-4">
+                    {publicEmail}
+                  </a>
+                  .
+                </p>
+              ) : null
+            ) : null}
+          </div>
+        )}
+      </div>
+
+      <div className="mt-6 flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p id="form-note" className="max-w-md text-xs leading-relaxed text-dim">
+          We only use these details to reply to you. No newsletters, no sharing with third parties for marketing.
+        </p>
+        <button
+          type="submit"
+          disabled={status.kind === "submitting"}
+          className="inline-flex h-12 min-w-44 items-center justify-center gap-2 rounded-full bg-fg px-6 text-sm font-medium text-ink transition-colors hover:bg-white disabled:opacity-60"
+        >
+          {status.kind === "submitting" ? (
+            <>
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink" aria-hidden />
+              Sending…
+            </>
+          ) : (
+            "Send inquiry"
+          )}
+        </button>
+      </div>
+    </form>
+  );
+}

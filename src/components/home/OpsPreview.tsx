@@ -1,14 +1,30 @@
+import { calculate, DEFAULT_ASSUMPTIONS, formatMetric } from "@/lib/finance";
+import { extract } from "@/lib/ops/extract";
+import { emailToText, sampleEmails } from "@/lib/ops/samples";
+
 /**
  * Static illustration of the VYRON Ops pipeline for the homepage.
  * Values are the demo's sample listing; labelled as sample data.
  */
 export function OpsPreview() {
+  // Same deterministic pipeline as the live demo, run at build time on the sample listing.
+  const l = extract(emailToText(sampleEmails[0])).listing!;
+  const r = calculate(
+    {
+      askingPrice: l.askingPrice.value,
+      units: l.units.value,
+      monthlyRent: l.monthlyRent.value,
+      otherIncome: l.otherIncome.value,
+      operatingExpenses: l.operatingExpenses.value,
+    },
+    DEFAULT_ASSUMPTIONS,
+  );
   const fields = [
-    ["Property", "Harbor View Apartments"],
-    ["Location", "Riverside District (sample)"],
-    ["Asking price", "$2,450,000"],
-    ["Units", "12"],
-    ["Monthly rent (total)", "$22,800"],
+    ["Property", l.propertyName.value ?? "—"],
+    ["Asking price", formatMetric(l.askingPrice.value, "currency")],
+    ["Units", String(l.units.value ?? "—")],
+    ["Monthly rent (total)", formatMetric(l.monthlyRent.value, "currency")],
+    ["Operating expenses", formatMetric(l.operatingExpenses.value, "currency")],
   ];
   return (
     <div className="relative" aria-label="Illustration of the VYRON Ops pipeline using sample data" role="img">
@@ -44,7 +60,7 @@ export function OpsPreview() {
             </div>
             <div className="mt-5 flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-wider text-cyan">
               <span className="h-1.5 w-1.5 animate-[pulse-dot_1.6s_ease-in-out_infinite] rounded-full bg-cyan" />
-              Extracting 10 fields
+              Extracting listing fields
             </div>
           </div>
           <div className="bg-ink-2 p-5">
@@ -59,8 +75,8 @@ export function OpsPreview() {
             </dl>
             <div className="mt-4 grid grid-cols-3 gap-2">
               {[
-                ["NOI", "$156,960"],
-                ["Cap rate", "6.41%"],
+                ["NOI", formatMetric(r.metrics.netOperatingIncome.value, "currency")],
+                ["Cap rate", formatMetric(r.metrics.capRate.value, "percent")],
                 ["Status", "Review"],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-lg border hairline p-2.5">
