@@ -75,8 +75,8 @@ export function HeroCore({ className = "" }: { className?: string }) {
   }, []);
 
   const fallback = (
-    <div className="absolute inset-0 flex items-center justify-center lg:justify-end lg:pr-[6%]">
-      <CoreFallback className="h-[min(78vw,34rem)] w-[min(78vw,34rem)] -translate-y-[12%] opacity-90 lg:translate-y-0" />
+    <div className="absolute inset-0 flex items-start justify-center pt-[16svh] lg:items-center lg:justify-end lg:pr-[10%] lg:pt-0">
+      <CoreFallback className="h-[min(80vw,36rem)] w-[min(80vw,36rem)] opacity-90" />
     </div>
   );
 

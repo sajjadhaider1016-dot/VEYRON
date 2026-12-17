@@ -4,17 +4,19 @@
    VYRON design tokens
    --------------------------------------------------------------------------- */
 @theme {
-  --color-ink: #070a12;
-  --color-ink-2: #0c1220;
-  --color-ink-3: #121a2c;
-  --color-line: rgb(154 167 189 / 0.14);
-  --color-line-strong: rgb(154 167 189 / 0.26);
+  --color-ink: #050608;
+  --color-ink-2: #0a0c10;
+  --color-ink-3: #13161c;
+  --color-line: rgb(201 206 216 / 0.11);
+  --color-line-strong: rgb(201 206 216 / 0.24);
   --color-blue: #397bff;
   --color-blue-soft: #6d9dff;
   --color-cyan: #53d7f2;
-  --color-fg: #f5f7fc;
-  --color-muted: #9aa7bd;
-  --color-dim: #7a879f;
+  --color-fg: #f3f4f6;
+  --color-silver: #c9ced8;
+  --color-steel: #5b6270;
+  --color-muted: #a1a7b3;
+  --color-dim: #80868f;
   --color-ok: #4ade9b;
   --color-warn: #f5b84b;
   --color-bad: #ff6b7d;
@@ -22,6 +24,7 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-archivo), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --breakpoint-xs: 26rem;
@@ -101,10 +104,35 @@ body {
 }
 
 @utility display {
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
   text-wrap: balance;
+}
+
+/* Ultra-wide, heavy wordmark-style type for hero/closing moments */
+@utility mega {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+}
+
+@utility silver {
+  background: linear-gradient(180deg, #ffffff 0%, #d9dde4 38%, #8c93a0 72%, #c9ced8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 @utility serif-accent {
@@ -119,7 +147,7 @@ body {
 }
 
 @utility glass {
-  background: linear-gradient(180deg, rgb(18 26 44 / 0.72), rgb(12 18 32 / 0.6));
+  background: linear-gradient(180deg, rgb(19 22 28 / 0.72), rgb(10 12 16 / 0.62));
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid var(--color-line);
@@ -127,13 +155,13 @@ body {
 
 @utility grid-bg {
   background-image:
-    linear-gradient(to right, rgb(154 167 189 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(154 167 189 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(201 206 216 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(201 206 216 / 0.045) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
 @utility text-gradient {
-  background: linear-gradient(100deg, #f5f7fc 20%, #9ec0ff 60%, #53d7f2 100%);
+  background: linear-gradient(100deg, #f3f4f6 10%, #c9ced8 45%, #6d9dff 80%, #53d7f2 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -152,7 +180,7 @@ body {
 
 /* Article typography */
 .prose-vyron {
-  color: #c7d0df;
+  color: #c4c8d0;
   font-size: 1.0625rem;
   line-height: 1.8;
 }
@@ -161,6 +189,8 @@ body {
 }
 .prose-vyron h2 {
   color: var(--color-fg);
+  font-family: var(--font-display);
+  font-stretch: 108%;
   font-size: 1.65rem;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -243,3 +273,32 @@ body {
   90% { opacity: 1; }
   100% { transform: translateX(min(70vw, 60rem)); opacity: 0; }
 }
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -200; }
+}
+@keyframes sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* Lenis smooth-scroll integration */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Corner-tick frame used for technical panels */
+.ticks { position: relative; }
+.ticks::before, .ticks::after {
+  content: ""; position: absolute; width: 10px; height: 10px; pointer-events: none;
+  border-color: var(--color-silver); opacity: 0.55;
+}
+.ticks::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+.ticks::after { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }

@@ -26,9 +26,9 @@ export function Mark({ className, variant = "color", title }: MarkProps) {
       {variant === "color" && (
         <defs>
           <linearGradient id={gradient} x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#6D9DFF" />
-            <stop offset="0.55" stopColor="#397BFF" />
-            <stop offset="1" stopColor="#2A5FD6" />
+            <stop offset="0" stopColor="#FFFFFF" />
+            <stop offset="0.5" stopColor="#C9CED8" />
+            <stop offset="1" stopColor="#6E7584" />
           </linearGradient>
         </defs>
       )}
@@ -48,7 +48,7 @@ export function Logo({ className = "", variant = "color" }: { className?: string
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <Mark className="h-7 w-7 shrink-0" variant={variant} />
-      <span className="font-sans text-[0.95rem] font-semibold tracking-[0.34em] text-fg">VYRON</span>
+      <span className="font-display text-[0.95rem] font-bold tracking-[0.3em] text-fg [font-stretch:125%]">VYRON</span>
     </span>
   );
 }

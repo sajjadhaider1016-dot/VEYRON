@@ -52,19 +52,16 @@ export function Nav() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
       <a
         href="#main"
-        className="pointer-events-auto absolute left-4 top-3 z-[70] -translate-y-24 rounded-full bg-fg px-4 py-2 text-sm text-ink focus:translate-y-0"
+        className="pointer-events-auto absolute left-4 top-3 z-[70] -translate-y-24 bg-fg px-4 py-2 text-sm text-ink focus:translate-y-0"
       >
         Skip to content
       </a>
-      <div className="container-x pt-3 md:pt-4">
-        <nav
-          aria-label="Primary"
-          className={`pointer-events-auto relative z-[55] flex h-14 items-center justify-between rounded-full pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-500 ease-out-expo md:h-[3.75rem] md:pl-6 ${
-            scrolled || open
-              ? "glass shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)]"
-              : "border border-transparent"
-          }`}
-        >
+      <div
+        className={`pointer-events-auto relative z-[55] border-b transition-[background-color,border-color,backdrop-filter] duration-700 ease-out-expo ${
+          scrolled || open ? "border-line bg-ink/70 backdrop-blur-xl" : "border-transparent"
+        }`}
+      >
+        <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between md:h-[4.5rem]">
           <Link href="/" aria-label="VYRON home" className="rounded-full">
             <Logo />
           </Link>
@@ -79,14 +76,15 @@ export function Nav() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative rounded-full px-4 py-2 text-[0.9rem] transition-colors duration-300 ${
+                      className={`group relative flex items-center gap-2 px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-colors duration-300 ${
                         active ? "text-fg" : "text-muted hover:text-fg"
                       }`}
                     >
+                      <span
+                        className={`h-1 w-1 bg-cyan transition-opacity duration-300 ${active ? "opacity-100" : "opacity-0 group-hover:opacity-60"}`}
+                        aria-hidden
+                      />
                       {item.label}
-                      {active && (
-                        <span className="absolute inset-x-4 -bottom-0.5 h-px bg-gradient-to-r from-blue to-cyan" aria-hidden />
-                      )}
                     </Link>
                   </li>
                 );
@@ -95,7 +93,7 @@ export function Nav() {
               <Link
                 href="/contact"
                 aria-current={pathname === "/contact" ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-[0.9rem] transition-colors ${
+                className={`px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-colors ${
                   pathname === "/contact" ? "text-fg" : "text-muted hover:text-fg"
                 }`}
               >
@@ -107,14 +105,14 @@ export function Nav() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className="hidden h-10 items-center gap-2 rounded-full bg-fg px-5 text-sm font-medium text-ink transition-colors hover:bg-white sm:inline-flex"
+              className="hidden h-10 items-center gap-2 border border-line-strong px-5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-fg transition-colors duration-300 hover:border-fg hover:bg-fg hover:text-ink sm:inline-flex"
             >
               Get in Touch
             </Link>
             <button
               ref={toggleRef}
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-fg lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center border border-line-strong text-fg lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -161,7 +159,7 @@ export function Nav() {
                     <Link
                       href={item.href}
                       aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                      className="flex items-baseline justify-between py-4 text-3xl font-medium tracking-tight text-fg"
+                      className="flex items-baseline justify-between py-4 font-display text-[2rem] font-semibold tracking-tight text-fg [font-stretch:115%]"
                       onClick={() => setOpen(false)}
                     >
                       {item.label}
@@ -174,7 +172,7 @@ export function Nav() {
                 <Link
                   href="/contact"
                   onClick={() => setOpen(false)}
-                  className="flex h-14 w-full items-center justify-center rounded-full bg-fg text-base font-medium text-ink"
+                  className="flex h-14 w-full items-center justify-center bg-fg font-mono text-xs uppercase tracking-[0.16em] text-ink"
                 >
                   Get in Touch
                 </Link>
