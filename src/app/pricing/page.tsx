@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { views } from "@/content/world";
+import { photos } from "@/content/media";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -29,7 +29,7 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
-        view={views.agents}
+        image={photos.analyticsLaptop}
         index="$/00"
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         label="Pricing"
@@ -60,7 +60,7 @@ export default function PricingPage() {
         <div className="mt-16 grid border-l border-t hairline md:grid-cols-2 lg:grid-cols-3">
           {engagementModels.map((m, i) => (
             <div key={m.key} className="flex flex-col border-b border-r hairline p-7 md:p-9">
-              <p className="font-mono text-xs text-blue">{String(i + 1).padStart(2, "0")}</p>
+              <p className="font-mono text-xs text-cyan">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="display mt-6 text-2xl text-fg">{m.name}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{m.bestFor}</p>
               <p className="mt-4 text-sm leading-relaxed text-fg/80">{m.howItWorks}</p>
@@ -134,7 +134,7 @@ export default function PricingPage() {
               {services.map((s) => (
                 <tr key={s.slug} className="border-t hairline align-top">
                   <th scope="row" className="px-5 py-5 font-display text-base font-normal text-fg">
-                    <a href={`/solutions/${s.slug}`} className="hover:text-blue">
+                    <a href={`/solutions/${s.slug}`} className="hover:text-cyan">
                       {s.name}
                     </a>
                   </th>
@@ -196,7 +196,7 @@ export default function PricingPage() {
           <ol className="border-t hairline lg:col-span-7">
             {billing.steps.map((s, i) => (
               <li key={s} className="grid grid-cols-[3rem_1fr] gap-4 border-b hairline py-5 text-fg/90">
-                <span className="font-mono text-xs text-blue">0{i + 1}</span>
+                <span className="font-mono text-xs text-cyan">0{i + 1}</span>
                 {s}
               </li>
             ))}

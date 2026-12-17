@@ -51,7 +51,7 @@ const STEPS: { label: string; icon: IconName }[] = [
 
 const STATUS_META: Record<ReviewStatus, { label: string; cls: string }> = {
   unprocessed: { label: "Not processed", cls: "border-line-strong text-muted" },
-  processing: { label: "Processing", cls: "border-blue/50 text-blue" },
+  processing: { label: "Processing", cls: "border-cyan/50 text-cyan" },
   needs_review: { label: "Needs review", cls: "border-warn/50 text-warn" },
   approved: { label: "Approved", cls: "border-ok/50 text-ok" },
   changes_requested: { label: "Changes requested", cls: "border-bad/50 text-bad" },
@@ -250,7 +250,7 @@ export function OpsDemo() {
               setHighlight([]);
             }}
             className={`-mb-px border-b-2 px-3 pb-2.5 text-sm transition-colors ${
-              mode === m ? "border-blue text-fg" : "border-transparent text-muted hover:text-fg"
+              mode === m ? "border-cyan text-fg" : "border-transparent text-muted hover:text-fg"
             }`}
           >
             {label}
@@ -276,7 +276,7 @@ export function OpsDemo() {
                       }}
                       aria-current={active ? "true" : undefined}
                       className={`w-full border px-3.5 py-3 text-left transition-colors ${
-                        active ? "border-blue/50 bg-blue/10" : "border-transparent hover:border-line hover:bg-ink-2"
+                        active ? "border-blue/50 bg-blue/10" : "border-transparent hover:border-line hover:bg-white/[0.02]"
                       }`}
                     >
                       <span className="flex items-center justify-between gap-2">
@@ -309,7 +309,7 @@ export function OpsDemo() {
                 onChange={(e) => setPasteText(e.target.value)}
                 rows={12}
                 placeholder={"Property: Example Court\nAsking price: $1,200,000\nUnits: 6\nTotal monthly rent: $9,600\nOperating expenses (annual): $38,000"}
-                className="mt-3 w-full resize-y border border-line-strong bg-ink/60 p-3 font-mono text-xs leading-relaxed text-fg placeholder:text-dim focus:border-blue focus:outline-none"
+                className="mt-3 w-full resize-y border border-line-strong bg-ink/60 p-3 font-mono text-xs leading-relaxed text-fg placeholder:text-dim focus:border-cyan focus:outline-none"
               />
               {pasteError && (
                 <p id="ops-paste-error" role="alert" className="mt-2 text-xs text-bad">
@@ -351,7 +351,7 @@ export function OpsDemo() {
           </div>
           {mode === "inbox" && email.attachment && (
             <div className="flex items-center gap-2 border-b hairline px-4 py-2.5 text-xs text-muted">
-              <Icon name="document" className="h-4 w-4 text-blue" />
+              <Icon name="document" className="h-4 w-4 text-cyan" />
               <span className="truncate">{email.attachment.name}</span>
               <span className="shrink-0 text-dim">· {email.attachment.label}</span>
             </div>
@@ -361,7 +361,7 @@ export function OpsDemo() {
               <span
                 key={i}
                 id={`src-line-${i}`}
-                className={`flex gap-3 rounded px-2 transition-colors ${highlight.includes(i) ? "bg-blue/15 text-fg" : ""}`}
+                className={`flex gap-3 rounded px-2 transition-colors ${highlight.includes(i) ? "bg-cyan/15 text-fg" : ""}`}
               >
                 <span className="w-6 shrink-0 select-none text-right text-dim">{i + 1}</span>
                 <span className="whitespace-pre-wrap break-words">{line || " "}</span>
@@ -380,7 +380,7 @@ export function OpsDemo() {
                 <li key={s.label} className="flex flex-col items-center gap-1.5 bg-ink-2 px-1 py-3 text-center">
                   <span
                     className={`flex h-7 w-7 items-center justify-center border transition-colors duration-300 ${
-                      state === "done" ? "border-blue bg-blue/15 text-blue" : state === "active" ? "border-blue/60 text-blue animate-pulse" : "border-line-strong text-dim"
+                      state === "done" ? "border-cyan bg-cyan/15 text-cyan" : state === "active" ? "border-cyan/60 text-cyan animate-pulse" : "border-line-strong text-dim"
                     }`}
                   >
                     <Icon name={state === "done" ? "check" : s.icon} className="h-3.5 w-3.5" />
@@ -394,7 +394,7 @@ export function OpsDemo() {
 
           {!item.result ? (
             <div className="flex min-h-[22rem] flex-col items-center justify-center gap-3 p-8 text-center">
-              <Icon name="sparkle" className="h-7 w-7 text-blue" />
+              <Icon name="sparkle" className="h-7 w-7 text-cyan" />
               <p className="max-w-xs text-sm text-muted">
                 {mode === "inbox"
                   ? "Choose a message and select “Process message” to run the pipeline."
@@ -432,7 +432,7 @@ export function OpsDemo() {
                     onClick={() => setTab(t)}
                     disabled={t === "financials" && !item.result?.listing}
                     className={`-mb-px shrink-0 border-b-2 px-3 py-2.5 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-                      tab === t ? "border-blue text-fg" : "border-transparent text-muted hover:text-fg"
+                      tab === t ? "border-cyan text-fg" : "border-transparent text-muted hover:text-fg"
                     }`}
                   >
                     {label}
@@ -502,8 +502,8 @@ function countFound(r: ExtractionResult) {
 /* ------------------------------------------------------------------------- */
 
 const METHOD_BADGE = {
-  direct: { label: "Stated", cls: "border-blue/40 text-blue" },
-  derived: { label: "Derived", cls: "border-blue/50 text-blue" },
+  direct: { label: "Stated", cls: "border-cyan/40 text-cyan" },
+  derived: { label: "Derived", cls: "border-blue/50 text-blue-soft" },
   missing: { label: "Missing", cls: "border-bad/50 text-bad" },
 };
 
@@ -582,7 +582,7 @@ function DataView({
                   {f.sources.length ? (
                     <button
                       onClick={() => onSource(f.sources.map((s) => s.line))}
-                      className="inline-flex items-center gap-1 border border-line px-2 py-1 font-mono text-[0.65rem] text-blue hover:border-blue/60"
+                      className="inline-flex items-center gap-1 border border-line px-2 py-1 font-mono text-[0.65rem] text-cyan hover:border-cyan/60"
                       aria-label={`Show source for ${f.label}: line ${f.sources.map((s) => s.line + 1).join(", ")}`}
                     >
                       <Icon name="link" className="h-3 w-3" />
@@ -657,7 +657,7 @@ function OverrideEditor({
           aria-invalid={!!err}
           aria-describedby={err ? `${id}-err` : undefined}
           placeholder="e.g. 48000"
-          className="h-8 w-28 border border-line-strong bg-ink px-2 text-xs text-fg focus:border-blue focus:outline-none"
+          className="h-8 w-28 border border-line-strong bg-ink px-2 text-xs text-fg focus:border-cyan focus:outline-none"
         />
         <button onClick={submit} className="h-8 bg-fg px-2.5 text-xs font-medium text-ink">
           Save
@@ -736,7 +736,7 @@ function FinancialsView({
                   onChange={(e) => change(key, e.target.value)}
                   aria-invalid={!!errors[key]}
                   aria-describedby={errors[key] ? `as-${key}-err` : undefined}
-                  className={`h-9 w-full border bg-ink pl-2 pr-9 text-sm text-fg focus:outline-none ${errors[key] ? "border-bad" : "border-line-strong focus:border-blue"}`}
+                  className={`h-9 w-full border bg-ink pl-2 pr-9 text-sm text-fg focus:outline-none ${errors[key] ? "border-bad" : "border-line-strong focus:border-cyan"}`}
                 />
                 <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[0.68rem] text-dim">{suffix}</span>
               </div>
@@ -779,7 +779,7 @@ function FinancialsView({
                   <dt className="flex items-center justify-between gap-2 text-[0.7rem] text-muted">
                     <span>{m.label}</span>
                   </dt>
-                  <dd className={`mt-0.5 text-base ${m.value === null ? "text-dim" : highlightKey ? "font-medium text-blue" : "text-fg"} ${m.value !== null && m.value < 0 ? "!text-bad" : ""}`}>
+                  <dd className={`mt-0.5 text-base ${m.value === null ? "text-dim" : highlightKey ? "font-medium text-cyan" : "text-fg"} ${m.value !== null && m.value < 0 ? "!text-bad" : ""}`}>
                     {formatMetric(m.value, m.format)}
                   </dd>
                   <dd className="text-[0.65rem] text-dim">
@@ -863,7 +863,7 @@ function ActivityView({ activity }: { activity: ActivityEntry[] }) {
     <ol className="relative space-y-4 border-l border-line pl-5">
       {activity.map((a, i) => (
         <li key={i} className="relative">
-          <span className={`absolute -left-[1.42rem] top-1.5 h-2 w-2 rounded-full ${a.actor === "Reviewer" ? "bg-warn" : "bg-blue"}`} aria-hidden />
+          <span className={`absolute -left-[1.42rem] top-1.5 h-2 w-2 rounded-full ${a.actor === "Reviewer" ? "bg-warn" : "bg-cyan"}`} aria-hidden />
           <p className="font-mono text-[0.65rem] uppercase tracking-wider text-dim">
             {a.at} · {a.actor}
           </p>
@@ -905,7 +905,7 @@ function ReviewBar({
   return (
     <div className="space-y-3 border-t hairline bg-ink/40 px-4 py-3">
       <label className="flex items-start gap-2.5 text-xs leading-relaxed text-muted">
-        <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#2340ff]" />
+        <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#53D7F2]" />
         I have checked the extracted values against the source.
       </label>
       {blocking.length > 0 && <p className="text-xs text-bad">Approval is blocked until required values are provided: {blocking.join(" ")}</p>}

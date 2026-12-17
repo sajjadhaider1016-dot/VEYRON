@@ -1,5 +1,5 @@
 import { PageHero } from "@/components/ui/PageHero";
-import { serviceView } from "@/content/world";
+import { servicePhoto } from "@/content/media";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
@@ -13,8 +13,8 @@ import { absoluteUrl, site } from "@/content/site";
 import Link from "next/link";
 
 const SCOPE = {
-  standard: { label: "Standard scope", cls: "border-blue/40 text-blue" },
-  custom: { label: "Custom build", cls: "border-blue/50 text-blue" },
+  standard: { label: "Standard scope", cls: "border-cyan/40 text-cyan" },
+  custom: { label: "Custom build", cls: "border-blue/50 text-blue-soft" },
 };
 
 export function ServicePage({ service }: { service: Service }) {
@@ -33,7 +33,7 @@ export function ServicePage({ service }: { service: Service }) {
     <>
       <JsonLd data={jsonLd} />
       <PageHero
-        view={serviceView[service.slug]}
+        image={servicePhoto[service.slug]}
         crumbs={[
           { name: "Solutions", path: "/solutions" },
           { name: service.name, path: `/solutions/${service.slug}` },
@@ -96,7 +96,7 @@ export function ServicePage({ service }: { service: Service }) {
         <div className="mt-16 grid border-l border-t hairline sm:grid-cols-2 lg:grid-cols-4">
           {service.impact.map((m, i) => (
             <div key={m.title} className="border-b border-r hairline p-7">
-              <p className="font-mono text-xs text-blue">0{i + 1}</p>
+              <p className="font-mono text-xs text-cyan">0{i + 1}</p>
               <h3 className="display mt-8 text-xl text-fg">{m.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{m.body}</p>
             </div>
@@ -105,8 +105,9 @@ export function ServicePage({ service }: { service: Service }) {
       </Section>
 
       <section aria-labelledby="solution-title" className="relative isolate overflow-hidden border-t hairline bg-ink-2 py-24 md:py-36">
+        <div aria-hidden className="absolute -right-40 top-1/2 -z-10 h-[40rem] w-[40rem] -translate-y-1/2 bg-[radial-gradient(circle,rgba(57,123,255,0.16),transparent_65%)]" />
         <div className="container-x">
-          <p className="label text-blue">The solution</p>
+          <p className="label text-cyan">The solution</p>
           <h2 id="solution-title" className="display mt-8 max-w-[20ch] text-[clamp(2.4rem,6vw,5.6rem)] text-fg">
             {service.solution.title}
           </h2>
@@ -120,8 +121,8 @@ export function ServicePage({ service }: { service: Service }) {
           title={<span id="features-title">Capabilities</span>}
           intro={
             <p>
-              <span className="text-blue">Standard scope</span> items are part of a typical engagement.{" "}
-              <span className="text-blue">Custom build</span> items depend on your systems and access, and are confirmed during
+              <span className="text-cyan">Standard scope</span> items are part of a typical engagement.{" "}
+              <span className="text-blue-soft">Custom build</span> items depend on your systems and access, and are confirmed during
               scoping. All services are delivered as projects; none of them is a self-serve product today.
             </p>
           }
@@ -134,8 +135,8 @@ export function ServicePage({ service }: { service: Service }) {
                   <span className="font-mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
                 </span>
                 <span className="flex items-center gap-4 md:col-span-4">
-                  <Icon name={f.icon} className="h-5 w-5 shrink-0 text-blue" />
-                  <h3 className="font-display text-xl font-medium tracking-[-0.02em] text-fg">{f.title}</h3>
+                  <Icon name={f.icon} className="h-5 w-5 shrink-0 text-cyan" />
+                  <h3 className="font-display text-xl font-normal tracking-[-0.03em] text-fg">{f.title}</h3>
                 </span>
                 <p className="leading-relaxed text-muted md:col-span-5">{f.body}</p>
                 <span className="md:col-span-2 md:text-right">
@@ -152,21 +153,21 @@ export function ServicePage({ service }: { service: Service }) {
         <div className="mt-16 grid gap-x-16 md:grid-cols-2">
           {service.useCases.map((u, i) => (
             <div key={u.title} className="border-t hairline py-10">
-              <p className="mega text-5xl text-transparent [-webkit-text-stroke:1px_var(--color-steel)]">{String(i + 1).padStart(2, "0")}</p>
+              <p className="mega text-5xl text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.35)]">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="display mt-6 text-2xl text-fg md:text-3xl">{u.title}</h3>
               <p className="mt-3 max-w-lg leading-relaxed text-muted">{u.body}</p>
             </div>
           ))}
         </div>
-        <div className="ticks mt-12 grid gap-8 border border-blue/20 bg-blue/[0.03] p-8 md:grid-cols-12 md:p-10">
+        <div className="ticks mt-12 grid gap-8 border border-cyan/20 bg-cyan/[0.03] p-8 md:grid-cols-12 md:p-10">
           <div className="md:col-span-4">
-            <p className="label text-blue">Safeguards</p>
+            <p className="label text-cyan">Safeguards</p>
             <p className="display mt-3 text-2xl text-fg">Built in, not bolted on.</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 md:col-span-8">
             {service.safeguards.map((s) => (
               <li key={s} className="flex gap-3 text-[0.95rem] leading-relaxed text-fg/90">
-                <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
+                <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
                 {s}
               </li>
             ))}
@@ -184,7 +185,7 @@ export function ServicePage({ service }: { service: Service }) {
             <ul className="mt-10 border-t hairline">
               {service.deliverables.map((d) => (
                 <li key={d} className="flex gap-4 border-b hairline py-4 text-fg/90">
-                  <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-blue" />
+                  <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-cyan" />
                   {d}
                 </li>
               ))}
@@ -235,7 +236,7 @@ export function ServicePage({ service }: { service: Service }) {
           <ol className="mt-14 grid border-l border-t hairline sm:grid-cols-2 lg:grid-cols-6">
             {deliveryProcess.map((p, i) => (
               <li key={p.step} className="border-b border-r hairline p-6">
-                <span className="font-mono text-xs text-blue">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-xs text-cyan">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="display mt-6 text-lg text-fg">{p.step}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{p.body}</p>
               </li>
@@ -255,7 +256,7 @@ export function ServicePage({ service }: { service: Service }) {
               Related solutions:{" "}
               {others.map((o, i) => (
                 <span key={o.slug}>
-                  <Link href={`/solutions/${o.slug}`} className="text-fg underline underline-offset-4 hover:text-blue">
+                  <Link href={`/solutions/${o.slug}`} className="text-fg underline underline-offset-4 hover:text-cyan">
                     {o.name}
                   </Link>
                   {i < others.length - 1 ? " · " : ""}

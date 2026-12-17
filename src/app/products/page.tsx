@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { views } from "@/content/world";
+import { photos } from "@/content/media";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -17,8 +17,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const STATUS_CLS: Record<string, string> = {
-  "Interactive demo": "border-blue/50 text-blue",
-  "In development": "border-blue/50 text-blue",
+  "Interactive demo": "border-cyan/50 text-cyan",
+  "In development": "border-blue/50 text-blue-soft",
   "Coming soon": "border-line-strong text-muted",
 };
 
@@ -28,7 +28,7 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero
-        view={views.custom}
+        image={photos.circuitGlass}
         index="P/00"
         crumbs={[{ name: "Products", path: "/products" }]}
         label="VYRON Products"
@@ -38,14 +38,14 @@ export default function ProductsPage() {
             <ol className="space-y-3">
               {products.map((p) => (
                 <li key={p.slug} className="grid grid-cols-[auto_1fr_auto] items-center gap-4 border-t hairline pt-3">
-                  <span className={`h-2 w-2 ${p.status === "Interactive demo" ? "animate-[pulse-dot_1.6s_ease-in-out_infinite] bg-blue" : p.status === "In development" ? "bg-blue" : "bg-steel"}`} aria-hidden />
+                  <span className={`h-2 w-2 ${p.status === "Interactive demo" ? "animate-[pulse-dot_1.6s_ease-in-out_infinite] bg-cyan" : p.status === "In development" ? "bg-blue" : "bg-steel"}`} aria-hidden />
                   <span className="font-display text-lg font-normal tracking-[-0.03em] text-fg">{p.name}</span>
                   <span className="label text-dim">{p.status}</span>
                 </li>
               ))}
             </ol>
-            <div className="mt-6 h-1 w-full bg-ink-2">
-              <div className="h-full bg-gradient-to-r from-blue to-blue" style={{ width: `${(100 * demoCount) / products.length}%` }} />
+            <div className="mt-6 h-1 w-full bg-white/[0.05]">
+              <div className="h-full bg-gradient-to-r from-blue to-cyan" style={{ width: `${(100 * demoCount) / products.length}%` }} />
             </div>
             <p className="label mt-2 text-dim">
               {demoCount} of {products.length} available as a public demo
@@ -75,6 +75,7 @@ export default function ProductsPage() {
               id={p.slug}
               className={`relative isolate overflow-hidden border-b hairline ${flagship ? "bg-ink-2" : ""}`}
             >
+              {flagship && <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[40rem] w-[40rem] bg-[radial-gradient(circle,rgba(57,123,255,0.2),transparent_65%)]" />}
               <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-3">
@@ -83,7 +84,7 @@ export default function ProductsPage() {
                   </div>
                   <h2 className="mt-8">
                     <span className="label block text-dim">{p.name.startsWith("VYRON") ? "VYRON" : (p.origin ?? "Product")}</span>
-                    <span className={`display mt-2 block text-[clamp(2.8rem,6.4vw,6.4rem)] ${p.href ? "text-fg" : "text-transparent [-webkit-text-stroke:1px_var(--color-steel)]"}`}>
+                    <span className={`display mt-2 block text-[clamp(2.8rem,6.4vw,6.4rem)] ${p.href ? "text-fg" : "text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.55)]"}`}>
                       {p.name.replace("VYRON ", "")}
                     </span>
                   </h2>
@@ -117,7 +118,7 @@ export default function ProductsPage() {
                   <ul className="border-t hairline">
                     {p.capabilities.map((c) => (
                       <li key={c.title} className="flex items-center gap-3 border-b hairline py-3.5 text-sm text-fg/90">
-                        <Icon name={c.icon} className={`h-4 w-4 ${p.href ? "text-blue" : "text-dim"}`} />
+                        <Icon name={c.icon} className={`h-4 w-4 ${p.href ? "text-cyan" : "text-dim"}`} />
                         {c.title}
                       </li>
                     ))}

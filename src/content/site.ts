@@ -20,7 +20,7 @@ export const site = {
   /** Public business email. Empty string means "not configured yet". */
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
   locale: "en_US",
-  themeColor: "#f3f1ec",
+  themeColor: "#050608",
 } as const;
 
 export type SocialLink = { label: string; href: string };

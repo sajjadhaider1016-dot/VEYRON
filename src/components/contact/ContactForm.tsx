@@ -129,7 +129,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
             ? " You asked for a discovery call: we will reply by email with suggested times. Nothing has been booked automatically."
             : ""}
         </p>
-        <button onClick={() => setStatus({ kind: "idle" })} className="mt-8 text-sm text-fg underline underline-offset-4 hover:text-blue">
+        <button onClick={() => setStatus({ kind: "idle" })} className="mt-8 text-sm text-fg underline underline-offset-4 hover:text-cyan">
           Send another inquiry
         </button>
       </div>
@@ -151,7 +151,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
       if (errors[k]) validateField(k, e.currentTarget.form);
     },
   });
-  const border = (k: keyof Inquiry) => (errors[k] ? "border-bad" : "border-line-strong focus:border-blue");
+  const border = (k: keyof Inquiry) => (errors[k] ? "border-bad" : "border-line-strong focus:border-cyan");
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="" aria-describedby="form-note">
@@ -225,7 +225,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
             {BUDGETS.map((b) => (
               <label key={b} className="cursor-pointer">
                 <input type="radio" name="budget" value={b} className="peer sr-only" />
-                <span className="inline-block border border-line-strong px-4 py-2 text-sm text-muted transition-colors peer-checked:border-blue peer-checked:bg-blue/10 peer-checked:text-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-fg">
+                <span className="inline-block border border-line-strong px-4 py-2 text-sm text-muted transition-colors peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-fg">
                   {b}
                 </span>
               </label>
@@ -256,7 +256,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
             {CONTACT_METHODS.map((m) => (
               <label key={m} className="cursor-pointer">
                 <input type="radio" name="preferredContact" value={m} checked={method === m} onChange={() => setMethod(m)} className="peer sr-only" />
-                <span className="inline-block border border-line-strong px-4 py-2 text-sm text-muted transition-colors peer-checked:border-blue peer-checked:bg-blue/10 peer-checked:text-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-fg">
+                <span className="inline-block border border-line-strong px-4 py-2 text-sm text-muted transition-colors peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-fg">
                   {m}
                 </span>
               </label>
@@ -281,7 +281,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
               name="discoveryCall"
               checked={wantsCall}
               onChange={(e) => setWantsCall(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-[#2340ff]"
+              className="mt-1 h-4 w-4 shrink-0 accent-[#53D7F2]"
             />
             <span>
               Request a free discovery call
@@ -311,7 +311,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
           <div className="md:col-span-2">
             <p className="label text-silver">Estimate from the pricing page</p>
             <input type="hidden" name="estimate" value={estimate} />
-            <p className="mt-2 border-l border-blue/60 pl-4 text-sm leading-relaxed text-muted">{estimate}</p>
+            <p className="mt-2 border-l border-cyan/60 pl-4 text-sm leading-relaxed text-muted">{estimate}</p>
             <button type="button" onClick={() => setEstimate("")} className="mt-2 text-xs text-dim underline underline-offset-4 hover:text-fg">
               Remove estimate
             </button>
@@ -329,13 +329,13 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
             <input
               type="checkbox"
               name="consent"
-              className="mt-1 h-4 w-4 shrink-0 accent-[#2340ff]"
+              className="mt-1 h-4 w-4 shrink-0 accent-[#53D7F2]"
               aria-invalid={!!errors.consent}
               aria-describedby={errors.consent ? "consent-error" : undefined}
             />
             <span>
               I agree that VYRON may use these details to respond to my inquiry, as described in the{" "}
-              <Link href="/privacy" className="text-fg underline underline-offset-4 hover:text-blue">
+              <Link href="/privacy" className="text-fg underline underline-offset-4 hover:text-cyan">
                 privacy policy
               </Link>
               .
@@ -371,7 +371,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
         <button
           type="submit"
           disabled={status.kind === "submitting"}
-          className="inline-flex h-13 min-w-52 items-center justify-center gap-3 bg-fg px-7 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink shadow-[0_18px_50px_-18px_rgba(35,64,255,0.70)] transition-colors hover:bg-white disabled:opacity-60"
+          className="inline-flex h-13 min-w-52 items-center justify-center gap-3 bg-fg px-7 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink shadow-[0_18px_50px_-18px_rgba(57,123,255,0.7)] transition-colors hover:bg-white disabled:opacity-60"
         >
           {status.kind === "submitting" ? (
             <>

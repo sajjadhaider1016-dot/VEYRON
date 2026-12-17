@@ -2,17 +2,20 @@
 
 17 December 2026 · Branch `vyron-build`, PR #1. **Nothing is deployed.**
 
-## 0. Latest pass: rebuilt from scratch around a 3D world (v5)
+## 0. Latest pass: photo and video rebuild (v4)
 
-The founder rejected the photo/video version as looking generic and asked for a professional, modern site built around a 3D world of AI.
+The founder rejected the previous site and then the coded 3D hero. The site now uses professional stock photography and film.
 
 | Change | Evidence |
 | --- | --- |
-| Real-time 3D city with four districts (AI agents, automation, document intelligence, custom AI); the homepage is a scroll-driven camera journey through it | `src/components/world/`, `src/components/home/Hero.tsx`; screenshots in `/mnt/project-files/vyron-redesign/v5/` |
-| New editorial design system (paper, ink, cobalt; 12-column grid; Instrument Sans display) on every route | `src/app/globals.css`, README "Design system (v5)" |
-| Inner pages framed with renders of the same world; all stock photos and videos removed | `public/world/`, `src/content/world.ts` |
-| Page transitions and scroll-linked motion | `src/app/template.tsx`, `Statement.tsx`, `TiltStage.tsx` |
-| Quality gates on the production build | lint clean, typecheck clean, 18/18 unit tests, `next build` passes, 390 px overflow check on 22 routes, contact → PostgreSQL → admin flow, Ops paste/override/approve |
+| Coded 3D removed; `three`, `@react-three/fiber`, `@react-three/postprocessing`, `postprocessing` uninstalled | `package.json`; build output has no WebGL chunk |
+| 3 videos + 21 photos, licensed (Pexels / Unsplash), self-hosted and credited | `public/media/`, `src/content/media.ts`, `MEDIA_CREDITS.md` |
+| New homepage (11 distinct sections) and photographic heroes on every inner page | Screenshots in `/mnt/project-files/vyron-redesign/v4-media/` |
+| Broadened beyond property: business operations leads, real estate last; Ops framed as a general business inbox | `src/content/industries.ts`, Ops page copy |
+| Quality gates on the production build | lint clean, typecheck clean, 18/18 unit tests, `next build` passes (39 pages), `npm audit --omit=dev` 0 vulnerabilities, 390 px overflow check on 22 routes, contact → PostgreSQL → admin flow, Ops paste/override/approve |
+
+Media to-do before launch: photographer names could not be fetched in the build environment (only the image CDNs were reachable). Credit is not required by either licence, but `MEDIA_CREDITS.md` lists every source link if you want visible credits.
+
 
 ## 1. What works (verified)
 

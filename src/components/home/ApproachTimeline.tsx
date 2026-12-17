@@ -24,12 +24,12 @@ export function ApproachTimeline() {
       <motion.span
         aria-hidden
         style={reduce ? undefined : { scaleY }}
-        className="absolute bottom-0 left-[0.45rem] top-0 w-px origin-top bg-gradient-to-b from-blue via-blue to-blue/0"
+        className="absolute bottom-0 left-[0.45rem] top-0 w-px origin-top bg-gradient-to-b from-cyan via-blue to-blue/0"
       />
       {steps.map((s, i) => (
         <li key={s.name} className="relative grid gap-3 pb-14 pl-12 last:pb-0 md:grid-cols-[5.5rem_1fr] md:gap-6">
-          <span aria-hidden className="absolute left-0 top-2 h-[0.95rem] w-[0.95rem] border border-blue/70 bg-ink">
-            <span className="absolute inset-[3px] bg-blue" />
+          <span aria-hidden className="absolute left-0 top-2 h-[0.95rem] w-[0.95rem] border border-cyan/70 bg-ink">
+            <span className="absolute inset-[3px] bg-cyan" />
           </span>
           <p className="font-mono text-xs text-dim">STEP 0{i + 1}</p>
           <div>

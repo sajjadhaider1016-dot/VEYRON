@@ -29,7 +29,7 @@ export function ResearchIndex({ articles, categories }: { articles: Article[]; c
               aria-pressed={category === c}
               onClick={() => setCategory(c)}
               className={`border px-4 py-2 text-sm transition-colors ${
-                category === c ? "border-blue bg-blue/10 text-fg" : "border-line-strong text-muted hover:text-fg"
+                category === c ? "border-cyan bg-cyan/10 text-fg" : "border-line-strong text-muted hover:text-fg"
               }`}
             >
               {c}
@@ -49,7 +49,7 @@ export function ResearchIndex({ articles, categories }: { articles: Article[]; c
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles"
-            className="h-11 w-full border border-line-strong bg-ink/60 pl-11 pr-4 text-sm text-fg placeholder:text-dim focus:border-blue focus:outline-none"
+            className="h-11 w-full border border-line-strong bg-ink/60 pl-11 pr-4 text-sm text-fg placeholder:text-dim focus:border-cyan focus:outline-none"
           />
         </div>
       </div>

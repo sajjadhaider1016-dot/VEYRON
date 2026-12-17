@@ -79,4 +79,4 @@ The second and third passes changed content and added pages, but kept the same v
 
 ## Update: direction change (same day)
 
-After the v3 rebuild started, the founder asked to remove the coded 3D hero entirely and use professional photos and video, and said their work is not only property. Both were done in v4, then the founder rejected the photo version too and asked for a 3D world of AI built from scratch: see `FINAL_REPORT.md` section 0 (v5).
+After the v3 rebuild started, the founder asked to remove the coded 3D hero entirely and use professional photos and video, and said their work is not only property. Both are done: see `FINAL_REPORT.md` section 0 and `MEDIA_CREDITS.md`.

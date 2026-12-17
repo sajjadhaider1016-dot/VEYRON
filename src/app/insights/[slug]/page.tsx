@@ -52,7 +52,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
             />
             <ArticleCover category={article.category} className="mt-10 hidden aspect-[21/6] md:block" />
             <div className="mt-12 max-w-4xl">
-              <p className="label text-blue">{article.category}</p>
+              <p className="label text-cyan">{article.category}</p>
               <h1 className="display mt-6 text-[clamp(2.2rem,5vw,4.4rem)] text-fg">{article.title}</h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{article.description}</p>
               <p className="mt-8 flex flex-wrap gap-x-4 gap-y-1 text-sm text-dim">
@@ -74,7 +74,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
                 <ol className="space-y-2.5 border-l hairline text-sm">
                   {toc.map((h) => (
                     <li key={h.id}>
-                      <a href={`#${h.id}`} className="-ml-px block border-l border-transparent pl-4 text-muted hover:border-blue hover:text-fg">
+                      <a href={`#${h.id}`} className="-ml-px block border-l border-transparent pl-4 text-muted hover:border-cyan hover:text-fg">
                         {h.text}
                       </a>
                     </li>

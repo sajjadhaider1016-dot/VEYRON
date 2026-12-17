@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { photos } from "@/content/media";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { site } from "@/content/site";
@@ -19,28 +21,33 @@ const next = [
 
 export default function ContactPage() {
   return (
-    <section className="relative pb-28 pt-28 md:pt-32">
+    <section className="relative isolate overflow-hidden pb-28 pt-28 md:pt-32">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] overflow-hidden">
+        <Image src={photos.darkDesk.src} alt="" fill priority sizes="100vw" className="object-cover opacity-45" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(3,5,10,0.95),rgba(3,5,10,0.7)_50%,rgba(3,5,10,0.85))]" />
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-ink to-transparent" />
+      </div>
       <div className="container-x">
-        <div className="flex items-center justify-between gap-6 border-b border-line pb-4">
+        <div className="flex items-center justify-between gap-6 border-b hairline pb-5">
           <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
           <p className="label hidden text-dim md:block">Project inquiry</p>
         </div>
         <div className="mt-14 grid gap-16 md:mt-20 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <p className="label flex items-center gap-3 text-muted"><span aria-hidden className="h-1.5 w-1.5 bg-blue" />Project inquiry</p>
+              <p className="label text-cyan">Project inquiry</p>
               <h1 className="display mt-6 text-[clamp(2.8rem,6vw,5.8rem)] text-fg">
-                Let&rsquo;s build something intelligent.
+                Let&rsquo;s build something <span className="silver">intelligent.</span>
               </h1>
               <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
                 Tell us what you want to improve. The more specific the workflow, the more useful our first reply will be.
               </p>
-              <ol className="mt-14 border-t border-line">
+              <ol className="mt-14 border-t hairline">
                 {next.map((n, i) => (
-                  <li key={n.title} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-line py-5">
-                    <span className="font-mono text-xs text-blue">0{i + 1}</span>
+                  <li key={n.title} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b hairline py-5">
+                    <span className="font-mono text-xs text-cyan">0{i + 1}</span>
                     <span>
-                      <span className="block font-display font-medium tracking-[-0.02em] text-fg">{n.title}</span>
+                      <span className="block font-display font-normal tracking-[-0.03em] text-fg">{n.title}</span>
                       <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{n.body}</span>
                     </span>
                   </li>
@@ -49,7 +56,7 @@ export default function ContactPage() {
               {site.email && (
                 <p className="mt-8">
                   <span className="label block text-dim">Email</span>
-                  <a href={`mailto:${site.email}`} className="mt-2 inline-block text-lg text-fg hover:text-blue">
+                  <a href={`mailto:${site.email}`} className="mt-2 inline-block text-lg text-fg hover:text-cyan">
                     {site.email}
                   </a>
                 </p>
@@ -57,10 +64,10 @@ export default function ContactPage() {
             </div>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <div className="rounded-[3px] border border-line bg-ink-2 p-6 md:p-10">
+            <div className="ticks border hairline bg-ink-2/60 p-6 backdrop-blur-sm md:p-10">
               <ContactForm publicEmail={site.email} />
             </div>
-            <div className="mt-8 border-l border-blue pl-5">
+            <div className="mt-8 border-l border-cyan/40 pl-5">
               <p className="label text-dim">Privacy notice</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 We collect only what you enter in this form, use it solely to respond to your inquiry and manage any resulting project
