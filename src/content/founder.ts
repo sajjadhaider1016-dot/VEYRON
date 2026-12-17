@@ -1,25 +1,14 @@
 /**
- * EDIT HERE: verified founder information.
- *
- * Everything is intentionally empty. The About page renders a neutral
- * "founder-led" section until `name` is filled in, and then shows the full
- * profile. Only add information you can verify. `photo` should be a path in
- * /public (for example "/founder.jpg").
+ * Founder profile for /about. Left empty on purpose: nothing about the founder is
+ * published until the founder supplies it. Fill in the fields below (and add a
+ * licensed portrait under /public if wanted) and the About page shows the profile.
  */
 export type Founder = {
-  name: string | null;
+  name: string;
   role: string;
   bio: string[];
-  photo: string | null;
-  location: string | null;
+  photo: { src: string; alt: string } | null;
   links: { label: string; href: string }[];
 };
 
-export const founder: Founder = {
-  name: null,
-  role: "Founder",
-  bio: [],
-  photo: null,
-  location: null,
-  links: [],
-};
+export const founder: Founder | null = null;

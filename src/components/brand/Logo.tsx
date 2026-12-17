@@ -1,54 +1,48 @@
-import { useId } from "react";
+import { cn } from "@/lib/utils";
 
-/** Path data for the VYRON mark, drawn on a 32×32 grid. */
-export const MARK_V = "M4.5 6.5h5.8L16 19.4l5.7-12.9h5.8L18.6 26h-5.2z";
-export const MARK_NODE = { cx: 16, cy: 8.6, r: 2.15 };
-
-type MarkProps = {
+/**
+ * The VYRON mark: two offset blades forming a V. The left blade is grounded;
+ * the right blade rises above it (forward movement) and never touches it
+ * (precision). Colours: "duo" uses the signal accent on the rising blade.
+ */
+export function VyronMark({
+  className,
+  variant = "duo",
+  title,
+}: {
   className?: string;
-  /** "color" = electric blue gradient, "mono" = currentColor */
-  variant?: "color" | "mono";
+  variant?: "duo" | "mono";
   title?: string;
-};
-
-/** The geometric VYRON symbol: a forward vector (V) holding a single node. */
-export function Mark({ className, variant = "color", title }: MarkProps) {
-  const id = useId().replace(/:/g, "");
-  const gradient = `vm-${id}`;
+}) {
   return (
     <svg
       viewBox="0 0 32 32"
-      className={className}
+      className={cn("shrink-0", className)}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
-      {variant === "color" && (
-        <defs>
-          <linearGradient id={gradient} x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#FFFFFF" />
-            <stop offset="0.5" stopColor="#C9CED8" />
-            <stop offset="1" stopColor="#6E7584" />
-          </linearGradient>
-        </defs>
-      )}
-      <path d={MARK_V} fill={variant === "color" ? `url(#${gradient})` : "currentColor"} />
-      <circle
-        cx={MARK_NODE.cx}
-        cy={MARK_NODE.cy}
-        r={MARK_NODE.r}
-        fill={variant === "color" ? "#60A5FA" : "currentColor"}
-      />
+      <path fill="currentColor" d="M2.5 5h6.6l7.4 20.2-1.7 4.3z" />
+      <path fill={variant === "duo" ? "var(--color-signal-500)" : "currentColor"} d="M23 3h6.6l-9.3 24.6-3.3-8.9z" />
     </svg>
   );
 }
 
-/** Mark + wordmark lockup. */
-export function Logo({ className = "", variant = "color" }: { className?: string; variant?: "color" | "mono" }) {
+export function VyronWordmark({ className }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <Mark className="h-6 w-6 shrink-0 drop-shadow-[0_0_10px_rgba(37,99,235,0.55)]" variant={variant} />
-      <span className="font-display text-[0.92rem] font-medium tracking-[0.42em] text-fg">VYRON</span>
+    <span className={cn("font-sans text-[0.95rem] font-semibold tracking-[0.28em]", className)} aria-hidden="true">
+      VYRON
+    </span>
+  );
+}
+
+/** Symbol + wordmark lock-up used in the header and footer. */
+export function VyronLogo({ className, variant = "duo" }: { className?: string; variant?: "duo" | "mono" }) {
+  return (
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <VyronMark className="size-7" variant={variant} />
+      <VyronWordmark />
+      <span className="sr-only">VYRON</span>
     </span>
   );
 }

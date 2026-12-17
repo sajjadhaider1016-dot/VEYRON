@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Admin",
-  robots: { index: false, follow: false, nocache: true },
+  title: { default: "Admin", template: "%s · VYRON admin" },
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
-  return <div className="container-x min-h-[80svh] pb-24 pt-28 md:pt-32">{children}</div>;
+export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
+  return <div className="admin min-h-dvh bg-paper text-graphite">{children}</div>;
 }

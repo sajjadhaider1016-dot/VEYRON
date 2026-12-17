@@ -1,67 +1,46 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
-import { SmoothScroll } from "@/components/ui/SmoothScroll";
-import { Nav } from "@/components/layout/Nav";
-import { Footer } from "@/components/layout/Footer";
-import { MotionProvider } from "@/components/ui/MotionProvider";
-import { JsonLd } from "@/components/ui/JsonLd";
-import { site } from "@/content/site";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { company } from "@/content/site";
+import { publicEnv } from "@/lib/env";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], weight: ["300", "400", "500", "600"], display: "swap" });
-const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(publicEnv.siteUrl),
   title: {
-    default: `${site.name} — ${site.tagline}`,
-    template: `%s | ${site.name}`,
+    default: "VYRON | AI Technology & Software Company",
+    template: "%s | VYRON",
   },
-  description: site.description,
-  applicationName: site.name,
-  alternates: { canonical: "/" },
+  description: company.description,
+  applicationName: "VYRON",
   openGraph: {
     type: "website",
-    siteName: site.name,
-    locale: site.locale,
-    url: site.url,
-    title: `${site.name} — ${site.tagline}`,
-    description: site.description,
+    siteName: "VYRON",
+    locale: "en_US",
+    url: "/",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — ${site.tagline}`,
-    description: site.description,
-  },
+  twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: site.themeColor,
+  themeColor: company.themeColor,
   colorScheme: "dark",
-  width: "device-width",
-  initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${plexMono.variable} antialiased`}
-    >
-      <body className="grain flex min-h-dvh flex-col">
-        <MotionProvider>
-          <SmoothScroll />
-          <Nav />
-          <main id="main" tabIndex={-1} className="flex-1 outline-none">
-            {children}
-          </main>
-          <Footer />
-        </MotionProvider>
-        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-      </body>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
+      <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );
 }

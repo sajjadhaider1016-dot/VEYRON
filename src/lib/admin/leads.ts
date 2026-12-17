@@ -1,56 +1,79 @@
-import "server-only";
-import { db, ensureLeadTable } from "@/lib/contact/store";
-import { LEAD_STATUSES, type LeadStatus } from "@/lib/contact/schema";
+/** Lead pipeline vocabulary shared by admin pages, actions and tests. */
+export const leadStatuses = [
+  { value: "new", label: "New" },
+  { value: "contacted", label: "Contacted" },
+  { value: "discovery_scheduled", label: "Discovery scheduled" },
+  { value: "proposal_sent", label: "Proposal sent" },
+  { value: "negotiation", label: "Negotiation" },
+  { value: "won", label: "Won" },
+  { value: "lost", label: "Lost" },
+] as const;
+export type LeadStatus = (typeof leadStatuses)[number]["value"];
+export const leadStatusValues = leadStatuses.map((s) => s.value) as [LeadStatus, ...LeadStatus[]];
+export const leadStatusLabel = Object.fromEntries(leadStatuses.map((s) => [s.value, s.label])) as Record<LeadStatus, string>;
 
-export type Lead = {
+export const leadPriorities = [
+  { value: "low", label: "Low" },
+  { value: "normal", label: "Normal" },
+  { value: "high", label: "High" },
+] as const;
+export type LeadPriority = (typeof leadPriorities)[number]["value"];
+export const leadPriorityValues = leadPriorities.map((p) => p.value) as [LeadPriority, ...LeadPriority[]];
+
+export type LeadRow = {
   id: string;
-  created_at: Date;
-  updated_at: Date;
-  name: string;
+  full_name: string;
   email: string;
   company: string;
   website: string | null;
-  industry: string | null;
+  country: string;
   service: string;
-  budget: string | null;
-  message: string;
-  preferred_contact: string | null;
-  phone: string | null;
-  discovery_call: boolean;
-  availability: string | null;
-  estimate: string | null;
+  budget_range: string | null;
+  timeline: string | null;
+  description: string;
   status: LeadStatus;
-  notes: string | null;
+  priority: LeadPriority;
+  estimated_value: number | null;
+  source: string;
+  next_follow_up: string | null;
+  archived_at: string | null;
+  created_at: string;
+  updated_at: string;
 };
 
-export function leadsDatabaseConfigured() {
-  return !!db();
+export const LEAD_LIST_COLUMNS =
+  "id, full_name, email, company, country, service, status, priority, estimated_value, next_follow_up, archived_at, created_at, updated_at";
+
+/**
+ * Escapes a value for CSV. Values that a spreadsheet would treat as a
+ * formula (starting with = + - @ tab or carriage return) are prefixed with a
+ * single quote so that opening the export cannot run anything.
+ */
+export function csvCell(value: unknown): string {
+  let s = value === null || value === undefined ? "" : String(value);
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export async function listLeads(status?: LeadStatus) {
-  const s = db();
-  if (!s) return [];
-  await ensureLeadTable();
-  const rows = status
-    ? await s<Lead[]>`select * from inquiries where status = ${status} order by created_at desc limit 500`
-    : await s<Lead[]>`select * from inquiries order by created_at desc limit 500`;
-  return rows;
+export function toCsv(headers: string[], rows: unknown[][]): string {
+  return [headers, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
 
-export async function countByStatus() {
-  const s = db();
-  const out = Object.fromEntries(LEAD_STATUSES.map((k) => [k, 0])) as Record<LeadStatus, number>;
-  if (!s) return out;
-  await ensureLeadTable();
-  const rows = await s<{ status: string; n: number }[]>`select status, count(*)::int as n from inquiries group by status`;
-  for (const r of rows) if ((LEAD_STATUSES as readonly string[]).includes(r.status)) out[r.status as LeadStatus] = r.n;
-  return out;
+export type LeadFilters = { q: string; status: LeadStatus | "all" | "open"; sort: "newest" | "oldest" | "follow_up" | "value"; archived: boolean };
+
+export function parseLeadFilters(sp: Record<string, string | string[] | undefined>): LeadFilters {
+  const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
+  const status = one("status");
+  const sort = one("sort");
+  return {
+    q: one("q").trim().slice(0, 100),
+    status: (leadStatusValues as string[]).includes(status) || status === "open" ? (status as LeadFilters["status"]) : "all",
+    sort: (["newest", "oldest", "follow_up", "value"] as const).includes(sort as LeadFilters["sort"]) ? (sort as LeadFilters["sort"]) : "newest",
+    archived: one("archived") === "1",
+  };
 }
 
-export async function updateLead(id: string, status: LeadStatus, notes: string) {
-  const s = db();
-  if (!s) throw new Error("Database not configured");
-  await ensureLeadTable();
-  const r = await s`update inquiries set status = ${status}, notes = ${notes || null}, updated_at = now() where id = ${id}`;
-  return r.count === 1;
+/** Escapes characters with special meaning in PostgREST `ilike` filters and `or()` lists. */
+export function escapeSearch(q: string): string {
+  return q.replace(/[\\%_]/g, (c) => `\\${c}`).replace(/[,()*"]/g, " ");
 }

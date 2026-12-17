@@ -1,40 +1,40 @@
 import Link from "next/link";
-import { JsonLd } from "@/components/ui/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { absoluteUrl } from "@/content/site";
+import { JsonLd } from "./JsonLd";
+import { cn } from "@/lib/utils";
 
-export type Crumb = { name: string; path: string };
+export type Crumb = { label: string; href: string };
 
-/** Visible breadcrumb trail + BreadcrumbList structured data. Home is prepended automatically. */
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const all = [{ name: "Home", path: "/" }, ...items];
+/** Visible breadcrumb trail plus BreadcrumbList structured data. */
+export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string }) {
+  const all = [{ label: "Home", href: "/" }, ...items];
   return (
     <>
-      <nav aria-label="Breadcrumb" className="text-[0.8rem] text-dim">
+      <nav aria-label="Breadcrumb" className={cn("t-label text-fg-subtle [.on-light_&]:text-graphite-muted", className)}>
         <ol className="flex flex-wrap items-center gap-2">
-          {all.map((c, i) => {
-            const last = i === all.length - 1;
-            return (
-              <li key={c.path} className="flex items-center gap-2">
-                {last ? (
-                  <span aria-current="page" className="text-fg/80">
-                    {c.name}
-                  </span>
-                ) : (
-                  <>
-                    <Link href={c.path} className="hover:text-fg">
-                      {c.name}
-                    </Link>
-                    <span aria-hidden className="text-dim">
-                      /
-                    </span>
-                  </>
-                )}
-              </li>
-            );
-          })}
+          {all.map((c, i) => (
+            <li key={c.href} className="flex items-center gap-2">
+              {i > 0 ? <span aria-hidden="true">/</span> : null}
+              {i === all.length - 1 ? (
+                <span aria-current="page" className="text-fg-muted [.on-light_&]:text-graphite">
+                  {c.label}
+                </span>
+              ) : (
+                <Link href={c.href} className="hover:text-fg [.on-light_&]:hover:text-graphite">
+                  {c.label}
+                </Link>
+              )}
+            </li>
+          ))}
         </ol>
       </nav>
-      <JsonLd data={breadcrumbJsonLd(all)} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: absoluteUrl(c.href) })),
+        }}
+      />
     </>
   );
 }

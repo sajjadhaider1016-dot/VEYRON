@@ -1,402 +1,253 @@
-import type { IconName } from "@/components/ui/Icon";
-import type { FaqItem } from "@/components/ui/Faq";
-
 /**
- * Feature scope labels.
- * - "standard": part of a typical engagement for this service, delivered with
- *   VYRON's own building blocks.
- * - "custom": offered through custom development; feasibility and effort depend
- *   on the client's systems, data and access, and are confirmed during scoping.
+ * Service content. Copy is factual: it describes what VYRON builds and how,
+ * and never promises a specific saving, timeline or result.
  */
-export type Scope = "standard" | "custom";
+
+export type ServiceSlug = "ai-automation" | "software-development" | "ai-integration";
 
 export type Service = {
-  slug: "ai-automation" | "ai-agents" | "document-intelligence" | "custom-ai-development";
+  slug: ServiceSlug;
+  /** Capability brand used on the homepage. */
+  division: "VYRON AI" | "VYRON Systems" | "VYRON Intelligence";
   name: string;
-  capability: string;
-  icon: IconName;
-  summary: string;
+  short: string;
+  metaTitle: string;
   metaDescription: string;
   headline: string;
+  headlineAccent: string;
   intro: string;
-  problem: { title: string; body: string; points: string[] };
-  solution: { title: string; body: string };
-  features: { title: string; body: string; icon: IconName; scope: Scope }[];
-  useCases: { title: string; body: string }[];
-  workflow: { label: string; detail: string }[];
-  safeguards: string[];
-  /** Business outcomes the service targets. Qualitative: no invented statistics. */
-  impact: { title: string; body: string }[];
-  deliverables: string[];
-  technologies: string[];
-  /** Catalog entry used on /solutions and /pricing. Timelines are estimates, confirmed after discovery. */
-  catalog: {
-    idealCustomer: string;
-    scope: string;
-    complexity: "Low to medium" | "Medium" | "Medium to high" | "High";
-    timelineEstimate: string;
-    maintenance: string;
-    pricingModel: string;
-  };
-  faq: FaqItem[];
+  overview: string[];
+  problems: { title: string; body: string }[];
+  solutions: { title: string; body: string }[];
+  useCases: { title: string; context: string; flow: string[] }[];
+  technology: { area: string; detail: string }[];
+  faqs: { q: string; a: string }[];
+  /** Value of the contact form "service" field this page pre-selects. */
+  contactValue: "ai-automation" | "custom-software" | "ai-integration";
 };
 
-/** The delivery process shared by every service engagement. */
 export const deliveryProcess = [
-  { step: "Discover", body: "A free discovery call, then a short paid discovery for larger work: workflow, data, systems, constraints and success measures." },
-  { step: "Architect", body: "A written solution design: components, data flow, model choices, review points, risks and an estimate." },
-  { step: "Build", body: "Iterative build with demos at each milestone, on sample and then real data, under the agreed access rules." },
-  { step: "Integrate", body: "Connect to your tools through their APIs, exports or shared inboxes. Permissions are as narrow as the task allows." },
-  { step: "Deploy", body: "Release to your environment or a managed one, with monitoring, logging and a rollback path." },
-  { step: "Improve", body: "Review real results, tune thresholds and prompts, and extend the system under an optional support plan." },
+  {
+    n: "01",
+    title: "Discover",
+    body: "Understand the business, the people involved and the problem worth solving. We map the current process before proposing anything.",
+  },
+  {
+    n: "02",
+    title: "Architect",
+    body: "Plan the system, data, integrations and user experience. You receive a written scope with what is in, what is out and how it will be tested.",
+  },
+  {
+    n: "03",
+    title: "Build",
+    body: "Develop in short increments you can see and try. Integrations and tests are built alongside features, not at the end.",
+  },
+  {
+    n: "04",
+    title: "Deploy",
+    body: "Launch to your environment, verify it with real users and hand over documentation, access and a rollback path.",
+  },
+  {
+    n: "05",
+    title: "Improve",
+    body: "Monitor, maintain and improve. AI components are evaluated against examples from your own work so quality is measured, not assumed.",
+  },
 ] as const;
-
-/** Smaller, well-defined offerings that sit inside the four main services. */
-export const additionalOfferings: { name: string; service: Service["slug"]; body: string }[] = [
-  { name: "Business chatbots and assistants", service: "ai-agents", body: "Website or internal assistants that answer from your approved content and hand over to a person." },
-  { name: "Email processing", service: "ai-automation", body: "Triage, extraction and routing for shared inboxes." },
-  { name: "Automated reporting", service: "ai-automation", body: "Recurring reports assembled from your data, calculated in code, reviewed by a person." },
-  { name: "Data analysis", service: "custom-ai-development", body: "Exploratory analysis, dashboards and forecasting prototypes on your data." },
-  { name: "System integrations", service: "ai-automation", body: "Connecting CRMs, spreadsheets, databases and internal APIs." },
-  { name: "Web applications", service: "custom-ai-development", body: "Internal tools and customer-facing apps with AI features where they help." },
-  { name: "AI consulting", service: "custom-ai-development", body: "A short, fixed-scope review of where AI is worth using in your business, and where it is not." },
-];
-
 
 export const services: Service[] = [
   {
     slug: "ai-automation",
+    division: "VYRON AI",
     name: "AI Automation",
-    capability: "Intelligent Automation",
-    icon: "automation",
-    summary:
-      "Automate the repetitive information work between your inbox, documents and business systems — with checks and human review where they matter.",
+    short: "AI agents, intelligent workflows and business automation that take repetitive work off your team, with people approving what matters.",
+    metaTitle: "AI Automation Services",
     metaDescription:
-      "Custom AI automation for email processing, document processing, data extraction, automated reporting and business workflow automation, built with validation and human review.",
-    headline: "Automate the work that sits between your tools.",
+      "VYRON builds AI-assisted workflow automation: email processing, document extraction, AI agents, CRM integrations and reporting, with human approval built in.",
+    headline: "Automate the work that",
+    headlineAccent: "repeats itself.",
     intro:
-      "Most operational time is not spent on decisions. It is spent copying information from emails into spreadsheets, renaming attachments, chasing missing details and assembling the same report every week. We design automations that take on that work and hand people a clean, checked result.",
-    problem: {
-      title: "Information arrives unstructured. Systems expect structure.",
-      body: "Emails, PDFs and forms carry the information your business runs on, but it arrives in a different shape every time. Rule-only automation breaks on the first unexpected format, so the work falls back to people.",
-      points: [
-        "Teams re-type the same details from emails and attachments into other systems.",
-        "Reports are assembled manually from several sources, often under time pressure.",
-        "Simple scripts fail silently when a supplier or client changes their format.",
-        "There is no audit trail showing where a figure came from.",
-      ],
-    },
-    solution: {
-      title: "Language models for understanding. Deterministic code for everything that must be exact.",
-      body: "We use AI models where they are strong — reading varied, messy input and classifying it — and conventional code where correctness matters: validation, calculations, routing and writing to your systems. Every automated step leaves a record, and anything uncertain is routed to a person instead of guessed.",
-    },
-    features: [
-      { title: "Email processing", body: "Classify incoming messages, extract the request and the key fields, and route them to the right queue or person.", icon: "email", scope: "standard" },
-      { title: "Document processing", body: "Read invoices, forms, listings and reports in PDF or image form and turn them into validated records.", icon: "document", scope: "standard" },
-      { title: "Data extraction", body: "Pull specific fields into a defined schema, with each value linked back to the text it came from.", icon: "extract", scope: "standard" },
-      { title: "Automated reporting", body: "Generate recurring summaries and reports from structured data, with calculations done in code rather than by a model.", icon: "report", scope: "standard" },
-      { title: "Business workflow automation", body: "Chain steps together — intake, checks, approvals, notifications — so work moves without manual hand-offs.", icon: "workflow", scope: "custom" },
-      { title: "System integrations", body: "Connect to your CRM, spreadsheets, databases or internal APIs. Scope depends on the access and APIs your systems provide.", icon: "integration", scope: "custom" },
-      { title: "Scheduled workflows", body: "Run jobs on a schedule or on events, with retries, alerts and a clear log of every run.", icon: "schedule", scope: "custom" },
+      "Most teams lose hours to work that follows the same pattern every time: reading an inbound email, copying details into a system, chasing a document, assembling a report. We design automation that handles the pattern and hands the exceptions to a person.",
+    overview: [
+      "Traditional automation is reliable when input is predictable. AI makes it possible to automate work where the input is messy: free-text emails, scanned documents, inconsistent spreadsheets.",
+      "We combine the two. Deterministic steps stay deterministic. Language models are used only where they add something, and every automated decision that matters has a review step, an audit trail and a way to undo it.",
+    ],
+    problems: [
+      { title: "Manual re-typing", body: "Details arrive by email or PDF and someone copies them into a CRM, spreadsheet or practice-management system." },
+      { title: "Slow first responses", body: "Inbound requests wait in a shared inbox until someone has time to read, classify and route them." },
+      { title: "Reports assembled by hand", body: "Weekly or monthly reports are rebuilt from the same sources every time, with the same formatting work." },
+      { title: "Fragile automations", body: "Existing rule-based automations break silently the moment an input looks slightly different." },
+    ],
+    solutions: [
+      { title: "Repetitive workflow automation", body: "Map a recurring process end to end and automate the steps that do not need judgement." },
+      { title: "AI-assisted email processing", body: "Classify inbound email, extract the details that matter, draft a reply and route it to the right person." },
+      { title: "Document extraction", body: "Pull structured fields from invoices, forms, contracts and statements, each value linked to where it was found." },
+      { title: "AI agents", body: "Agents that can research, look things up in your systems and prepare work, operating inside explicit permissions." },
+      { title: "CRM and application integrations", body: "Connect the tools you already use through their APIs so data moves without copy and paste." },
+      { title: "Reporting workflows", body: "Scheduled reports assembled from your systems, checked against rules, and delivered in a consistent format." },
+      { title: "Human approval and exception handling", body: "Low-confidence results, unusual cases and any irreversible action go to a person first, with the context to decide quickly." },
     ],
     useCases: [
-      { title: "Inbound lead and request triage", body: "Sort website, email and form inquiries by type and urgency, extract contact and project details, and create a record for follow-up." },
-      { title: "Supplier invoice intake", body: "Extract invoice numbers, dates, line totals and tax amounts, check them against simple rules, and queue exceptions for review." },
-      { title: "Weekly operations report", body: "Combine figures from several sources into a consistent weekly report that is ready for a manager to review and send." },
-      { title: "Listing and offer processing", body: "Turn property listings or supplier offers received by email into comparable, structured records." },
+      {
+        title: "Inbound enquiry triage",
+        context: "A firm receives new-client enquiries by email and web form.",
+        flow: ["Enquiry arrives", "AI classifies service and urgency", "Key details extracted", "Draft reply prepared", "Partner approves and sends", "CRM updated"],
+      },
+      {
+        title: "Supplier invoice intake",
+        context: "Finance receives invoices as PDF attachments in different layouts.",
+        flow: ["Invoice received", "Fields extracted with source references", "Checked against purchase records", "Exceptions flagged", "Approved items exported to accounting"],
+      },
+      {
+        title: "Monthly client reporting",
+        context: "Account managers rebuild the same report from several tools every month.",
+        flow: ["Data pulled from source systems", "Figures validated", "Narrative summary drafted", "Manager reviews", "Report delivered"],
+      },
     ],
-    workflow: [
-      { label: "Capture", detail: "Email, upload, form or API" },
-      { label: "Understand", detail: "Classify and extract fields" },
-      { label: "Validate", detail: "Rules, ranges and required fields" },
-      { label: "Review", detail: "People approve uncertain items" },
-      { label: "Act", detail: "Write to systems, notify, report" },
+    technology: [
+      { area: "Orchestration", detail: "Queue-based workflows with retries, idempotent steps and full run history, so a failed step can be resumed rather than repeated." },
+      { area: "Models", detail: "Provider-neutral: the model is chosen per task for quality, cost and data-handling requirements, and can be changed later." },
+      { area: "Extraction", detail: "Structured output validated against a schema. Values keep a reference to their source text." },
+      { area: "Integrations", detail: "Official APIs for email, CRMs, accounting and storage tools, with least-privilege credentials." },
+      { area: "Oversight", detail: "Confidence thresholds, approval queues and audit logs. Nothing irreversible happens without a person." },
     ],
-    safeguards: [
-      "Model output is validated against a schema before it is used.",
-      "Financial and numeric calculations run in deterministic code.",
-      "Low-confidence or incomplete items are routed to human review.",
-      "Each record keeps a link to its source and a history of changes.",
+    faqs: [
+      { q: "How much time will automation save us?", a: "It depends on your volumes and how consistent the work is, so we do not quote a number in advance. In discovery we measure the current process and agree how success will be measured before building." },
+      { q: "Will the AI send emails or make changes on its own?", a: "Only if you decide it should, and only for actions you approve in the design. By default, anything external or irreversible goes to a person for approval." },
+      { q: "What happens when the AI gets something wrong?", a: "Results below a confidence threshold are routed to review, every value links back to its source, and every run is logged so mistakes can be traced and corrected." },
+      { q: "Do we need to replace our current tools?", a: "Usually not. We integrate with the tools you already use wherever they offer an API." },
     ],
-    impact: [
-      { title: "Less manual re-keying", body: "People stop copying the same details between emails, documents and systems." },
-      { title: "Faster turnaround", body: "Requests are classified and routed as they arrive instead of waiting in a shared inbox." },
-      { title: "Fewer silent errors", body: "Validation and review queues catch problems that ad-hoc scripts and copy-paste miss." },
-      { title: "Traceable data", body: "Every value keeps a link to where it came from, which makes audits and corrections simple." },
-    ],
-    deliverables: [
-      "Process map of the current workflow and the automated version",
-      "Working automation deployed to the agreed environment",
-      "Validation rules, review queue and exception handling",
-      "Run logs and basic monitoring",
-      "Handover documentation and a walkthrough session",
-    ],
-    technologies: ["TypeScript / Node.js", "Python", "PostgreSQL", "LLM APIs (model chosen per task)", "Email and webhook integrations", "Schedulers and queues"],
-    catalog: {
-      idealCustomer: "Teams of 2 to 50 people handling a steady flow of emails, forms or documents by hand.",
-      scope: "One workflow from intake to output, with validation and a review step.",
-      complexity: "Medium",
-      timelineEstimate: "Estimate: 2 to 6 weeks for a first workflow, confirmed after discovery",
-      maintenance: "Optional monthly support: monitoring, fixes and small changes",
-      pricingModel: "Fixed scope per workflow, or custom quote. Support billed monthly.",
-    },
-    faq: [
-      { q: "Do we need to replace our current tools?", a: "No. Automations are designed around the tools you already use. Where a tool has no API, we discuss alternatives such as scheduled exports, shared inboxes or file drops during scoping." },
-      { q: "What happens when the AI is unsure?", a: "Uncertain or incomplete results are flagged and routed to a person instead of being passed downstream. You decide the thresholds and which steps always require approval." },
-      { q: "Which AI models do you use?", a: "We choose a model per task based on accuracy, cost and data-handling requirements. The architecture keeps the model behind an interface so it can be changed later without rebuilding the workflow." },
-      { q: "How is a project priced?", a: "Most automations start with a fixed-scope discovery and pilot, followed by implementation priced on scope. Ongoing support and monitoring are offered as a monthly plan. We share an estimate after a discovery call." },
-    ],
+    contactValue: "ai-automation",
   },
   {
-    slug: "ai-agents",
-    name: "AI Agents",
-    capability: "Autonomous Agents",
-    icon: "agent",
-    summary:
-      "Agents that plan and carry out multi-step tasks with your tools — research, preparation, follow-up — under rules and approval steps you define.",
+    slug: "software-development",
+    division: "VYRON Systems",
+    name: "Custom Software Development",
+    short: "Custom web applications, platforms, backend systems, APIs and integrations, engineered to be secure, maintainable and yours.",
+    metaTitle: "Custom Software Development",
     metaDescription:
-      "Custom AI agents for research, business assistance and multi-step task execution, with tool integrations, knowledge access and human approval workflows.",
-    headline: "Agents that do the work, inside boundaries you set.",
+      "VYRON designs and builds custom web applications, SaaS platforms, dashboards, internal systems, APIs and integrations with secure authentication and solid architecture.",
+    headline: "Software built around",
+    headlineAccent: "how you actually work.",
     intro:
-      "An AI agent is software that can plan a sequence of steps, use tools such as search, databases or your internal systems, and check its own progress toward a goal. Used well, agents take on the preparation and legwork around decisions. Used carelessly, they act without oversight. We build the first kind.",
-    problem: {
-      title: "Valuable work is often multi-step and repetitive.",
-      body: "Researching a prospect, preparing a briefing, reconciling records or drafting follow-ups each involve several tools and judgement calls. Traditional automation cannot handle the variation, and people spend hours on the preparation rather than the decision.",
-      points: [
-        "Research and preparation tasks take hours and follow a similar pattern each time.",
-        "Information needed for a task lives in several systems and documents.",
-        "Fixed automations break when a step needs a small judgement call.",
-        "Giving software autonomy without controls creates unacceptable risk.",
-      ],
-    },
-    solution: {
-      title: "Planned, tool-using agents with explicit permissions and checkpoints.",
-      body: "We define what the agent may read, what it may change and which actions need approval. The agent plans its steps, calls tools through controlled interfaces and records what it did and why. Anything with external impact — sending, publishing, paying, deleting — waits for a person by default.",
-    },
-    features: [
-      { title: "Research agents", body: "Gather and summarise information from approved sources into a structured brief with references.", icon: "search", scope: "standard" },
-      { title: "Business assistants", body: "Answer questions and prepare drafts using your documents, policies and data.", icon: "sparkle", scope: "standard" },
-      { title: "Multi-step task execution", body: "Plan and carry out sequences such as gather → compare → draft → file, with progress tracking.", icon: "workflow", scope: "standard" },
-      { title: "Human approval workflows", body: "Pause before sensitive actions and present a clear summary for a person to approve, edit or reject.", icon: "approval", scope: "standard" },
-      { title: "Knowledge-based assistants", body: "Ground answers in your own content with source references, and say so when the answer is not there.", icon: "knowledge", scope: "standard" },
-      { title: "Tool integrations", body: "Connect agents to CRMs, calendars, databases or internal APIs through scoped, logged tool interfaces.", icon: "integration", scope: "custom" },
+      "Off-the-shelf tools cover the common case. When your process is what makes you different, or when five tools are held together by spreadsheets, custom software is often the simpler answer. We build it to last.",
+    overview: [
+      "We design the data model first, because most long-term problems in business software come from data that was never structured properly.",
+      "Then we build in small, reviewable increments with typed code, automated tests, secure authentication and documentation, so the system stays maintainable by us or by anyone you choose later.",
+    ],
+    problems: [
+      { title: "Spreadsheet operations", body: "Critical processes run on shared spreadsheets with no permissions, history or validation." },
+      { title: "Tools that do not talk", body: "The same information lives in several systems and is reconciled by hand." },
+      { title: "Outgrown software", body: "An early tool or prototype now limits the business and is risky to change." },
+      { title: "No single view", body: "Managers cannot see the state of the business without asking several people." },
+    ],
+    solutions: [
+      { title: "Custom web applications", body: "Browser-based applications designed for your workflows and your users." },
+      { title: "SaaS platforms", body: "Multi-tenant products with accounts, roles, billing hooks and usage limits." },
+      { title: "Business dashboards", body: "Live views of the numbers that matter, computed from your own data." },
+      { title: "Internal management systems", body: "Replace spreadsheets and email chains with structured records, permissions and history." },
+      { title: "APIs and backend systems", body: "Well-documented APIs and services that other systems can depend on." },
+      { title: "Database architecture", body: "Normalised schemas, constraints, indexes and migrations designed for correctness and growth." },
+      { title: "Secure authentication", body: "Proven authentication providers, role-based access and server-side authorisation on every action." },
+      { title: "Third-party integrations", body: "Payments, email, calendars, accounting and CRM systems connected through their official APIs." },
     ],
     useCases: [
-      { title: "Prospect and market research", body: "Compile a brief on a company or market from approved sources, with links for every claim, ready for a person to review." },
-      { title: "Meeting and proposal preparation", body: "Pull relevant history, documents and notes together into a briefing or a first-draft proposal." },
-      { title: "Operations follow-up", body: "Check open items across systems, draft the follow-up messages and queue them for approval." },
-      { title: "Internal help desk", body: "Answer staff questions from policies and procedures, and hand off to a person when the documents do not cover it." },
+      {
+        title: "Client portal",
+        context: "A services firm exchanges documents and status updates with clients by email.",
+        flow: ["Client signs in", "Uploads requested documents", "Status tracked per engagement", "Team notified", "Full history kept"],
+      },
+      {
+        title: "Operations dashboard",
+        context: "Leadership needs one view of pipeline, delivery and capacity.",
+        flow: ["Data synced from source tools", "Metrics computed server-side", "Role-based dashboard", "Alerts on thresholds"],
+      },
+      {
+        title: "Internal job system",
+        context: "Work requests are tracked in a spreadsheet shared by three teams.",
+        flow: ["Request submitted through a form", "Assigned by rules", "Progress tracked", "SLA visible", "Reports generated"],
+      },
     ],
-    workflow: [
-      { label: "Goal", detail: "A task with clear success criteria" },
-      { label: "Plan", detail: "Agent proposes the steps" },
-      { label: "Use tools", detail: "Scoped, logged tool calls" },
-      { label: "Checkpoint", detail: "Approval before external actions" },
-      { label: "Report", detail: "Result, sources and activity log" },
+    technology: [
+      { area: "Frontend", detail: "React and Next.js with TypeScript in strict mode, accessible components and performance budgets." },
+      { area: "Backend", detail: "Server-side rendering, route handlers and background jobs, with validation on every input." },
+      { area: "Data", detail: "PostgreSQL with migrations, constraints and row-level security where it fits." },
+      { area: "Security", detail: "Established auth providers, least-privilege keys, secrets in the hosting environment, dependency auditing." },
+      { area: "Quality", detail: "Type checks, linting, unit and end-to-end tests run before every release." },
     ],
-    safeguards: [
-      "Least-privilege tool access: read-only unless a write is required.",
-      "Approval gates before any action with external effect.",
-      "Full activity log of plans, tool calls and outputs.",
-      "Limits on steps, time and cost per task.",
+    faqs: [
+      { q: "Who owns the code?", a: "You do, once the agreed fees are paid. The engagement terms set this out in writing before work starts." },
+      { q: "Can you work with our existing system?", a: "Yes. We start with a technical review so the plan reflects what is already there, including what should be kept." },
+      { q: "How do you estimate cost?", a: "After discovery we provide a written scope and estimate. We do not quote fixed prices before we understand the work." },
+      { q: "What happens after launch?", a: "We offer maintenance and improvement arrangements, or a documented handover to your own team." },
     ],
-    impact: [
-      { title: "Hours back on preparation", body: "Agents assemble the research, briefs and drafts people currently prepare by hand." },
-      { title: "Consistent output", body: "The same steps run the same way each time, with sources attached." },
-      { title: "Control stays with people", body: "Anything that sends, pays, publishes or deletes waits for approval." },
-      { title: "Clear record of actions", body: "Every tool call and decision is logged for review." },
-    ],
-    deliverables: [
-      "Agent specification: goals, tools, permissions and approval points",
-      "Working agent with its tool integrations",
-      "Approval interface or notifications for human sign-off",
-      "Action log and evaluation set for ongoing quality checks",
-      "Handover documentation",
-    ],
-    technologies: ["TypeScript / Python", "LLM APIs with tool use", "Retrieval over approved sources", "PostgreSQL", "Your tools' APIs"],
-    catalog: {
-      idealCustomer: "Teams with repeatable multi-step knowledge work: research, preparation, follow-up.",
-      scope: "One agent for one well-defined job, with approved tools and approval steps.",
-      complexity: "Medium to high",
-      timelineEstimate: "Estimate: 3 to 8 weeks, confirmed after discovery",
-      maintenance: "Recommended monthly support: evaluation, model updates, tool changes",
-      pricingModel: "Custom quote after discovery. AI usage billed at cost or under a usage plan.",
-    },
-    faq: [
-      { q: "How is an agent different from a chatbot?", a: "A chatbot answers in conversation. An agent works toward a goal: it plans steps, uses tools and produces a result. Our agents also keep a log of what they did so their work can be checked." },
-      { q: "Can an agent act on its own?", a: "Only within permissions you approve. By default, anything that sends, publishes, pays or deletes waits for human approval. Read-only research steps can run unattended." },
-      { q: "What if the agent makes a mistake?", a: "Agents can make mistakes, which is why outputs carry sources, actions are logged and sensitive steps require approval. We also test agents against realistic examples before rollout and monitor them afterwards." },
-      { q: "Is VYRON Agents available as a product?", a: "Not yet. VYRON Agents is in development. Today, agents are delivered as custom projects built on the same principles." },
-    ],
+    contactValue: "custom-software",
   },
   {
-    slug: "document-intelligence",
-    name: "Document Intelligence",
-    capability: "AI Intelligence",
-    icon: "document",
-    summary:
-      "Turn contracts, reports, listings and PDFs into searchable knowledge and structured data — with every answer linked to its source.",
+    slug: "ai-integration",
+    division: "VYRON Intelligence",
+    name: "AI Integration",
+    short: "Document intelligence, retrieval, AI assistants and decision support built into your products and processes, with evaluation and oversight.",
+    metaTitle: "AI Integration & Document Intelligence",
     metaDescription:
-      "Document intelligence services: PDF analysis, information extraction, document comparison, knowledge retrieval and source-referenced answers for business documents.",
-    headline: "Understand every document, and prove where each answer came from.",
+      "VYRON integrates large language models into business systems: retrieval-augmented generation, document intelligence, AI assistants, structured extraction, evaluation and human-in-the-loop workflows.",
+    headline: "Put AI where your",
+    headlineAccent: "knowledge already lives.",
     intro:
-      "Businesses hold much of their knowledge in documents: agreements, reports, specifications, listings, policies. Finding the right clause or figure is slow, and comparing versions is error-prone. Document intelligence systems read these files, extract what matters and answer questions with references to the exact source.",
-    problem: {
-      title: "The answer is in a document. Finding it takes too long.",
-      body: "Searching folders by filename, reading long PDFs and comparing versions by eye are slow and easy to get wrong. When a decision depends on a figure or a clause, people need to trust where it came from.",
-      points: [
-        "Key details are buried in long PDFs and scanned files.",
-        "Keyword search misses information phrased differently.",
-        "Comparing versions of agreements or reports is manual and error-prone.",
-        "AI answers without sources cannot be trusted for business decisions.",
-      ],
-    },
-    solution: {
-      title: "Retrieval and extraction pipelines that show their sources.",
-      body: "Documents are parsed, split into meaningful sections and indexed for search by meaning. Answers are generated only from retrieved passages and include references to the document and section. Structured extraction follows a defined schema and is validated before use.",
-    },
-    features: [
-      { title: "Document understanding", body: "Identify document type, structure and key sections across PDFs, Word files and text.", icon: "document", scope: "standard" },
-      { title: "PDF analysis", body: "Extract text, tables and figures from digital PDFs. Scanned documents use OCR, with quality checks.", icon: "layers", scope: "standard" },
-      { title: "Information extraction", body: "Pull defined fields — dates, parties, amounts, terms — into structured records.", icon: "extract", scope: "standard" },
-      { title: "Source-referenced answers", body: "Answers cite the document and passage they came from, and say when the information is not available.", icon: "link", scope: "standard" },
-      { title: "Knowledge retrieval", body: "Search across your document collection by meaning, not only exact keywords.", icon: "search", scope: "standard" },
-      { title: "Document comparison", body: "Highlight what changed between versions or how two documents differ on specific points.", icon: "compare", scope: "custom" },
+      "Language models are useful when they are connected to the right information and held to a standard. We integrate them into your documents, systems and products, and we measure whether they are actually right.",
+    overview: [
+      "A model on its own does not know your policies, clients or history. Retrieval-augmented generation connects it to your sources and makes it cite them.",
+      "We treat AI features like any other production system: defined inputs and outputs, evaluation sets built from real examples, monitoring, and a person in the loop where the stakes are high.",
+    ],
+    problems: [
+      { title: "Knowledge locked in documents", body: "Answers exist somewhere in a drive or a shared folder, but finding them takes longer than asking a colleague." },
+      { title: "Untrustworthy AI answers", body: "Generic chat tools answer confidently without sources, so nobody can rely on them for real work." },
+      { title: "Data trapped in unstructured text", body: "Contracts, reports and forms hold data that cannot be searched, compared or analysed." },
+      { title: "Unclear quality", body: "AI features were added without a way to measure whether they get better or worse over time." },
+    ],
+    solutions: [
+      { title: "LLM integrations", body: "Language-model features inside your applications and workflows, behind your own access controls." },
+      { title: "Retrieval-augmented generation", body: "Search across your sources, then answer with citations to the exact passages used." },
+      { title: "Document intelligence", body: "Classify, summarise, compare and extract from documents at scale." },
+      { title: "AI assistants", body: "Assistants for your team or your customers that know your material and admit what they do not know." },
+      { title: "Structured data extraction", body: "Schema-validated fields pulled from free text, with confidence and source references." },
+      { title: "Business knowledge systems", body: "A searchable, permission-aware knowledge base built from the documents you already have." },
+      { title: "Evaluation and monitoring", body: "Test sets from your real cases, automated scoring and dashboards so quality is tracked over time." },
+      { title: "Human-in-the-loop workflows", body: "Review queues and feedback loops so people correct the system and the corrections are kept." },
     ],
     useCases: [
-      { title: "Contract and agreement review support", body: "Locate key terms, dates and obligations across agreements for a person to review. This supports, and does not replace, legal review." },
-      { title: "Property and listing packages", body: "Extract figures from offering memoranda and listing sheets into a consistent format for comparison." },
-      { title: "Policy and procedure Q&A", body: "Let staff ask questions of internal documents and receive answers with references." },
-      { title: "Research collections", body: "Organise and query a library of reports or papers, with summaries tied to their sources." },
+      {
+        title: "Policy and procedure assistant",
+        context: "Staff search a large set of internal policies to answer routine questions.",
+        flow: ["Question asked", "Relevant passages retrieved", "Answer drafted with citations", "Low-confidence answers flagged", "Feedback recorded"],
+      },
+      {
+        title: "Contract review support",
+        context: "A team checks incoming agreements for a known list of clauses.",
+        flow: ["Contract uploaded", "Clauses located and extracted", "Compared to standard positions", "Differences highlighted for a reviewer"],
+      },
+      {
+        title: "Research synthesis",
+        context: "Consultants compile findings from reports before a client meeting.",
+        flow: ["Sources selected", "Findings extracted per source", "Conflicts surfaced", "Briefing drafted with references"],
+      },
     ],
-    workflow: [
-      { label: "Ingest", detail: "PDF, DOCX, email, scans" },
-      { label: "Parse", detail: "Text, tables, structure" },
-      { label: "Index", detail: "Sections searchable by meaning" },
-      { label: "Retrieve", detail: "Relevant passages only" },
-      { label: "Answer", detail: "With citations to sources" },
+    technology: [
+      { area: "Retrieval", detail: "Hybrid search combining vector similarity and full-text matching, with reranking and permission filters." },
+      { area: "Grounding", detail: "Answers cite their sources; citations are checked, and the system abstains when evidence is missing." },
+      { area: "Models", detail: "Hosted or private models chosen per use case, with data-handling terms reviewed before use." },
+      { area: "Evaluation", detail: "Golden sets built from your own examples, automated metrics and regular human spot checks." },
+      { area: "Privacy", detail: "Least-privilege access, no training on your data by default, and clear retention rules." },
     ],
-    safeguards: [
-      "Answers are generated only from retrieved passages, with citations.",
-      "The system states when the documents do not contain the answer.",
-      "Access controls follow your existing document permissions where integrated.",
-      "Documents are processed for the agreed purpose and retention period only.",
+    faqs: [
+      { q: "Will our data be used to train AI models?", a: "We choose providers and settings that do not train on your data by default, and we document exactly where data goes before anything is built." },
+      { q: "How do you stop the AI from making things up?", a: "Answers are grounded in retrieved sources and must cite them. When the sources do not support an answer, the system says it does not know. We measure this with evaluation sets." },
+      { q: "Can this run on our own infrastructure?", a: "Often, yes. It depends on the models and scale required; we will set out the options and trade-offs in discovery." },
+      { q: "Do you build chatbots?", a: "We build assistants when a conversational interface is the right tool. For many problems a search box, a review queue or a report is more useful, and we will say so." },
     ],
-    impact: [
-      { title: "Faster answers", body: "People find the clause, figure or fact in seconds, with the page it came from." },
-      { title: "Trustworthy AI output", body: "Answers are grounded in your documents and say when the answer is not there." },
-      { title: "Structured data from PDFs", body: "Figures and terms land in a consistent format that can be compared and reported on." },
-      { title: "Knowledge that stays", body: "What is buried in files becomes searchable for the whole team." },
-    ],
-    deliverables: [
-      "Document ingestion pipeline for the agreed file types",
-      "Search and question-answering interface with citations",
-      "Extraction schema and validated output for key fields",
-      "Evaluation set measuring answer and citation quality",
-      "Access and retention configuration, plus documentation",
-    ],
-    technologies: ["PDF and OCR parsing", "Hybrid search (vector + full text)", "PostgreSQL with pgvector", "LLM APIs", "Next.js interfaces"],
-    catalog: {
-      idealCustomer: "Firms working from contracts, reports, listings, policies or research libraries.",
-      scope: "One document collection, one question-answering or extraction use case.",
-      complexity: "Medium to high",
-      timelineEstimate: "Estimate: 3 to 8 weeks, confirmed after discovery",
-      maintenance: "Optional monthly support plus hosting and AI usage",
-      pricingModel: "Fixed scope pilot, then custom quote. Hosting and AI usage priced separately.",
-    },
-    faq: [
-      { q: "Can it read scanned documents?", a: "Yes, using OCR. Accuracy depends on scan quality, so scanned inputs get extra validation and are more likely to be routed for review." },
-      { q: "Does it replace legal or financial review?", a: "No. It helps people find and organise information faster. Decisions that require professional judgement remain with qualified people." },
-      { q: "Where are our documents stored?", a: "That is agreed per project. Options range from your own cloud account to a dedicated environment we manage. We only process documents for the agreed purpose." },
-      { q: "What is VYRON Intelligence?", a: "VYRON Intelligence is a planned product for knowledge management and source-backed answers. It is in development; today these capabilities are delivered as custom projects." },
-    ],
-  },
-  {
-    slug: "custom-ai-development",
-    name: "Custom AI Development",
-    capability: "Custom AI Systems",
-    icon: "code",
-    summary:
-      "Bespoke AI products, internal tools and AI features inside your existing software, engineered for production rather than demos.",
-    metaDescription:
-      "Custom AI development: AI-powered web applications, internal tools, AI features for existing products, data analysis and AI consulting, built for production with clear architecture.",
-    headline: "AI systems designed around your business, not around a template.",
-    intro:
-      "Some problems do not fit an off-the-shelf tool. You may need an AI feature inside your own product, an internal application built around your data, or a prototype that can grow into production. We design and build these systems end to end, with the same care for validation, security and maintainability as any other software.",
-    problem: {
-      title: "Generic AI tools stop where your business starts.",
-      body: "Chat tools and plug-ins are a fast start, but they do not know your data, your rules or your systems. Prototypes built quickly often cannot be trusted, secured or maintained once real users depend on them.",
-      points: [
-        "Off-the-shelf tools do not fit the workflow or the data model.",
-        "Prototypes work in a demo but fail on real, messy input.",
-        "Nobody can explain how the AI feature reached its output.",
-        "Costs and model changes are not under control.",
-      ],
-    },
-    solution: {
-      title: "Production engineering, with AI where it earns its place.",
-      body: "We start from the outcome and the data, choose the simplest architecture that works, and put models behind clear interfaces so they can be evaluated, swapped and costed. You get tested code, documentation and a system your team can own.",
-    },
-    features: [
-      { title: "AI-powered web applications", body: "Internal tools and customer-facing apps built with modern web technology and AI features where they help.", icon: "code", scope: "custom" },
-      { title: "AI features in existing products", body: "Search, summarisation, extraction or assistants added to software you already run, through its codebase or API.", icon: "integration", scope: "custom" },
-      { title: "Data analysis and forecasting", body: "Exploratory analysis, dashboards and forecasting prototypes on your data, with methods you can inspect.", icon: "chart", scope: "custom" },
-      { title: "Prototype to production", body: "Turn a promising prototype into a tested, secured and monitored system.", icon: "launch", scope: "custom" },
-      { title: "Evaluation and cost control", body: "Test sets, quality metrics and usage limits so model output and spend stay predictable.", icon: "gauge", scope: "standard" },
-      { title: "AI consulting", body: "A fixed-scope review of where AI is worth using in your business, with a written recommendation.", icon: "target", scope: "standard" },
-    ],
-    useCases: [
-      { title: "An AI feature for a SaaS product", body: "Add document Q&A, smart search or summarisation to an existing product, with usage limits and evaluation." },
-      { title: "Internal operations tool", body: "A purpose-built web app that brings intake, review and reporting into one place for a small team." },
-      { title: "Forecasting prototype", body: "Test whether forecasting improves a decision, such as stock levels, using your historical data and a reproducible benchmark." },
-      { title: "Startup MVP", body: "Build a focused first version of an AI product, with architecture that can scale when it needs to." },
-    ],
-    workflow: [
-      { label: "Define", detail: "Outcome, users, data" },
-      { label: "Design", detail: "Architecture and estimate" },
-      { label: "Build", detail: "Milestones with demos" },
-      { label: "Evaluate", detail: "Quality and cost tests" },
-      { label: "Launch", detail: "Deploy, monitor, hand over" },
-    ],
-    safeguards: [
-      "Models sit behind interfaces, so they can be evaluated and replaced.",
-      "Secrets live in environment configuration, never in source code.",
-      "Usage limits and logging keep AI costs visible.",
-      "You own the code delivered under the agreed contract.",
-    ],
-    impact: [
-      { title: "Software that fits", body: "The system follows your workflow and data, not the other way round." },
-      { title: "Ownership", body: "Documented code and architecture your team or a future partner can maintain." },
-      { title: "Predictable costs", body: "Usage limits and evaluation keep model spend and quality in check." },
-      { title: "A path to scale", body: "Start small and extend without rebuilding." },
-    ],
-    deliverables: [
-      "Solution design document and estimate",
-      "Source code in your repository, with tests",
-      "Deployed application in the agreed environment",
-      "Evaluation set and usage controls for AI features",
-      "Technical documentation and handover",
-    ],
-    technologies: ["Next.js / React", "TypeScript / Node.js", "Python", "PostgreSQL", "LLM APIs", "Cloud hosting of your choice"],
-    catalog: {
-      idealCustomer: "Startups and businesses that need a custom AI product, tool or feature.",
-      scope: "Agreed per project in a written solution design.",
-      complexity: "High",
-      timelineEstimate: "Estimate: 4 to 12+ weeks depending on scope, confirmed after discovery",
-      maintenance: "Monthly support or retainer, by agreement",
-      pricingModel: "Custom quote, usually milestone-based. Hosting, AI usage and support separate.",
-    },
-    faq: [
-      { q: "Do we own the code?", a: "Ownership is set out in the contract. The default proposal transfers ownership of project-specific code to the client on payment, while VYRON keeps its general-purpose building blocks." },
-      { q: "Can you work with our existing codebase?", a: "Yes, after a short review of the codebase, its tests and its deployment. Findings shape the estimate." },
-      { q: "Is there a minimum project size?", a: "There is no fixed minimum. Small, well-defined pieces of work are often the best first project." },
-      { q: "How are prices set?", a: "After a discovery call we send a written estimate based on scope. There is no public rate card yet; see the pricing page for how engagements are structured." },
-    ],
+    contactValue: "ai-integration",
   },
 ];
 
-export function getService(slug: Service["slug"]) {
-  const s = services.find((x) => x.slug === slug);
-  if (!s) throw new Error(`Unknown service: ${slug}`);
-  return s;
+export function getService(slug: string): Service | undefined {
+  return services.find((s) => s.slug === slug);
 }

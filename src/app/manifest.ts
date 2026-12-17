@@ -1,18 +1,18 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { company } from "@/content/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: site.name,
-    short_name: site.name,
-    description: site.description,
+    name: "VYRON — AI Technology & Software",
+    short_name: "VYRON",
+    description: company.description,
     start_url: "/",
-    display: "standalone",
-    background_color: "#070A12",
-    theme_color: "#070A12",
+    display: "browser",
+    background_color: company.themeColor,
+    theme_color: company.themeColor,
     icons: [
-      { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
-      { src: "/apple-icon", sizes: "180x180", type: "image/png" },
+      { src: "/icon.svg", type: "image/svg+xml", sizes: "any" },
+      { src: "/apple-icon", type: "image/png", sizes: "180x180" },
     ],
   };
 }

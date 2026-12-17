@@ -1,387 +1,348 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { BUDGETS, CONTACT_METHODS, fieldErrors, INDUSTRIES, inquirySchema, SERVICES, type FieldErrors, type Inquiry } from "@/lib/contact/schema";
+import { useEffect, useId, useRef, useState } from "react";
+import { useForm, type FieldErrors, type UseFormRegisterReturn } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { z } from "zod";
+import { Check, Loader2 } from "lucide-react";
+import {
+  budgetOptions,
+  contactFieldsSchema,
+  LIMITS,
+  serviceOptions,
+  timelineOptions,
+} from "@/lib/validation/contact";
+import { cn } from "@/lib/utils";
 
-type Status =
+type Input = z.input<typeof contactFieldsSchema>;
+type Output = z.output<typeof contactFieldsSchema>;
+type FieldName = keyof Output;
+
+type SubmitState =
   | { kind: "idle" }
-  | { kind: "submitting" }
-  | { kind: "success"; reference: string; call: boolean }
-  | { kind: "error"; message: string; code?: string };
+  | { kind: "error"; message: string }
+  | { kind: "success"; reference: string; acknowledged: boolean };
 
-const selectCls = `appearance-none bg-[url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%239AA7BD' stroke-width='1.5'/></svg>")] bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-10`;
+const defaults = {
+  fullName: "",
+  email: "",
+  company: "",
+  website: "",
+  country: "",
+  service: "",
+  budget: "",
+  timeline: "",
+  description: "",
+  consent: false,
+} satisfies Record<FieldName, unknown>;
+
+const serviceValues = new Set<string>(serviceOptions.map((o) => o.value));
+
+function newSubmissionId(): string {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
+        (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16),
+      );
+}
+
+/**
+ * Anti-spam timing and idempotency key, kept as data attributes on the form
+ * (outside React state) and filled on first use. The submission id is reused
+ * for retries so the server can recognise a repeated submission.
+ */
+function stampMeta(form: HTMLFormElement): { startedAt: number; submissionId: string; fax: string } {
+  form.dataset.startedAt ||= String(Date.now());
+  form.dataset.submissionId ||= newSubmissionId();
+  const fax = form.elements.namedItem("fax") as HTMLInputElement | null;
+  return { startedAt: Number(form.dataset.startedAt) || 0, submissionId: form.dataset.submissionId, fax: fax?.value ?? "" };
+}
+
+/** Optional context from the link that opened the page, such as a product the visitor came from. */
+function readContext(): string | null {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("intent") === "discovery-call") return "discovery-call";
+  const ref = params.get("ref");
+  return ref && /^[a-z0-9-]{1,40}$/.test(ref) ? ref : null;
+}
 
 const inputCls =
-  "mt-1 block w-full border-0 border-b bg-transparent px-0 py-3 text-lg text-fg placeholder:text-dim transition-colors focus:outline-none focus:ring-0";
+  "mt-2 block w-full rounded-lg border border-graphite/20 bg-white px-4 py-3 text-[1rem] text-graphite placeholder:text-graphite/40 transition-colors hover:border-graphite/40 focus:border-signal-600 focus:outline-none focus:ring-2 focus:ring-signal-500/30 aria-[invalid=true]:border-danger-ink";
 
-export function ContactForm({ publicEmail }: { publicEmail: string }) {
-  const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [method, setMethod] = useState<string>("Email");
-  const [wantsCall, setWantsCall] = useState(false);
-  const [estimate, setEstimate] = useState("");
-  const startedAt = useRef(0);
+function Field({
+  id,
+  label,
+  optional,
+  hint,
+  error,
+  children,
+}: {
+  id: string;
+  label: string;
+  optional?: boolean;
+  hint?: string;
+  error?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="flex items-baseline justify-between gap-3 text-[0.92rem] font-medium text-graphite">
+        <span>{label}</span>
+        {optional ? <span className="t-label text-graphite-muted">Optional</span> : null}
+      </label>
+      {hint ? (
+        <p id={`${id}-hint`} className="mt-1 text-[0.82rem] text-graphite-muted">
+          {hint}
+        </p>
+      ) : null}
+      {children}
+      {error ? (
+        <p id={`${id}-error`} className="mt-2 text-[0.85rem] font-medium text-danger-ink">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function describedBy(id: string, error?: string, hint?: boolean) {
+  return [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(" ") || undefined;
+}
+
+function msg(errors: FieldErrors<Input>, name: FieldName): string | undefined {
+  const e = errors[name];
+  return typeof e?.message === "string" ? e.message : undefined;
+}
+
+export function ContactForm({ bookingUrl }: { bookingUrl: string | null }) {
+  const uid = useId();
+  const id = (n: string) => `${uid}-${n}`;
+  const [state, setState] = useState<SubmitState>({ kind: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
-  const errorRef = useRef<HTMLDivElement>(null);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    setError,
+    setFocus,
+    formState: { errors, isSubmitting },
+  } = useForm<Input, unknown, Output>({
+    resolver: zodResolver(contactFieldsSchema),
+    // Empty strings are valid starting values for selects; the schema rejects them on submit.
+    defaultValues: defaults as unknown as Input,
+    mode: "onTouched",
+    shouldFocusError: true,
+  });
 
   useEffect(() => {
-    startedAt.current = Date.now();
-    // Preselect a service from ?service=… links on solution pages.
-    const params = new URLSearchParams(window.location.search);
-    const wanted = params.get("service");
-    const select = formRef.current?.elements.namedItem("service") as HTMLSelectElement | null;
-    if (wanted && select) {
-      const match = SERVICES.find((s) => s.toLowerCase().startsWith(wanted.toLowerCase()));
-      if (match) select.value = match;
-    }
-    // Discovery-call links (?call=1) and estimates from /pricing (?estimate=…) prefill the form.
-    // Reading the URL is only possible after mount, so these are synced here once.
-    const est = params.get("estimate")?.slice(0, 500) ?? "";
-    const call = params.get("call") === "1";
-    if (est || call)
-      requestAnimationFrame(() => {
-        if (est) setEstimate(est);
-        if (call) setWantsCall(true);
-      });
-  }, []);
+    // Stamped after mount so the prerendered HTML stays static.
+    if (formRef.current) stampMeta(formRef.current);
+    const service = new URLSearchParams(window.location.search).get("service");
+    if (service && serviceValues.has(service)) setValue("service", service as Output["service"]);
+  }, [setValue]);
 
-  const read = (form: HTMLFormElement) => {
-    const fd = new FormData(form);
-    return {
-      name: String(fd.get("name") ?? ""),
-      email: String(fd.get("email") ?? ""),
-      company: String(fd.get("company") ?? ""),
-      website: String(fd.get("website") ?? ""),
-      industry: String(fd.get("industry") ?? ""),
-      service: String(fd.get("service") ?? ""),
-      budget: String(fd.get("budget") ?? ""),
-      message: String(fd.get("message") ?? ""),
-      preferredContact: String(fd.get("preferredContact") ?? ""),
-      phone: String(fd.get("phone") ?? ""),
-      discoveryCall: fd.get("discoveryCall") === "on",
-      availability: String(fd.get("availability") ?? ""),
-      estimate: String(fd.get("estimate") ?? ""),
-      consent: fd.get("consent") === "on",
-      fax: String(fd.get("fax") ?? ""),
-    };
-  };
+  useEffect(() => {
+    if (state.kind !== "idle") statusRef.current?.focus();
+  }, [state]);
 
-  const validateField = (name: keyof Inquiry, form: HTMLFormElement | null) => {
-    if (!form) return;
-    const data = read(form);
-    const res = inquirySchema.safeParse(data);
-    const errs = res.success ? {} : fieldErrors(res.error);
-    setErrors((prev) => ({ ...prev, [name]: errs[name] }));
-  };
-
-  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = read(form);
-    const parsed = inquirySchema.safeParse(data);
-    if (!parsed.success) {
-      const errs = fieldErrors(parsed.error);
-      setErrors(errs);
-      const first = Object.keys(errs)[0];
-      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
-      return;
-    }
-    setErrors({});
-    setStatus({ kind: "submitting" });
+  const onSubmit = async (values: Output, event?: React.BaseSyntheticEvent) => {
+    const form = event?.target instanceof HTMLFormElement ? event.target : null;
+    const meta = form ? stampMeta(form) : { startedAt: 0, submissionId: newSubmissionId(), fax: "" };
+    const context = readContext();
+    setState({ kind: "idle" });
     try {
+      const description =
+        context && !values.description.includes("[Context:")
+          ? `${values.description}\n\n[Context: ${context === "discovery-call" ? "asked for a discovery call" : `interested in ${context}`}]`
+          : values.description;
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...parsed.data, fax: data.fax, startedAt: startedAt.current }),
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          ...values,
+          description,
+          submissionId: meta.submissionId,
+          startedAt: meta.startedAt,
+          fax: meta.fax,
+        }),
       });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json.ok) {
-        setStatus({ kind: "success", reference: json.reference, call: !!parsed.data.discoveryCall });
-        form.reset();
-        setWantsCall(false);
-        setEstimate("");
-        setMethod("Email");
-      } else {
-        if (json.fields) setErrors(json.fields);
-        setStatus({ kind: "error", message: json.error || "Something went wrong. Your message was not sent.", code: json.code });
+      const body = (await res.json().catch(() => null)) as
+        | { ok: true; reference: string; acknowledged?: boolean }
+        | { ok: false; error: string; fieldErrors?: Record<string, string> }
+        | null;
+
+      if (res.ok && body?.ok) {
+        setState({ kind: "success", reference: body.reference, acknowledged: Boolean(body.acknowledged) });
+        return;
       }
+      if (body && !body.ok && body.fieldErrors) {
+        let first: FieldName | null = null;
+        for (const [name, message] of Object.entries(body.fieldErrors)) {
+          if (name in defaults) {
+            setError(name as FieldName, { type: "server", message });
+            first ??= name as FieldName;
+          }
+        }
+        if (first) setFocus(first);
+      }
+      setState({
+        kind: "error",
+        message:
+          body && !body.ok && body.error
+            ? body.error
+            : "We couldn't send your message. Please check your connection and try again. Your answers are still here.",
+      });
     } catch {
-      setStatus({ kind: "error", message: "Network error. Please check your connection and try again. Your message was not sent." });
+      setState({
+        kind: "error",
+        message: "We couldn't reach the server. Please check your connection and try again. Your answers are still here.",
+      });
     }
-    requestAnimationFrame(() => (statusRef.current ?? errorRef.current)?.focus());
   };
 
-  if (status.kind === "success")
+  if (state.kind === "success") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="ticks border hairline bg-ink-2/70 p-8 md:p-10">
-        <span className="flex h-12 w-12 items-center justify-center border border-ok/50 text-ok">
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
-          </svg>
+      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-2xl border border-graphite/15 bg-white p-8 outline-none lg:p-12">
+        <span className="flex size-12 items-center justify-center rounded-full bg-signal-600 text-white">
+          <Check aria-hidden="true" className="size-6" strokeWidth={2} />
         </span>
-        <h2 className="display mt-6 text-3xl text-fg">Thank you. Your inquiry was received.</h2>
-        <p className="mt-3 leading-relaxed text-muted">
-          Reference <span className="font-mono text-fg">{status.reference}</span>. We read every inquiry personally and aim to reply within two business
-          days.
-          {status.call
-            ? " You asked for a discovery call: we will reply by email with suggested times. Nothing has been booked automatically."
-            : ""}
+        <h2 className="t-display-m mt-8">Thank you. Your message has arrived.</h2>
+        <p className="t-lead mt-5 max-w-xl text-graphite-muted">
+          Every enquiry is read personally, and you will get a reply by email from the person who would build it.
+          {state.acknowledged ? " A confirmation has been sent to your email address." : ""}
         </p>
-        <button onClick={() => setStatus({ kind: "idle" })} className="mt-8 text-sm text-fg underline underline-offset-4 hover:text-cyan">
-          Send another inquiry
-        </button>
+        <p className="mt-8 text-[0.95rem] text-graphite">
+          Your reference: <span className="font-mono font-medium tracking-wider">{state.reference}</span>
+        </p>
+        {bookingUrl ? (
+          <p className="mt-6 text-[0.95rem] text-graphite-muted">
+            Prefer to talk now?{" "}
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="text-graphite underline decoration-signal-500 underline-offset-4">
+              Book a discovery call<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
+        ) : null}
       </div>
     );
+  }
 
-  const err = (k: keyof Inquiry) =>
-    errors[k] ? (
-      <p id={`${k}-error`} className="mt-2 text-sm text-bad">
-        {errors[k]}
-      </p>
-    ) : null;
-  const aria = (k: keyof Inquiry) => ({
-    "aria-invalid": !!errors[k],
-    "aria-describedby": errors[k] ? `${k}-error` : undefined,
-    onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => validateField(k, e.currentTarget.form),
-    // Clear a shown error as soon as the input becomes valid, so the layout does not
-    // shift under the pointer when the visitor moves straight to the submit button.
-    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-      if (errors[k]) validateField(k, e.currentTarget.form);
-    },
-  });
-  const border = (k: keyof Inquiry) => (errors[k] ? "border-bad" : "border-line-strong focus:border-cyan");
+  const reg = (name: FieldName): UseFormRegisterReturn => register(name);
+  const e = (name: FieldName) => msg(errors, name);
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="" aria-describedby="form-note">
-      <div className="grid gap-x-10 gap-y-9 md:grid-cols-2">
-        <div>
-          <label htmlFor="name" className="label text-silver">
-            Full name <span className="text-dim">(required)</span>
-          </label>
-          <input id="name" name="name" autoComplete="name" required className={`${inputCls} ${border("name")}`} {...aria("name")} />
-          {err("name")}
+    <form ref={formRef} noValidate onSubmit={handleSubmit(onSubmit)} aria-describedby={id("required-note")} className="relative">
+      <p id={id("required-note")} className="text-[0.88rem] text-graphite-muted">
+        All fields are required unless marked optional.
+      </p>
+
+      {state.kind === "error" ? (
+        <div ref={statusRef} tabIndex={-1} role="alert" className="mt-6 rounded-lg border border-danger/40 bg-danger/5 px-5 py-4 text-[0.95rem] text-graphite outline-none">
+          {state.message}
         </div>
-        <div>
-          <label htmlFor="email" className="label text-silver">
-            Work email <span className="text-dim">(required)</span>
-          </label>
-          <input id="email" name="email" type="email" autoComplete="email" required className={`${inputCls} ${border("email")}`} {...aria("email")} />
-          {err("email")}
-        </div>
-        <div>
-          <label htmlFor="company" className="label text-silver">
-            Company <span className="text-dim">(required)</span>
-          </label>
-          <input id="company" name="company" autoComplete="organization" required className={`${inputCls} ${border("company")}`} {...aria("company")} />
-          {err("company")}
-        </div>
-        <div>
-          <label htmlFor="website" className="label text-silver">
-            Website <span className="text-dim">(optional)</span>
-          </label>
-          <input id="website" name="website" inputMode="url" autoComplete="url" placeholder="example.com" className={`${inputCls} ${border("website")}`} {...aria("website")} />
-          {err("website")}
-        </div>
-        <div>
-          <label htmlFor="industry" className="label text-silver">
-            Industry <span className="text-dim">(optional)</span>
-          </label>
-          <select id="industry" name="industry" defaultValue="" className={`${inputCls} ${border("industry")} ${selectCls}`} {...aria("industry")}>
-            <option value="">Select an industry</option>
-            {INDUSTRIES.map((s) => (
-              <option key={s}>{s}</option>
+      ) : null}
+
+      <div className="mt-8 grid gap-7 md:grid-cols-2">
+        <Field id={id("fullName")} label="Full name" error={e("fullName")}>
+          <input id={id("fullName")} type="text" autoComplete="name" maxLength={LIMITS.fullName} className={inputCls} aria-invalid={!!e("fullName")} aria-describedby={describedBy(id("fullName"), e("fullName"))} {...reg("fullName")} />
+        </Field>
+        <Field id={id("email")} label="Work email" error={e("email")}>
+          <input id={id("email")} type="email" inputMode="email" autoComplete="email" maxLength={LIMITS.email} className={inputCls} aria-invalid={!!e("email")} aria-describedby={describedBy(id("email"), e("email"))} {...reg("email")} />
+        </Field>
+        <Field id={id("company")} label="Company" error={e("company")}>
+          <input id={id("company")} type="text" autoComplete="organization" maxLength={LIMITS.company} className={inputCls} aria-invalid={!!e("company")} aria-describedby={describedBy(id("company"), e("company"))} {...reg("company")} />
+        </Field>
+        <Field id={id("website")} label="Website" optional error={e("website")}>
+          <input id={id("website")} type="text" inputMode="url" autoComplete="url" placeholder="example.com" maxLength={LIMITS.website} className={inputCls} aria-invalid={!!e("website")} aria-describedby={describedBy(id("website"), e("website"))} {...reg("website")} />
+        </Field>
+        <Field id={id("country")} label="Country" error={e("country")}>
+          <input id={id("country")} type="text" autoComplete="country-name" maxLength={LIMITS.country} className={inputCls} aria-invalid={!!e("country")} aria-describedby={describedBy(id("country"), e("country"))} {...reg("country")} />
+        </Field>
+        <Field id={id("service")} label="What do you need?" error={e("service")}>
+          <select id={id("service")} className={cn(inputCls, "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke=%22%2315181f%22 stroke-width=%221.5%22><path d=%22M4 6l4 4 4-4%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10")} aria-invalid={!!e("service")} aria-describedby={describedBy(id("service"), e("service"))} {...reg("service")}>
+            <option value="">Choose a service</option>
+            {serviceOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
             ))}
           </select>
-          {err("industry")}
-        </div>
-        <div>
-          <label htmlFor="service" className="label text-silver">
-            Service required <span className="text-dim">(required)</span>
-          </label>
-          <select
-            id="service"
-            name="service"
-            required
-            defaultValue=""
-            className={`${inputCls} ${border("service")} ${selectCls}`}
-            {...aria("service")}
+        </Field>
+        <Field id={id("budget")} label="Budget" optional error={e("budget")}>
+          <select id={id("budget")} className={cn(inputCls, "appearance-none")} aria-invalid={!!e("budget")} {...reg("budget")}>
+            <option value="">Prefer not to say</option>
+            {budgetOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field id={id("timeline")} label="Timeline" optional error={e("timeline")}>
+          <select id={id("timeline")} className={cn(inputCls, "appearance-none")} aria-invalid={!!e("timeline")} {...reg("timeline")}>
+            <option value="">Prefer not to say</option>
+            {timelineOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <div className="md:col-span-2">
+          <Field
+            id={id("description")}
+            label="What are you trying to build or fix?"
+            hint="The process today, what slows it down, and what a good result would look like. No confidential data, please."
+            error={e("description")}
           >
-            <option value="" disabled>
-              Select a service
-            </option>
-            {SERVICES.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-          {err("service")}
+            <textarea id={id("description")} rows={7} maxLength={LIMITS.description} className={cn(inputCls, "min-h-40 resize-y")} aria-invalid={!!e("description")} aria-describedby={describedBy(id("description"), e("description"), true)} {...reg("description")} />
+          </Field>
         </div>
-        <fieldset className="md:col-span-2">
-          <legend className="label text-silver">
-            Project budget <span className="text-dim">(optional)</span>
-          </legend>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {BUDGETS.map((b) => (
-              <label key={b} className="cursor-pointer">
-                <input type="radio" name="budget" value={b} className="peer sr-only" />
-                <span className="inline-block border border-line-strong px-4 py-2 text-sm text-muted transition-colors peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-fg">
-                  {b}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <div className="md:col-span-2">
-          <label htmlFor="message" className="label text-silver">
-            Message <span className="text-dim">(required)</span>
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows={6}
-            required
-            placeholder="What process, documents or decisions do you want to improve? What tools do you use today?"
-            className={`${inputCls} ${border("message")} resize-y`}
-            {...aria("message")}
+      </div>
+
+      {/* Honeypot: hidden from people and assistive technology. Bots that fill every field are ignored. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor={id("fax")}>Fax number</label>
+        <input id={id("fax")} name="fax" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
+
+      <div className="mt-8">
+        <div className="flex items-start gap-3">
+          <input
+            id={id("consent")}
+            type="checkbox"
+            className="mt-1 size-5 shrink-0 cursor-pointer rounded border-graphite/40 accent-signal-600"
+            aria-invalid={!!e("consent")}
+            aria-describedby={describedBy(id("consent"), e("consent"))}
+            {...reg("consent")}
           />
-          {err("message")}
-        </div>
-
-        <fieldset className="md:col-span-2" aria-describedby={errors.preferredContact ? "preferredContact-error" : undefined}>
-          <legend className="label text-silver">
-            Preferred contact method <span className="text-dim">(required)</span>
-          </legend>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {CONTACT_METHODS.map((m) => (
-              <label key={m} className="cursor-pointer">
-                <input type="radio" name="preferredContact" value={m} checked={method === m} onChange={() => setMethod(m)} className="peer sr-only" />
-                <span className="inline-block border border-line-strong px-4 py-2 text-sm text-muted transition-colors peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-fg">
-                  {m}
-                </span>
-              </label>
-            ))}
-          </div>
-          {err("preferredContact")}
-          {method === "Phone or WhatsApp" && (
-            <div className="mt-6 max-w-sm">
-              <label htmlFor="phone" className="label text-silver">
-                Phone number <span className="text-dim">(with country code)</span>
-              </label>
-              <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+1 555 000 0000" className={`${inputCls} ${border("phone")}`} {...aria("phone")} />
-              {err("phone")}
-            </div>
-          )}
-        </fieldset>
-
-        <div className="md:col-span-2 border hairline bg-ink-2/50 p-5 md:p-6">
-          <label className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-fg/90">
-            <input
-              type="checkbox"
-              name="discoveryCall"
-              checked={wantsCall}
-              onChange={(e) => setWantsCall(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-[#60A5FA]"
-            />
-            <span>
-              Request a free discovery call
-              <span className="block text-sm text-muted">
-                There is no automatic booking. We reply by email with times that suit your availability.
-              </span>
-            </span>
+          <label htmlFor={id("consent")} className="cursor-pointer text-[0.92rem] leading-relaxed text-graphite">
+            I agree that VYRON may store these details and contact me about this enquiry, as described in the{" "}
+            <a href="/privacy" className="underline decoration-signal-500 underline-offset-4">
+              privacy policy
+            </a>
+            .
           </label>
-          {wantsCall && (
-            <div className="mt-5">
-              <label htmlFor="availability" className="label text-silver">
-                Your availability and time zone <span className="text-dim">(optional)</span>
-              </label>
-              <input
-                id="availability"
-                name="availability"
-                placeholder="e.g. Tue–Thu afternoons, GMT+5"
-                className={`${inputCls} ${border("availability")}`}
-                {...aria("availability")}
-              />
-              {err("availability")}
-            </div>
-          )}
         </div>
-
-        {estimate && (
-          <div className="md:col-span-2">
-            <p className="label text-silver">Estimate from the pricing page</p>
-            <input type="hidden" name="estimate" value={estimate} />
-            <p className="mt-2 border-l border-cyan/60 pl-4 text-sm leading-relaxed text-muted">{estimate}</p>
-            <button type="button" onClick={() => setEstimate("")} className="mt-2 text-xs text-dim underline underline-offset-4 hover:text-fg">
-              Remove estimate
-            </button>
-          </div>
-        )}
-
-        {/* Honeypot: invisible to people, attractive to bots. */}
-        <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-          <label htmlFor="fax">Fax</label>
-          <input id="fax" name="fax" type="text" tabIndex={-1} autoComplete="off" />
-        </div>
-
-        <div className="md:col-span-2">
-          <label className="flex items-start gap-3 text-sm leading-relaxed text-muted">
-            <input
-              type="checkbox"
-              name="consent"
-              className="mt-1 h-4 w-4 shrink-0 accent-[#60A5FA]"
-              aria-invalid={!!errors.consent}
-              aria-describedby={errors.consent ? "consent-error" : undefined}
-            />
-            <span>
-              I agree that VYRON may use these details to respond to my inquiry, as described in the{" "}
-              <Link href="/privacy" className="text-fg underline underline-offset-4 hover:text-cyan">
-                privacy policy
-              </Link>
-              .
-            </span>
-          </label>
-          {err("consent")}
-        </div>
+        {e("consent") ? (
+          <p id={`${id("consent")}-error`} className="mt-2 text-[0.85rem] font-medium text-danger-ink">
+            {e("consent")}
+          </p>
+        ) : null}
       </div>
 
-      <div ref={errorRef} tabIndex={-1} aria-live="polite" className="mt-6 outline-none">
-        {status.kind === "error" && (
-          <div role="alert" className=" border border-bad/50 bg-bad/5 p-4 text-sm leading-relaxed text-bad">
-            <p>{status.message}</p>
-            {status.code === "not_configured" || status.code === "server_error" ? (
-              publicEmail ? (
-                <p className="mt-2 text-fg/90">
-                  Please email us directly at{" "}
-                  <a href={`mailto:${publicEmail}`} className="underline underline-offset-4">
-                    {publicEmail}
-                  </a>
-                  .
-                </p>
-              ) : null
-            ) : null}
-          </div>
-        )}
-      </div>
-
-      <div className="mt-6 flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p id="form-note" className="max-w-md text-xs leading-relaxed text-dim">
-          We only use these details to reply to you. No newsletters, no sharing with third parties for marketing.
-        </p>
+      <div className="mt-10 flex flex-wrap items-center gap-5">
         <button
           type="submit"
-          disabled={status.kind === "submitting"}
-          className="inline-flex h-13 min-w-52 items-center justify-center gap-3 bg-fg px-7 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink shadow-[0_18px_50px_-18px_rgba(37,99,235,0.7)] transition-colors hover:bg-white disabled:opacity-60"
+          disabled={isSubmitting}
+          aria-disabled={isSubmitting}
+          className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-graphite px-7 text-base font-medium text-paper transition-colors hover:bg-signal-600 disabled:cursor-wait disabled:opacity-70"
         >
-          {status.kind === "submitting" ? (
-            <>
-              <span className="h-4 w-4 animate-spin border-2 border-ink/30 border-t-ink" aria-hidden />
-              Sending…
-            </>
-          ) : (
-            wantsCall ? "Send and request call" : "Send inquiry"
-          )}
+          {isSubmitting ? <Loader2 aria-hidden="true" className="size-4 animate-spin" /> : null}
+          {isSubmitting ? "Sending…" : "Send enquiry"}
         </button>
+        <p className="text-[0.85rem] text-graphite-muted">Read personally. No mailing lists.</p>
       </div>
     </form>
   );

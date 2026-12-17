@@ -1,28 +1,58 @@
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { articles } from "@/content/articles";
-import { verifySessionToken } from "@/lib/admin/crypto";
 
-const slugs = new Set(articles.map((a) => a.slug));
+/**
+ * Runs before /admin routes:
+ * 1. Refreshes the Supabase session cookie so server components see a valid session.
+ * 2. Redirects visitors without a session to /admin/login.
+ *
+ * This is a convenience layer only. Every admin page and every mutation
+ * re-checks the user and role on the server (src/lib/auth/session.ts), and
+ * Row Level Security enforces access in the database.
+ */
+const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/forgot-password", "/admin/auth/callback"];
 
-export function proxy(req: NextRequest) {
-  const { pathname } = req.nextUrl;
+export async function proxy(request: NextRequest) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const { pathname } = request.nextUrl;
+  const isPublicAdminPath = PUBLIC_ADMIN_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
-  // Private admin pages: a real redirect before anything renders. The pages and
-  // server actions check the session again, so this is defence in depth.
-  if (pathname.startsWith("/admin/")) {
-    const secret = process.env.ADMIN_SESSION_SECRET?.trim() || "";
-    const ok = secret.length >= 32 && verifySessionToken(req.cookies.get("vyron_admin")?.value, secret);
-    if (!ok) return NextResponse.redirect(new URL("/admin", req.url));
+  if (!url || !key) {
+    // Not configured: the admin pages render a setup notice; nothing to refresh.
     return NextResponse.next();
   }
 
-  // Returns a real 404 status for unknown article slugs. With Cache Components,
-  // a notFound() inside the page streams after a 200 shell, so the check runs here.
-  const slug = pathname.replace(/^\/insights\//, "").replace(/\/$/, "");
-  if (slug && !slug.includes("/") && !slugs.has(slug)) {
-    return NextResponse.rewrite(new URL("/_vyron-not-found", req.url));
+  let response = NextResponse.next({ request });
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(toSet) {
+        for (const { name, value } of toSet) request.cookies.set(name, value);
+        response = NextResponse.next({ request });
+        for (const { name, value, options } of toSet) response.cookies.set(name, value, options);
+      },
+    },
+  });
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user && !isPublicAdminPath) {
+    const login = request.nextUrl.clone();
+    login.pathname = "/admin/login";
+    login.search = "";
+    if (pathname !== "/admin") login.searchParams.set("next", pathname);
+    return NextResponse.redirect(login);
   }
-  return NextResponse.next();
+
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
 }
 
-export const config = { matcher: ["/insights/:slug", "/admin/:path+"] };
+export const config = {
+  matcher: ["/admin", "/admin/:path*"],
+};

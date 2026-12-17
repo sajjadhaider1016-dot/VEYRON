@@ -1,75 +1,50 @@
+import { publicEnv } from "@/lib/env";
+
 /**
- * Global site configuration.
- *
- * EDIT HERE: business email, social links and production domain are read from
- * environment variables (see .env.example) so they never need a code change.
- * Social links are listed in `socialLinks` below: add only profiles that exist.
+ * Company identity and navigation. Edit here for copy; edit .env for URLs and
+ * email addresses. Settings stored in the database (/admin/settings) override
+ * the contact email and social links at runtime.
  */
-
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
-
-export const site = {
+export const company = {
   name: "VYRON",
-  legalName: "VYRON",
-  tagline: "Intelligence that moves business forward.",
-  statement:
-    "We engineer intelligent software, AI agents, and automation systems that help businesses operate smarter.",
+  positioning: "AI Technology & Software Company",
+  statement: "Building intelligent technology for businesses ready to move forward.",
   description:
-    "VYRON is a founder-led AI technology company building intelligent products, autonomous agents, and business automation systems.",
-  url: rawUrl.replace(/\/+$/, ""),
-  /** Public business email. Empty string means "not configured yet". */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
-  locale: "en_US",
-  themeColor: "#080b12",
-} as const;
-
-export type SocialLink = { label: string; href: string };
-
-/**
- * EDIT HERE: add verified social profiles, e.g.
- * { label: "LinkedIn", href: "https://www.linkedin.com/company/your-page" }
- * Nothing is shown in the footer until at least one link is added.
- */
-export const socialLinks: SocialLink[] = [];
+    "VYRON designs and builds AI-powered software, intelligent automation and digital systems that help businesses work smarter, operate efficiently and scale with confidence.",
+  footerBlurb:
+    "A founder-led AI technology and software company. We design and build intelligent software, automation and digital systems for growing businesses.",
+  markets: ["United States", "United Kingdom", "United Arab Emirates", "Pakistan"],
+  url: publicEnv.siteUrl,
+  themeColor: "#070a12",
+};
 
 export type NavItem = { label: string; href: string; description?: string };
 
 export const primaryNav: NavItem[] = [
-  { label: "Solutions", href: "/solutions" },
-  { label: "Products", href: "/products" },
+  { label: "Services", href: "/services" },
+  { label: "Industries", href: "/industries" },
   { label: "Work", href: "/work" },
+  { label: "Products", href: "/products" },
   { label: "About", href: "/about" },
   { label: "Insights", href: "/insights" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export const footerNav: { title: string; links: NavItem[] }[] = [
   {
-    title: "Solutions",
+    title: "Services",
     links: [
-      { label: "AI Automation", href: "/solutions/ai-automation" },
-      { label: "AI Agents", href: "/solutions/ai-agents" },
-      { label: "Document Intelligence", href: "/solutions/document-intelligence" },
-      { label: "Custom AI Development", href: "/solutions/custom-ai-development" },
-      { label: "Pricing", href: "/pricing" },
-    ],
-  },
-  {
-    title: "Products",
-    links: [
-      { label: "VYRON Ops", href: "/products/vyron-ops" },
-      { label: "InsightDocs", href: "/products/insightdocs" },
-      { label: "PDFora", href: "/products/pdfora" },
-      { label: "All products", href: "/products" },
+      { label: "AI Automation", href: "/services/ai-automation" },
+      { label: "Custom Software", href: "/services/software-development" },
+      { label: "AI Integration", href: "/services/ai-integration" },
+      { label: "All services", href: "/services" },
     ],
   },
   {
     title: "Industries",
     links: [
       { label: "Professional services", href: "/industries/professional-services" },
-      { label: "Startups", href: "/industries/startups" },
-      { label: "Real estate", href: "/industries/real-estate" },
-      { label: "All industries", href: "/industries" },
+      { label: "Consulting", href: "/industries/consulting" },
+      { label: "Agencies", href: "/industries/agencies" },
     ],
   },
   {
@@ -77,12 +52,13 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Work", href: "/work" },
-      { label: "Research", href: "/insights" },
+      { label: "Products", href: "/products" },
+      { label: "Insights", href: "/insights" },
       { label: "Contact", href: "/contact" },
     ],
   },
 ];
 
-export function absoluteUrl(path = "/") {
-  return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
+export function absoluteUrl(path = "/"): string {
+  return `${publicEnv.siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
