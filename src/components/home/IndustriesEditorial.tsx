@@ -7,7 +7,7 @@ export function IndustriesEditorial() {
     <section aria-labelledby="industries-title" className="relative border-t hairline py-24 md:py-36">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12">
-          <p className="label text-dim lg:col-span-3">[ 05 ] — Industries</p>
+          <p className="label text-dim lg:col-span-3">[ 06 ] — Industries</p>
           <div className="lg:col-span-9">
             <h2 id="industries-title" className="display text-[clamp(2.2rem,5vw,4.6rem)] text-fg">
               Built for the places where <span className="silver">information piles up.</span>
@@ -34,7 +34,16 @@ export function IndustriesEditorial() {
                 <div className="grid overflow-hidden transition-[grid-template-rows] duration-700 ease-out-expo md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] md:group-focus-within:grid-rows-[1fr]">
                   <div className="min-h-0">
                     <div className="grid gap-6 pb-10 md:grid-cols-12">
-                      <p className="leading-relaxed text-muted md:col-span-5 md:col-start-2">{ind.summary}</p>
+                      <dl className="space-y-4 md:col-span-5 md:col-start-2">
+                        <div className="border-l border-bad/50 pl-4">
+                          <dt className="label text-bad/80">Problem</dt>
+                          <dd className="mt-1.5 leading-relaxed text-muted">{ind.problem}</dd>
+                        </div>
+                        <div className="border-l border-cyan/60 pl-4">
+                          <dt className="label text-cyan">Solution</dt>
+                          <dd className="mt-1.5 leading-relaxed text-fg/85">{ind.solution}</dd>
+                        </div>
+                      </dl>
                       <ul className="space-y-2 md:col-span-5 md:col-start-8">
                         {ind.applications.map((a) => (
                           <li key={a} className="flex gap-3 text-sm text-silver">

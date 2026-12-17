@@ -11,7 +11,7 @@ export function ArticleCard({ article, index }: { article: Article; index?: numb
         {index !== undefined && <span>0{index + 1}</span>}
       </div>
       <h3 className="mt-5 font-display text-2xl font-semibold leading-snug tracking-tight text-fg [font-stretch:106%]">
-        <Link href={`/research/${article.slug}`} className="after:absolute after:inset-0">
+        <Link href={`/insights/${article.slug}`} className="after:absolute after:inset-0">
           {article.title}
         </Link>
       </h3>

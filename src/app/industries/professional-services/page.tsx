@@ -3,22 +3,22 @@ import { IndustryPage, type IndustryPageContent } from "@/components/solutions/I
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI for Business Operations",
+  title: "AI for Professional Services",
   description:
-    "AI for business operations, professional services, digital agencies and startups: inbox triage, document intake, automated reporting, research agents and approval workflows.",
-  path: "/industries/business",
+    "AI for professional services firms, digital agencies and operations teams: client intake, document search with citations, automated reporting, research agents and approval workflows.",
+  path: "/industries/professional-services",
 });
 
 const content: IndustryPageContent = {
-  crumb: { name: "Business operations", path: "/industries/business" },
-  label: "Industries · Business, services, agencies & startups",
+  crumb: { name: "Business operations", path: "/industries/professional-services" },
+  label: "Industries · Professional services, agencies & operations",
   title: (
     <>
       Less manual processing. <span className="silver">More informed decisions.</span>
     </>
   ),
   intro:
-    "Operations managers, professional services firms, digital agencies and startups share a common problem: skilled people spend too much time moving information between inboxes, documents and systems. We build automation and agents that take on that work, with review where it matters.",
+    "Consultancies, accounting and advisory firms, digital agencies and operations teams share a common problem: skilled people spend too much time moving information between inboxes, documents and systems. We build automation and agents that take on that work, with review where it matters.",
   workflowLabel: "Inbox to report · example workflow",
   workflow: [
     { label: "Intake", detail: "Emails, forms, uploads" },
@@ -47,9 +47,10 @@ const content: IndustryPageContent = {
       link: { label: "AI agents", href: "/solutions/ai-agents" },
     },
     {
-      title: "Startups: lean operations from day one",
-      body: "Automate inbox triage, data entry and reporting early, and prototype AI features inside your product on an architecture that can grow.",
-      icon: "launch",
+      title: "Advisory and accounting: recurring client reports",
+      body: "Draft monthly or quarterly client reports from structured data, with every figure calculated in code and reviewed before it is sent.",
+      icon: "report",
+      link: { label: "AI automation", href: "/solutions/ai-automation" },
     },
     {
       title: "Operations: workflows with an audit trail",
@@ -73,6 +74,6 @@ const content: IndustryPageContent = {
   },
 };
 
-export default function BusinessPage() {
+export default function ProfessionalServicesPage() {
   return <IndustryPage c={content} />;
 }

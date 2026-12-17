@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
-import { ResearchIndex } from "@/components/research/ResearchIndex";
+import { ResearchIndex } from "@/components/insights/ResearchIndex";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { articles, categories } from "@/content/articles";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Research & Insights",
+  title: "Insights",
   description:
     "Practical articles on AI automation, AI agents and document intelligence for business: what works, what does not, and how to adopt AI responsibly.",
-  path: "/research",
+  path: "/insights",
 });
 
 export default function ResearchPage() {
   return (
     <>
       <PageHero
-        index="R/00"
-        crumbs={[{ name: "Research", path: "/research" }]}
-        label="Research & insights"
+        index="N/00"
+        crumbs={[{ name: "Insights", path: "/insights" }]}
+        label="Insights"
         title={
           <>
             Notes on building <span className="silver">useful</span> AI.

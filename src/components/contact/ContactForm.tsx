@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { BUDGETS, fieldErrors, inquirySchema, SERVICES, type FieldErrors, type Inquiry } from "@/lib/contact/schema";
+import { BUDGETS, CONTACT_METHODS, fieldErrors, INDUSTRIES, inquirySchema, SERVICES, type FieldErrors, type Inquiry } from "@/lib/contact/schema";
 
 type Status =
   | { kind: "idle" }
   | { kind: "submitting" }
-  | { kind: "success"; reference: string }
+  | { kind: "success"; reference: string; call: boolean }
   | { kind: "error"; message: string; code?: string };
+
+const selectCls = `appearance-none bg-[url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%239AA7BD' stroke-width='1.5'/></svg>")] bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-10`;
 
 const inputCls =
   "mt-1 block w-full border-0 border-b bg-transparent px-0 py-3 text-lg text-fg placeholder:text-dim transition-colors focus:outline-none focus:ring-0";
@@ -16,6 +18,9 @@ const inputCls =
 export function ContactForm({ publicEmail }: { publicEmail: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [method, setMethod] = useState<string>("Email");
+  const [wantsCall, setWantsCall] = useState(false);
+  const [estimate, setEstimate] = useState("");
   const startedAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
@@ -24,12 +29,22 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
   useEffect(() => {
     startedAt.current = Date.now();
     // Preselect a service from ?service=… links on solution pages.
-    const wanted = new URLSearchParams(window.location.search).get("service");
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.get("service");
     const select = formRef.current?.elements.namedItem("service") as HTMLSelectElement | null;
     if (wanted && select) {
       const match = SERVICES.find((s) => s.toLowerCase().startsWith(wanted.toLowerCase()));
       if (match) select.value = match;
     }
+    // Discovery-call links (?call=1) and estimates from /pricing (?estimate=…) prefill the form.
+    // Reading the URL is only possible after mount, so these are synced here once.
+    const est = params.get("estimate")?.slice(0, 500) ?? "";
+    const call = params.get("call") === "1";
+    if (est || call)
+      requestAnimationFrame(() => {
+        if (est) setEstimate(est);
+        if (call) setWantsCall(true);
+      });
   }, []);
 
   const read = (form: HTMLFormElement) => {
@@ -38,11 +53,18 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
       name: String(fd.get("name") ?? ""),
       email: String(fd.get("email") ?? ""),
       company: String(fd.get("company") ?? ""),
+      website: String(fd.get("website") ?? ""),
+      industry: String(fd.get("industry") ?? ""),
       service: String(fd.get("service") ?? ""),
       budget: String(fd.get("budget") ?? ""),
       message: String(fd.get("message") ?? ""),
+      preferredContact: String(fd.get("preferredContact") ?? ""),
+      phone: String(fd.get("phone") ?? ""),
+      discoveryCall: fd.get("discoveryCall") === "on",
+      availability: String(fd.get("availability") ?? ""),
+      estimate: String(fd.get("estimate") ?? ""),
       consent: fd.get("consent") === "on",
-      website: String(fd.get("website") ?? ""),
+      fax: String(fd.get("fax") ?? ""),
     };
   };
 
@@ -72,12 +94,15 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...parsed.data, website: data.website, startedAt: startedAt.current }),
+        body: JSON.stringify({ ...parsed.data, fax: data.fax, startedAt: startedAt.current }),
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok && json.ok) {
-        setStatus({ kind: "success", reference: json.reference });
+        setStatus({ kind: "success", reference: json.reference, call: !!parsed.data.discoveryCall });
         form.reset();
+        setWantsCall(false);
+        setEstimate("");
+        setMethod("Email");
       } else {
         if (json.fields) setErrors(json.fields);
         setStatus({ kind: "error", message: json.error || "Something went wrong. Your message was not sent.", code: json.code });
@@ -100,6 +125,9 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
         <p className="mt-3 leading-relaxed text-muted">
           Reference <span className="font-mono text-fg">{status.reference}</span>. We read every inquiry personally and aim to reply within two business
           days.
+          {status.call
+            ? " You asked for a discovery call: we will reply by email with suggested times. Nothing has been booked automatically."
+            : ""}
         </p>
         <button onClick={() => setStatus({ kind: "idle" })} className="mt-8 text-sm text-fg underline underline-offset-4 hover:text-cyan">
           Send another inquiry
@@ -145,6 +173,25 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
           {err("company")}
         </div>
         <div>
+          <label htmlFor="website" className="label text-silver">
+            Website <span className="text-dim">(optional)</span>
+          </label>
+          <input id="website" name="website" inputMode="url" autoComplete="url" placeholder="example.com" className={`${inputCls} ${border("website")}`} {...aria("website")} />
+          {err("website")}
+        </div>
+        <div>
+          <label htmlFor="industry" className="label text-silver">
+            Industry <span className="text-dim">(optional)</span>
+          </label>
+          <select id="industry" name="industry" defaultValue="" className={`${inputCls} ${border("industry")} ${selectCls}`} {...aria("industry")}>
+            <option value="">Select an industry</option>
+            {INDUSTRIES.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+          {err("industry")}
+        </div>
+        <div>
           <label htmlFor="service" className="label text-silver">
             Service required <span className="text-dim">(required)</span>
           </label>
@@ -153,7 +200,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
             name="service"
             required
             defaultValue=""
-            className={`${inputCls} ${border("service")} appearance-none bg-[url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%239AA7BD' stroke-width='1.5'/></svg>")] bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-10`}
+            className={`${inputCls} ${border("service")} ${selectCls}`}
             {...aria("service")}
           >
             <option value="" disabled>
@@ -196,10 +243,80 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
           {err("message")}
         </div>
 
+        <fieldset className="md:col-span-2" aria-describedby={errors.preferredContact ? "preferredContact-error" : undefined}>
+          <legend className="label text-silver">
+            Preferred contact method <span className="text-dim">(required)</span>
+          </legend>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {CONTACT_METHODS.map((m) => (
+              <label key={m} className="cursor-pointer">
+                <input type="radio" name="preferredContact" value={m} checked={method === m} onChange={() => setMethod(m)} className="peer sr-only" />
+                <span className="inline-block border border-line-strong px-4 py-2 text-sm text-muted transition-colors peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-fg">
+                  {m}
+                </span>
+              </label>
+            ))}
+          </div>
+          {err("preferredContact")}
+          {method === "Phone or WhatsApp" && (
+            <div className="mt-6 max-w-sm">
+              <label htmlFor="phone" className="label text-silver">
+                Phone number <span className="text-dim">(with country code)</span>
+              </label>
+              <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+1 555 000 0000" className={`${inputCls} ${border("phone")}`} {...aria("phone")} />
+              {err("phone")}
+            </div>
+          )}
+        </fieldset>
+
+        <div className="md:col-span-2 border hairline bg-ink-2/50 p-5 md:p-6">
+          <label className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-fg/90">
+            <input
+              type="checkbox"
+              name="discoveryCall"
+              checked={wantsCall}
+              onChange={(e) => setWantsCall(e.target.checked)}
+              className="mt-1 h-4 w-4 shrink-0 accent-[#53D7F2]"
+            />
+            <span>
+              Request a free 30-minute discovery call
+              <span className="block text-sm text-muted">
+                There is no automatic booking. We reply by email with times that suit your availability.
+              </span>
+            </span>
+          </label>
+          {wantsCall && (
+            <div className="mt-5">
+              <label htmlFor="availability" className="label text-silver">
+                Your availability and time zone <span className="text-dim">(optional)</span>
+              </label>
+              <input
+                id="availability"
+                name="availability"
+                placeholder="e.g. Tue–Thu afternoons, GMT+5"
+                className={`${inputCls} ${border("availability")}`}
+                {...aria("availability")}
+              />
+              {err("availability")}
+            </div>
+          )}
+        </div>
+
+        {estimate && (
+          <div className="md:col-span-2">
+            <p className="label text-silver">Estimate from the pricing page</p>
+            <input type="hidden" name="estimate" value={estimate} />
+            <p className="mt-2 border-l border-cyan/60 pl-4 text-sm leading-relaxed text-muted">{estimate}</p>
+            <button type="button" onClick={() => setEstimate("")} className="mt-2 text-xs text-dim underline underline-offset-4 hover:text-fg">
+              Remove estimate
+            </button>
+          </div>
+        )}
+
         {/* Honeypot: invisible to people, attractive to bots. */}
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-          <label htmlFor="website">Website</label>
-          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          <label htmlFor="fax">Fax</label>
+          <input id="fax" name="fax" type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
         <div className="md:col-span-2">
@@ -257,7 +374,7 @@ export function ContactForm({ publicEmail }: { publicEmail: string }) {
               Sending…
             </>
           ) : (
-            "Send inquiry"
+            wantsCall ? "Send and request call" : "Send inquiry"
           )}
         </button>
       </div>

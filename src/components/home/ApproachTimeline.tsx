@@ -5,8 +5,9 @@ import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 
 const steps = [
   { name: "Discover", body: "Understand the workflow, the data, the people involved and what success looks like. Decide honestly whether AI is the right tool." },
-  { name: "Design", body: "Define inputs, outputs, validation rules, review points and the architecture, with real examples as the test set." },
-  { name: "Engineer", body: "Build in small, testable increments: models for understanding, deterministic code for anything that must be exact." },
+  { name: "Architect", body: "Define inputs, outputs, validation rules, review points and the architecture, with real examples as the test set." },
+  { name: "Build", body: "Build in small, testable increments: models for understanding, deterministic code for anything that must be exact." },
+  { name: "Integrate", body: "Connect to the tools you already use through their APIs, exports or shared inboxes, with the narrowest permissions possible." },
   { name: "Deploy", body: "Roll out with human review switched on, monitoring in place and a clear owner for every workflow." },
   { name: "Improve", body: "Measure corrections and outcomes, refine prompts and rules, and expand only when the system has earned trust." },
 ];

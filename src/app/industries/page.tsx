@@ -62,6 +62,16 @@ export default function IndustriesPage() {
                 <Icon name={ind.icon} className="h-6 w-6 text-cyan" />
                 <h2 className="display mt-6 text-[clamp(2.2rem,4.4vw,4rem)] text-fg">{ind.name}</h2>
                 <p className="mt-4 max-w-md leading-relaxed text-muted">{ind.summary}</p>
+                <dl className="mt-8 max-w-md space-y-4">
+                  <div className="border-l border-bad/50 pl-4">
+                    <dt className="label text-bad/80">Problem</dt>
+                    <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-fg/85">{ind.problem}</dd>
+                  </div>
+                  <div className="border-l border-cyan/60 pl-4">
+                    <dt className="label text-cyan">Solution</dt>
+                    <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-fg/85">{ind.solution}</dd>
+                  </div>
+                </dl>
               </div>
               <div className="md:col-span-6">
                 <p className="label mb-4 text-dim">Typical applications</p>
@@ -75,7 +85,7 @@ export default function IndustriesPage() {
                 </ul>
                 {ind.href && (
                   <Link href={ind.href} className="label mt-6 inline-flex items-center gap-2 text-fg underline-offset-[6px] hover:text-cyan">
-                    {ind.key === "real-estate" ? "Real estate in depth" : "Business applications in depth"} <span aria-hidden>→</span>
+                    {ind.key === "real-estate" ? "Real estate in depth" : ind.key === "startups" ? "Startups in depth" : "Professional services in depth"} <span aria-hidden>→</span>
                   </Link>
                 )}
               </div>

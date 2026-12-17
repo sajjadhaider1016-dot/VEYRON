@@ -69,13 +69,13 @@ export function Hero() {
               transition={{ duration: 1, delay: 0.2 }}
             >
               <span className="h-1.5 w-1.5 animate-[pulse-dot_2.4s_ease-in-out_infinite] bg-cyan" aria-hidden />
-              VYRON — AI technology company
+              VYRON — AI products &amp; solutions
             </motion.p>
             <h1 id="hero-title" className="display text-[clamp(2.4rem,5.6vw,5.6rem)] text-fg">
               <span className="sr-only">VYRON. </span>
-              <MaskLine text="AI Systems That" delay={0.25} />
-              <MaskLine text="Move Business" delay={0.4} />
-              <MaskLine text="Forward." delay={0.55} className="silver" />
+              <MaskLine text="Intelligence engineered" delay={0.25} />
+              <MaskLine text="into the way" delay={0.4} />
+              <MaskLine text="business works." delay={0.55} className="silver" />
             </h1>
             <motion.p
               className="mt-7 max-w-[34rem] text-base leading-relaxed text-muted md:text-lg"
@@ -83,8 +83,8 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.9, ease }}
             >
-              We engineer intelligent products, autonomous agents, and business systems that transform how modern
-              businesses operate.
+              We build AI-powered products, intelligent agents and custom automation systems that help businesses simplify
+              complex operations and move forward.
             </motion.p>
             <motion.div
               className="mt-9 flex flex-col gap-3 xs:flex-row"
@@ -92,9 +92,9 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.05, ease }}
             >
-              <ButtonLink href="/solutions">Explore Our Capabilities</ButtonLink>
-              <ButtonLink href="/products/vyron-ops" variant="ghost">
-                Discover VYRON Ops
+              <ButtonLink href="/solutions">Explore Our Solutions</ButtonLink>
+              <ButtonLink href="/contact" variant="ghost">
+                Start a Project
               </ButtonLink>
             </motion.div>
           </div>

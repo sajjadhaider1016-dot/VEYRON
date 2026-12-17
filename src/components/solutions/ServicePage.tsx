@@ -6,7 +6,9 @@ import { Workflow } from "@/components/ui/Workflow";
 import { Faq } from "@/components/ui/Faq";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { Reveal } from "@/components/ui/Reveal";
-import { services, type Service } from "@/content/services";
+import { services, deliveryProcess, type Service } from "@/content/services";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { absoluteUrl, site } from "@/content/site";
 import Link from "next/link";
 
 const SCOPE = {
@@ -16,8 +18,19 @@ const SCOPE = {
 
 export function ServicePage({ service }: { service: Service }) {
   const others = services.filter((s) => s.slug !== service.slug);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    serviceType: service.capability,
+    description: service.metaDescription,
+    url: absoluteUrl(`/solutions/${service.slug}`),
+    provider: { "@type": "Organization", name: site.name, url: site.url },
+    areaServed: "Worldwide",
+  };
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHero
         crumbs={[
           { name: "Solutions", path: "/solutions" },
@@ -33,10 +46,10 @@ export function ServicePage({ service }: { service: Service }) {
             <p className="label text-silver">Specification</p>
             {[
               ["Service", service.name],
-              ["Delivery", "Project-based engagement"],
+              ["Complexity", service.catalog.complexity],
+              ["Timeline", service.catalog.timelineEstimate.replace(/^Estimate: /, "").replace(/, confirmed after discovery$/, "") + " (est.)"],
+              ["Pricing", "Fixed scope or custom quote"],
               ["Review", "Human approval built in"],
-              ["Calculations", "Deterministic code"],
-              ["Workflow", `${service.workflow.length} stages`],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 border-t hairline pt-3">
                 <dt className="label text-dim">{k}</dt>
@@ -73,6 +86,19 @@ export function ServicePage({ service }: { service: Service }) {
               </li>
             ))}
           </ul>
+        </div>
+      </Section>
+
+      <Section aria-labelledby="impact-title">
+        <SectionHeader label="Business impact" title={<span id="impact-title">What changes for your team</span>} intro={<p>Outcomes we design for. Results depend on your process and data, and are measured during the project rather than promised up front.</p>} />
+        <div className="mt-16 grid border-l border-t hairline sm:grid-cols-2 lg:grid-cols-4">
+          {service.impact.map((m, i) => (
+            <div key={m.title} className="border-b border-r hairline p-7">
+              <p className="font-mono text-xs text-cyan">0{i + 1}</p>
+              <h3 className="display mt-8 text-xl text-fg">{m.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{m.body}</p>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -146,6 +172,76 @@ export function ServicePage({ service }: { service: Service }) {
           </ul>
         </div>
       </Section>
+
+      <Section aria-labelledby="deliver-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className="label text-dim">Deliverables</p>
+            <h2 id="deliver-title" className="display mt-5 text-[clamp(1.9rem,3.6vw,3rem)] text-fg">
+              What you receive.
+            </h2>
+            <ul className="mt-10 border-t hairline">
+              {service.deliverables.map((d) => (
+                <li key={d} className="flex gap-4 border-b hairline py-4 text-fg/90">
+                  <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-cyan" />
+                  {d}
+                </li>
+              ))}
+            </ul>
+            <p className="label mt-10 text-dim">Technologies</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {service.technologies.map((t) => (
+                <li key={t} className="border hairline px-3 py-1.5 font-mono text-xs text-silver">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="ticks border hairline bg-ink-2/70 p-7 md:p-10">
+              <p className="label text-silver">Engagement · catalog entry</p>
+              <dl className="mt-6">
+                {[
+                  ["Ideal customer", service.catalog.idealCustomer],
+                  ["Typical scope", service.catalog.scope],
+                  ["Complexity", service.catalog.complexity],
+                  ["Timeline", service.catalog.timelineEstimate],
+                  ["Maintenance", service.catalog.maintenance],
+                  ["Pricing model", service.catalog.pricingModel],
+                ].map(([k, v]) => (
+                  <div key={k} className="grid gap-2 border-t hairline py-4 sm:grid-cols-[10rem_1fr]">
+                    <dt className="label text-dim">{k}</dt>
+                    <dd className="text-[0.95rem] leading-relaxed text-fg/90">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-6 flex flex-wrap gap-4">
+                <ButtonLink href={`/pricing#estimator`} variant="ghost">
+                  Estimate a project
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <section aria-labelledby="process-title" className="border-t hairline py-24 md:py-32">
+        <div className="container-x">
+          <p className="label text-dim">Process</p>
+          <h2 id="process-title" className="display mt-5 text-[clamp(1.9rem,3.6vw,3rem)] text-fg">
+            How an engagement runs.
+          </h2>
+          <ol className="mt-14 grid border-l border-t hairline sm:grid-cols-2 lg:grid-cols-6">
+            {deliveryProcess.map((p, i) => (
+              <li key={p.step} className="border-b border-r hairline p-6">
+                <span className="font-mono text-xs text-cyan">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="display mt-6 text-lg text-fg">{p.step}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{p.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       <Section aria-labelledby="faq-title">
         <div className="grid gap-12 lg:grid-cols-12">

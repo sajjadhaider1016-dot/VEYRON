@@ -9,34 +9,60 @@ export type StoredInquiry = Inquiry & { id: string; createdAt: string };
 type SinkResult = { sink: "database" | "file" | "email"; ok: boolean; error?: string };
 
 let sql: ReturnType<typeof postgres> | null = null;
-let tableReady = false;
+let tableReady: Promise<void> | null = null;
 
-function db() {
+export function db() {
   const url = process.env.DATABASE_URL?.trim();
   if (!url) return null;
   if (!sql) sql = postgres(url, { max: 3, idle_timeout: 20, connect_timeout: 10, prepare: false });
   return sql;
 }
 
+/** Creates or upgrades the inquiries table. Mirrors db/schema.sql so a fresh database works without a manual migration. */
+export function ensureLeadTable() {
+  const s = db();
+  if (!s) return Promise.resolve();
+  if (!tableReady)
+    tableReady = (async () => {
+      await s`create table if not exists inquiries (
+        id uuid primary key,
+        created_at timestamptz not null default now(),
+        name text not null,
+        email text not null,
+        company text not null,
+        service text not null,
+        budget text,
+        message text not null,
+        status text not null default 'new'
+      )`;
+      await s`alter table inquiries
+        add column if not exists updated_at timestamptz not null default now(),
+        add column if not exists website text,
+        add column if not exists industry text,
+        add column if not exists preferred_contact text,
+        add column if not exists phone text,
+        add column if not exists discovery_call boolean not null default false,
+        add column if not exists availability text,
+        add column if not exists estimate text,
+        add column if not exists notes text,
+        add column if not exists source text`;
+      await s`create index if not exists inquiries_created_at_idx on inquiries (created_at desc)`;
+      await s`create index if not exists inquiries_status_idx on inquiries (status)`;
+    })().catch((e) => {
+      tableReady = null;
+      throw e;
+    });
+  return tableReady;
+}
+
 async function saveToDatabase(i: StoredInquiry) {
   const s = db()!;
-  if (!tableReady) {
-    // Mirrors db/schema.sql so a fresh database works without a manual migration.
-    await s`create table if not exists inquiries (
-      id uuid primary key,
-      created_at timestamptz not null default now(),
-      name text not null,
-      email text not null,
-      company text not null,
-      service text not null,
-      budget text,
-      message text not null,
-      status text not null default 'new'
-    )`;
-    tableReady = true;
-  }
-  await s`insert into inquiries (id, created_at, name, email, company, service, budget, message)
-          values (${i.id}, ${i.createdAt}, ${i.name}, ${i.email}, ${i.company}, ${i.service}, ${i.budget || null}, ${i.message})`;
+  await ensureLeadTable();
+  await s`insert into inquiries (id, created_at, updated_at, name, email, company, website, industry, service, budget, message,
+            preferred_contact, phone, discovery_call, availability, estimate, source)
+          values (${i.id}, ${i.createdAt}, ${i.createdAt}, ${i.name}, ${i.email}, ${i.company}, ${i.website || null}, ${i.industry || null},
+            ${i.service}, ${i.budget || null}, ${i.message}, ${i.preferredContact}, ${i.phone || null}, ${!!i.discoveryCall},
+            ${i.availability || null}, ${i.estimate || null}, ${"website"})`;
 }
 
 function fileStoreEnabled() {
@@ -62,8 +88,13 @@ async function sendEmail(i: StoredInquiry) {
     ["Name", i.name],
     ["Email", i.email],
     ["Company", i.company],
+    ["Website", i.website || "Not given"],
+    ["Industry", i.industry || "Not given"],
     ["Service", i.service],
     ["Budget", i.budget || "Not specified"],
+    ["Preferred contact", i.preferredContact + (i.phone ? ` (${i.phone})` : "")],
+    ["Discovery call", i.discoveryCall ? `Requested. Availability: ${i.availability || "not stated"}` : "Not requested"],
+    ["Estimate", i.estimate || "None"],
     ["Received", i.createdAt],
     ["Reference", i.id],
   ];
@@ -78,7 +109,7 @@ async function sendEmail(i: StoredInquiry) {
       from: process.env.CONTACT_FROM_EMAIL,
       to: [process.env.CONTACT_TO_EMAIL],
       reply_to: i.email,
-      subject: `New inquiry: ${i.service} — ${i.company}`.slice(0, 180),
+      subject: `${i.discoveryCall ? "Discovery call request" : "New inquiry"}: ${i.service} — ${i.company}`.slice(0, 180),
       html,
       text,
     }),

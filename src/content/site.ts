@@ -11,9 +11,9 @@ const rawUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:300
 export const site = {
   name: "VYRON",
   legalName: "VYRON",
-  tagline: "AI Systems That Move Business Forward.",
+  tagline: "Intelligence engineered into the way business works.",
   statement:
-    "We engineer intelligent systems that help businesses work smarter, move faster, and operate more efficiently.",
+    "We build AI-powered products, intelligent agents and custom automation systems that help businesses simplify complex operations.",
   description:
     "VYRON is a founder-led AI technology company building intelligent products, autonomous agents, and business automation systems.",
   url: rawUrl.replace(/\/+$/, ""),
@@ -38,7 +38,8 @@ export const primaryNav: NavItem[] = [
   { label: "Solutions", href: "/solutions" },
   { label: "Products", href: "/products" },
   { label: "Industries", href: "/industries" },
-  { label: "Research", href: "/research" },
+  { label: "Work", href: "/work" },
+  { label: "Insights", href: "/insights" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -50,21 +51,25 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
       { label: "AI Automation", href: "/solutions/ai-automation" },
       { label: "AI Agents", href: "/solutions/ai-agents" },
       { label: "Document Intelligence", href: "/solutions/document-intelligence" },
-      { label: "All solutions", href: "/solutions" },
+      { label: "Custom AI Development", href: "/solutions/custom-ai-development" },
+      { label: "Pricing", href: "/pricing" },
     ],
   },
   {
     title: "Products",
     links: [
       { label: "VYRON Ops", href: "/products/vyron-ops" },
-      { label: "Product roadmap", href: "/products" },
+      { label: "InsightDocs", href: "/products/insightdocs" },
+      { label: "PDFora", href: "/products/pdfora" },
+      { label: "All products", href: "/products" },
     ],
   },
   {
     title: "Industries",
     links: [
       { label: "Real estate", href: "/industries/real-estate" },
-      { label: "Business operations", href: "/industries/business" },
+      { label: "Professional services", href: "/industries/professional-services" },
+      { label: "Startups", href: "/industries/startups" },
       { label: "All industries", href: "/industries" },
     ],
   },
@@ -72,7 +77,8 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     title: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Research", href: "/research" },
+      { label: "Work", href: "/work" },
+      { label: "Insights", href: "/insights" },
       { label: "Contact", href: "/contact" },
     ],
   },

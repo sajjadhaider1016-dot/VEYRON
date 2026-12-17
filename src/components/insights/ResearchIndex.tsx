@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArticleCard } from "@/components/research/ArticleCard";
+import { ArticleCard } from "@/components/insights/ArticleCard";
 import type { Article, ArticleCategory } from "@/content/articles/types";
 
 /** Client-side category filter + full-text search over titles, descriptions, tags and body. */

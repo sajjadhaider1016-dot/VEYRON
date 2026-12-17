@@ -8,7 +8,7 @@ export function Engineering() {
       <div className="container-x grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
-            <p className="label text-dim">[ 06 ] — Engineering approach</p>
+            <p className="label text-dim">[ 07 ] — Engineering approach</p>
             <h2 id="approach-title" className="display mt-8 text-[clamp(2.2rem,4.6vw,4.2rem)] text-fg">
               Models for understanding. <span className="silver">Code for certainty.</span>
             </h2>

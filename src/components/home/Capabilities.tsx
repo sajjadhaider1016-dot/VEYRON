@@ -12,6 +12,50 @@ function More({ href, label }: { href: string; label: string }) {
   );
 }
 
+/** Two calls to action per service: learn more, or start a scoped conversation. */
+function Ctas({ slug, name }: { slug: string; name: string }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-8">
+      <More href={`/solutions/${slug}`} label={`Explore ${name}`} />
+      <More href={`/contact?service=${encodeURIComponent(name)}`} label="Discuss a project" />
+    </div>
+  );
+}
+
+/** Custom development: a layered system architecture with an evaluation loop. */
+function BlueprintVisual() {
+  const layers = [
+    { y: 40, label: "INTERFACE", items: ["Web app", "API", "Admin"] },
+    { y: 130, label: "APPLICATION", items: ["Auth", "Workflows", "Usage limits"] },
+    { y: 220, label: "AI LAYER", items: ["Retrieval", "Model gateway", "Evaluation"] },
+    { y: 310, label: "DATA", items: ["PostgreSQL", "Files", "Your systems"] },
+  ];
+  return (
+    <svg viewBox="0 0 560 380" className="h-auto w-full" role="img" aria-label="A layered architecture: interface, application, AI layer and data, with an evaluation loop">
+      {layers.map((l, li) => (
+        <g key={l.label}>
+          <text x="0" y={l.y + 26} fill="#80868F" fontFamily="var(--font-geist-mono)" fontSize="9" letterSpacing="1.4">
+            {l.label}
+          </text>
+          {l.items.map((it, i) => (
+            <g key={it}>
+              <rect x={110.5 + i * 140} y={l.y + 0.5} width="124" height="44" fill="#0A0C10" stroke={li === 2 ? "rgba(83,215,242,0.55)" : "rgba(201,206,216,0.22)"} />
+              <text x={122 + i * 140} y={l.y + 27} fill={li === 2 ? "#F3F4F6" : "#C9CED8"} fontFamily="var(--font-geist-mono)" fontSize="11">
+                {it}
+              </text>
+            </g>
+          ))}
+          {li < layers.length - 1 && (
+            <path d={`M 172 ${l.y + 45} V ${l.y + 90} M 312 ${l.y + 45} V ${l.y + 90} M 452 ${l.y + 45} V ${l.y + 90}`} stroke="rgba(201,206,216,0.2)" strokeDasharray="2 4" />
+          )}
+        </g>
+      ))}
+      <path d="M 536 242 C 556 242, 556 62, 536 62" fill="none" stroke="#53D7F2" strokeOpacity="0.6" strokeDasharray="3 5" className="animate-[dash_6s_linear_infinite]" />
+      <circle cx="536" cy="62" r="3" fill="#53D7F2" />
+    </svg>
+  );
+}
+
 /** Intelligence: a document being scanned, with fields lifting out into a structured record. */
 function ScanVisual() {
   const lines = [70, 92, 54, 84, 0, 62, 88, 40, 0, 76, 58, 90, 66];
@@ -139,9 +183,9 @@ export function Capabilities() {
     <section aria-labelledby="cap-title" className="relative border-t hairline">
       <div className="container-x pt-24 md:pt-36">
         <div className="grid gap-8 md:grid-cols-12">
-          <p className="label text-dim md:col-span-3">[ 03 ] — Capabilities</p>
+          <p className="label text-dim md:col-span-3">[ 04 ] — What we build</p>
           <h2 id="cap-title" className="display text-[clamp(2.2rem,5vw,4.6rem)] text-fg md:col-span-9">
-            Intelligence. Agents. <span className="silver">Automation.</span>
+            Four ways we put <span className="silver">AI to work.</span>
           </h2>
         </div>
       </div>
@@ -150,12 +194,12 @@ export function Capabilities() {
       <div className="container-x grid items-center gap-14 pb-24 pt-16 md:pb-32 md:pt-20 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <p className="mega text-[clamp(4.5rem,10vw,9rem)] text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.35)]">01</p>
-          <h3 className="display mt-6 text-[clamp(1.9rem,3.4vw,3rem)] text-fg">Intelligence</h3>
+          <h3 className="display mt-6 text-[clamp(1.9rem,3.4vw,3rem)] text-fg">Document Intelligence</h3>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
             Document intelligence reads emails, PDFs and attachments, pulls out the details that matter and keeps every
             value linked to the line it came from.
           </p>
-          <More href="/solutions/document-intelligence" label="Document intelligence" />
+          <Ctas slug="document-intelligence" name="Document Intelligence" />
         </Reveal>
         <Reveal delay={0.1} className="ticks border hairline bg-ink-2/60 p-6 md:p-10 lg:col-span-7">
           <ScanVisual />
@@ -171,12 +215,12 @@ export function Capabilities() {
           </Reveal>
           <Reveal delay={0.1} className="order-1 lg:order-2 lg:col-span-5 lg:col-start-8">
             <p className="mega text-[clamp(4.5rem,10vw,9rem)] text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.35)]">02</p>
-            <h3 className="display mt-6 text-[clamp(1.9rem,3.4vw,3rem)] text-fg">Agents</h3>
+            <h3 className="display mt-6 text-[clamp(1.9rem,3.4vw,3rem)] text-fg">AI Agents</h3>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
               AI agents plan multi-step work and use real tools: your inbox, CRM, calendar and documents. Only the
               actions you permit, with a person approving anything that matters.
             </p>
-            <More href="/solutions/ai-agents" label="AI agents" />
+            <Ctas slug="ai-agents" name="AI Agents" />
           </Reveal>
         </div>
       </div>
@@ -186,19 +230,37 @@ export function Capabilities() {
         <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="mega text-[clamp(4.5rem,10vw,9rem)] text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.35)]">03</p>
-            <h3 className="display mt-6 text-[clamp(1.9rem,3.4vw,3rem)] text-fg">Automation</h3>
+            <h3 className="display mt-6 text-[clamp(1.9rem,3.4vw,3rem)] text-fg">AI Automation</h3>
           </div>
           <div className="lg:col-span-5">
             <p className="text-lg leading-relaxed text-muted">
               End-to-end workflow automation that connects inboxes, documents and business systems, removing manual
               re-entry while keeping review where it belongs.
             </p>
-            <More href="/solutions/ai-automation" label="AI automation" />
+            <Ctas slug="ai-automation" name="AI Automation" />
           </div>
         </Reveal>
         <Reveal delay={0.1} className="mt-16 border-t hairline pt-12 md:mt-20">
           <PipelineVisual />
         </Reveal>
+      </div>
+
+      {/* 04 Custom AI development — architecture blueprint */}
+      <div className="relative overflow-hidden border-t hairline bg-ink-2">
+        <div className="container-x grid items-center gap-14 py-24 md:py-32 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <p className="mega text-[clamp(4.5rem,10vw,9rem)] text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.35)]">04</p>
+            <h3 className="display mt-6 text-[clamp(1.9rem,3.4vw,3rem)] text-fg">Custom AI Development</h3>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
+              Bespoke AI products, internal tools and AI features inside your existing software, engineered for production with
+              evaluation, usage limits and code you own.
+            </p>
+            <Ctas slug="custom-ai-development" name="Custom AI Development" />
+          </Reveal>
+          <Reveal delay={0.1} className="ticks border hairline bg-ink/70 p-6 md:p-10 lg:col-span-7">
+            <BlueprintVisual />
+          </Reveal>
+        </div>
       </div>
     </section>
   );

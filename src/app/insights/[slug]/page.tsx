@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { ArticleCover } from "@/components/research/ArticleCover";
-import { ArticleCard } from "@/components/research/ArticleCard";
+import { ArticleCover } from "@/components/insights/ArticleCover";
+import { ArticleCard } from "@/components/insights/ArticleCard";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { articles, formatDate, getArticle, headings, readingTime, relatedArticles } from "@/content/articles";
 import { absoluteUrl, site } from "@/content/site";
@@ -15,14 +15,14 @@ export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/research/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const a = getArticle(slug);
   if (!a) return { title: "Article not found", robots: { index: false } };
   return pageMetadata({
     title: a.title,
     description: a.description,
-    path: `/research/${a.slug}`,
+    path: `/insights/${a.slug}`,
     type: "article",
     publishedTime: a.published,
     modifiedTime: a.updated,
@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: PageProps<"/research/[slug]">
   });
 }
 
-export default async function ArticlePage({ params }: PageProps<"/research/[slug]">) {
+export default async function ArticlePage({ params }: PageProps<"/insights/[slug]">) {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) notFound();
   const toc = headings(article);
   const related = relatedArticles(article, 2);
-  const url = absoluteUrl(`/research/${article.slug}`);
+  const url = absoluteUrl(`/insights/${article.slug}`);
 
   return (
     <>
@@ -46,8 +46,8 @@ export default async function ArticlePage({ params }: PageProps<"/research/[slug
           <div className="container-x relative">
             <Breadcrumbs
               items={[
-                { name: "Research", path: "/research" },
-                { name: article.title, path: `/research/${article.slug}` },
+                { name: "Insights", path: "/insights" },
+                { name: article.title, path: `/insights/${article.slug}` },
               ]}
             />
             <ArticleCover category={article.category} className="mt-10 hidden aspect-[21/6] md:block" />

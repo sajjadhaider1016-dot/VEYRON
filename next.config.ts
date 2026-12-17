@@ -48,6 +48,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      { source: "/research", destination: "/insights", permanent: true },
+      { source: "/research/:slug", destination: "/insights/:slug", permanent: true },
+      { source: "/industries/business", destination: "/industries/professional-services", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

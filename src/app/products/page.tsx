@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Products",
   description:
-    "VYRON Products: VYRON Ops for business email and document intelligence (interactive demo), with VYRON Agents and VYRON Intelligence in development.",
+    "VYRON Products: VYRON Ops (interactive demo), InsightDocs document intelligence and the PDFora PDF workspace (in development), with VYRON Agents and VYRON Intelligence planned.",
   path: "/products",
 });
 
@@ -20,6 +20,8 @@ const STATUS_CLS: Record<string, string> = {
   "In development": "border-blue/50 text-blue-soft",
   "Coming soon": "border-line-strong text-muted",
 };
+
+const demoCount = products.filter((p) => p.status === "Interactive demo").length;
 
 export default function ProductsPage() {
   return (
@@ -32,18 +34,20 @@ export default function ProductsPage() {
           <figure className="ticks border hairline bg-ink-2/70 p-6 md:p-8" aria-label="Product lineup by stage">
             <figcaption className="label mb-6 text-dim">Lineup · stage</figcaption>
             <ol className="space-y-3">
-              {products.map((p, i) => (
+              {products.map((p) => (
                 <li key={p.slug} className="grid grid-cols-[auto_1fr_auto] items-center gap-4 border-t hairline pt-3">
-                  <span className={`h-2 w-2 ${i === 0 ? "animate-[pulse-dot_1.6s_ease-in-out_infinite] bg-cyan" : i === 1 ? "bg-blue" : "bg-steel"}`} aria-hidden />
+                  <span className={`h-2 w-2 ${p.status === "Interactive demo" ? "animate-[pulse-dot_1.6s_ease-in-out_infinite] bg-cyan" : p.status === "In development" ? "bg-blue" : "bg-steel"}`} aria-hidden />
                   <span className="font-display text-lg font-semibold tracking-tight text-fg [font-stretch:110%]">{p.name}</span>
                   <span className="label text-dim">{p.status}</span>
                 </li>
               ))}
             </ol>
             <div className="mt-6 h-1 w-full bg-white/[0.05]">
-              <div className="h-full w-1/3 bg-gradient-to-r from-blue to-cyan" />
+              <div className="h-full bg-gradient-to-r from-blue to-cyan" style={{ width: `${(100 * demoCount) / products.length}%` }} />
             </div>
-            <p className="label mt-2 text-dim">1 of 3 available as a demo</p>
+            <p className="label mt-2 text-dim">
+              {demoCount} of {products.length} available as a public demo
+            </p>
           </figure>
         }
         title={
@@ -53,8 +57,9 @@ export default function ProductsPage() {
         }
         intro={
           <p>
-            VYRON Products turns proven patterns from client work into software. VYRON Ops is first, with a working demonstration
-            available today. The others are clearly marked by stage. Nothing here is presented as launched until it is.
+            VYRON Products is the software side of the company. VYRON Ops has a working demonstration today. InsightDocs and PDFora
+            are built by the founder and in development, with no public hosted version yet. Every product is marked by its real stage,
+            and nothing is presented as launched until it is.
           </p>
         }
       />
@@ -76,8 +81,8 @@ export default function ProductsPage() {
                     <span className="label text-dim">Product 0{i + 1}</span>
                   </div>
                   <h2 className="mt-8">
-                    <span className="label block text-dim">VYRON</span>
-                    <span className={`display mt-2 block text-[clamp(2.8rem,6.4vw,6.4rem)] ${flagship ? "text-fg" : "text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.55)]"}`}>
+                    <span className="label block text-dim">{p.name.startsWith("VYRON") ? "VYRON" : (p.origin ?? "Product")}</span>
+                    <span className={`display mt-2 block text-[clamp(2.8rem,6.4vw,6.4rem)] ${p.href ? "text-fg" : "text-transparent [-webkit-text-stroke:1px_rgba(201,206,216,0.55)]"}`}>
                       {p.name.replace("VYRON ", "")}
                     </span>
                   </h2>
@@ -85,11 +90,18 @@ export default function ProductsPage() {
                   <p className="mt-5 max-w-xl leading-relaxed text-muted">{p.summary}</p>
                   <p className="mt-5 max-w-xl text-sm leading-relaxed text-dim">{p.statusNote}</p>
                   <div className="mt-10 flex flex-col gap-3 xs:flex-row">
-                    {p.href ? (
+                    {p.status === "Interactive demo" && p.href ? (
                       <>
                         <ButtonLink href={`${p.href}#demo`}>Open the interactive demo</ButtonLink>
                         <ButtonLink href={p.href} variant="ghost">
                           Product overview
+                        </ButtonLink>
+                      </>
+                    ) : p.href ? (
+                      <>
+                        <ButtonLink href={p.href}>Product overview</ButtonLink>
+                        <ButtonLink href={`/contact?service=${encodeURIComponent(p.name)}`} variant="ghost">
+                          Request access
                         </ButtonLink>
                       </>
                     ) : (
@@ -100,11 +112,11 @@ export default function ProductsPage() {
                   </div>
                 </div>
                 <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
-                  <p className="label mb-4 text-dim">{p.href ? "Capabilities in the demo" : "Planned capabilities"}</p>
+                  <p className="label mb-4 text-dim">{p.status === "Interactive demo" ? "Capabilities in the demo" : p.status === "In development" && p.href ? "Built capabilities" : "Planned capabilities"}</p>
                   <ul className="border-t hairline">
                     {p.capabilities.map((c) => (
                       <li key={c.title} className="flex items-center gap-3 border-b hairline py-3.5 text-sm text-fg/90">
-                        <Icon name={c.icon} className={`h-4 w-4 ${flagship ? "text-cyan" : "text-dim"}`} />
+                        <Icon name={c.icon} className={`h-4 w-4 ${p.href ? "text-cyan" : "text-dim"}`} />
                         {c.title}
                       </li>
                     ))}
@@ -124,7 +136,7 @@ export default function ProductsPage() {
             <p>
               We only productise a capability after it has proven useful in real workflows. Every product keeps the same guarantees:
               deterministic calculations, visible sources, human approval for consequential actions, and clear data handling. See the{" "}
-              <Link href="/research" className="text-fg underline underline-offset-4">
+              <Link href="/insights" className="text-fg underline underline-offset-4">
                 research notes
               </Link>{" "}
               for our thinking.

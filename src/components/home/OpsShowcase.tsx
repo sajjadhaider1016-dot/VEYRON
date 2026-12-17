@@ -18,7 +18,7 @@ export function OpsShowcase() {
       <div aria-hidden className="grid-bg absolute inset-0 -z-10 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" />
       <div className="container-x">
         <Reveal className="text-center">
-          <p className="label text-dim">[ 04 ] — Flagship product · Interactive demo</p>
+          <p className="label text-dim">[ 05 ] — Products · Flagship · Interactive demo</p>
           <h2 id="ops-title" className="mega mx-auto mt-8 text-[clamp(3.6rem,13vw,12rem)] text-fg">
             VYRON <span className="silver">Ops</span>
           </h2>

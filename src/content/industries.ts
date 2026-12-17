@@ -6,6 +6,9 @@ export type Industry = {
   icon: IconName;
   summary: string;
   applications: string[];
+  /** One-line problem and solution, used on the homepage and the industries overview. */
+  problem: string;
+  solution: string;
   href: string | null;
 };
 
@@ -23,6 +26,10 @@ export const industries: Industry[] = [
       "Prepare consistent deal summaries for review",
       "Track inquiries and follow-ups",
     ],
+    problem:
+      "Deal information arrives as emails, PDFs and spreadsheets in every format, and analysts re-type it before they can compare anything.",
+    solution:
+      "Extract listing and financial details with their sources, calculate NOI and cap rate in code, and prepare deal summaries for review.",
     href: "/industries/real-estate",
   },
   {
@@ -37,7 +44,11 @@ export const industries: Industry[] = [
       "Drafting recurring client reports from structured data",
       "Internal knowledge search with sources",
     ],
-    href: "/industries/business",
+    problem:
+      "Experts spend hours on intake, document review and report assembly around the work clients actually pay for.",
+    solution:
+      "Structured client intake, document search with citations and recurring reports drafted from data, all reviewed by a professional.",
+    href: "/industries/professional-services",
   },
   {
     key: "digital-agencies",
@@ -51,7 +62,11 @@ export const industries: Industry[] = [
       "Research briefs on markets and competitors",
       "Delivering AI features to their own clients with a technical partner",
     ],
-    href: "/industries/business",
+    problem:
+      "Briefs, feedback, research and reporting across many clients pull senior people into assembly work.",
+    solution:
+      "Agents that prepare briefs and research with sources, and automations that assemble client reports for sign-off.",
+    href: "/industries/professional-services",
   },
   {
     key: "startups",
@@ -65,7 +80,11 @@ export const industries: Industry[] = [
       "Research agents for market and customer discovery",
       "Architecture that can grow from prototype to production",
     ],
-    href: "/industries/business",
+    problem:
+      "Small teams need leverage, and AI features built as quick demos are hard to trust, secure and maintain.",
+    solution:
+      "Lean automation for day-to-day operations and production-grade AI features on an architecture that can grow.",
+    href: "/industries/startups",
   },
   {
     key: "business-operations",
@@ -79,6 +98,10 @@ export const industries: Industry[] = [
       "Approval workflows with clear activity history",
       "Process documentation assistants for staff",
     ],
-    href: "/industries/business",
+    problem:
+      "Processes depend on shared inboxes, manual hand-offs and reports built by hand, with no clear audit trail.",
+    solution:
+      "Email and document intake into structured systems, approval steps and scheduled reporting with full activity history.",
+    href: "/industries/professional-services",
   },
 ];

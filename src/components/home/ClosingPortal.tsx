@@ -61,18 +61,18 @@ export function ClosingPortal() {
           <path d="M4.5 6.5h5.8L16 19.4l5.7-12.9h5.8L18.6 26h-5.2z" fill="url(#ctaMark)" />
           <circle cx="16" cy="8.6" r="2.15" fill="#53D7F2" />
         </svg>
-        <p className="label mt-10 text-dim">[ 08 ] — Start here</p>
-        <h2 id="cta-title" className="mega mt-8 max-w-[14ch] text-[clamp(3rem,9vw,8.5rem)] text-fg">
-          Build what <span className="silver">moves you</span> forward.
+        <p className="label mt-10 text-dim">[ 09 ] — Start here</p>
+        <h2 id="cta-title" className="display mt-8 max-w-[18ch] text-[clamp(2.6rem,6.6vw,6.4rem)] text-fg">
+          Your next business advantage starts with <span className="silver">intelligent systems.</span>
         </h2>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted">
           Tell us about the workflow, the documents or the decision you want to improve. You&apos;ll get an honest answer on
           whether AI is the right fit.
         </p>
         <div className="mt-12 flex flex-col gap-3 xs:flex-row">
-          <ButtonLink href="/contact">Start a conversation</ButtonLink>
-          <ButtonLink href="/products/vyron-ops#demo" variant="ghost">
-            Try VYRON Ops
+          <ButtonLink href="/contact">Discuss Your Project</ButtonLink>
+          <ButtonLink href="/products" variant="ghost">
+            Explore Our Products
           </ButtonLink>
         </div>
       </div>

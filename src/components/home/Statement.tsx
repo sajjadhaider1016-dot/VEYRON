@@ -54,9 +54,9 @@ export function Statement() {
         </div>
         <div className="mt-16 grid gap-10 border-t hairline pt-10 md:mt-24 md:grid-cols-12">
           <p className="text-lg leading-relaxed text-muted md:col-span-6 md:col-start-7">
-            VYRON is a founder-led AI technology company. We design and build AI automation, agents and document
-            intelligence for businesses, and we are developing our own products, starting with VYRON Ops. Every system
-            we ship does real work, cites its sources and keeps people in control.
+            VYRON is a founder-led AI technology company with two divisions: VYRON Products builds our own software, and
+            VYRON AI Solutions designs and builds custom AI systems for other businesses. Every system we ship does real
+            work, cites its sources and keeps people in control.
           </p>
         </div>
       </div>

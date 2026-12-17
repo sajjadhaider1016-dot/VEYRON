@@ -11,7 +11,7 @@ import type { FaqItem } from "@/components/ui/Faq";
 export type Scope = "standard" | "custom";
 
 export type Service = {
-  slug: "ai-automation" | "ai-agents" | "document-intelligence";
+  slug: "ai-automation" | "ai-agents" | "document-intelligence" | "custom-ai-development";
   name: string;
   capability: string;
   icon: IconName;
@@ -25,8 +25,43 @@ export type Service = {
   useCases: { title: string; body: string }[];
   workflow: { label: string; detail: string }[];
   safeguards: string[];
+  /** Business outcomes the service targets. Qualitative: no invented statistics. */
+  impact: { title: string; body: string }[];
+  deliverables: string[];
+  technologies: string[];
+  /** Catalog entry used on /solutions and /pricing. Timelines are estimates, confirmed after discovery. */
+  catalog: {
+    idealCustomer: string;
+    scope: string;
+    complexity: "Low to medium" | "Medium" | "Medium to high" | "High";
+    timelineEstimate: string;
+    maintenance: string;
+    pricingModel: string;
+  };
   faq: FaqItem[];
 };
+
+/** The delivery process shared by every service engagement. */
+export const deliveryProcess = [
+  { step: "Discover", body: "A free discovery call, then a short paid discovery for larger work: workflow, data, systems, constraints and success measures." },
+  { step: "Architect", body: "A written solution design: components, data flow, model choices, review points, risks and an estimate." },
+  { step: "Build", body: "Iterative build with demos at each milestone, on sample and then real data, under the agreed access rules." },
+  { step: "Integrate", body: "Connect to your tools through their APIs, exports or shared inboxes. Permissions are as narrow as the task allows." },
+  { step: "Deploy", body: "Release to your environment or a managed one, with monitoring, logging and a rollback path." },
+  { step: "Improve", body: "Review real results, tune thresholds and prompts, and extend the system under an optional support plan." },
+] as const;
+
+/** Smaller, well-defined offerings that sit inside the four main services. */
+export const additionalOfferings: { name: string; service: Service["slug"]; body: string }[] = [
+  { name: "Business chatbots and assistants", service: "ai-agents", body: "Website or internal assistants that answer from your approved content and hand over to a person." },
+  { name: "Email processing", service: "ai-automation", body: "Triage, extraction and routing for shared inboxes." },
+  { name: "Automated reporting", service: "ai-automation", body: "Recurring reports assembled from your data, calculated in code, reviewed by a person." },
+  { name: "Data analysis", service: "custom-ai-development", body: "Exploratory analysis, dashboards and forecasting prototypes on your data." },
+  { name: "System integrations", service: "ai-automation", body: "Connecting CRMs, spreadsheets, databases and internal APIs." },
+  { name: "Web applications", service: "custom-ai-development", body: "Internal tools and customer-facing apps with AI features where they help." },
+  { name: "AI consulting", service: "custom-ai-development", body: "A short, fixed-scope review of where AI is worth using in your business, and where it is not." },
+];
+
 
 export const services: Service[] = [
   {
@@ -83,6 +118,28 @@ export const services: Service[] = [
       "Low-confidence or incomplete items are routed to human review.",
       "Each record keeps a link to its source and a history of changes.",
     ],
+    impact: [
+      { title: "Less manual re-keying", body: "People stop copying the same details between emails, documents and systems." },
+      { title: "Faster turnaround", body: "Requests are classified and routed as they arrive instead of waiting in a shared inbox." },
+      { title: "Fewer silent errors", body: "Validation and review queues catch problems that ad-hoc scripts and copy-paste miss." },
+      { title: "Traceable data", body: "Every value keeps a link to where it came from, which makes audits and corrections simple." },
+    ],
+    deliverables: [
+      "Process map of the current workflow and the automated version",
+      "Working automation deployed to the agreed environment",
+      "Validation rules, review queue and exception handling",
+      "Run logs and basic monitoring",
+      "Handover documentation and a walkthrough session",
+    ],
+    technologies: ["TypeScript / Node.js", "Python", "PostgreSQL", "LLM APIs (model chosen per task)", "Email and webhook integrations", "Schedulers and queues"],
+    catalog: {
+      idealCustomer: "Teams of 2 to 50 people handling a steady flow of emails, forms or documents by hand.",
+      scope: "One workflow from intake to output, with validation and a review step.",
+      complexity: "Medium",
+      timelineEstimate: "Estimate: 2 to 6 weeks for a first workflow, confirmed after discovery",
+      maintenance: "Optional monthly support: monitoring, fixes and small changes",
+      pricingModel: "Fixed scope per workflow, or custom quote. Support billed monthly.",
+    },
     faq: [
       { q: "Do we need to replace our current tools?", a: "No. Automations are designed around the tools you already use. Where a tool has no API, we discuss alternatives such as scheduled exports, shared inboxes or file drops during scoping." },
       { q: "What happens when the AI is unsure?", a: "Uncertain or incomplete results are flagged and routed to a person instead of being passed downstream. You decide the thresholds and which steps always require approval." },
@@ -143,6 +200,28 @@ export const services: Service[] = [
       "Full activity log of plans, tool calls and outputs.",
       "Limits on steps, time and cost per task.",
     ],
+    impact: [
+      { title: "Hours back on preparation", body: "Agents assemble the research, briefs and drafts people currently prepare by hand." },
+      { title: "Consistent output", body: "The same steps run the same way each time, with sources attached." },
+      { title: "Control stays with people", body: "Anything that sends, pays, publishes or deletes waits for approval." },
+      { title: "Clear record of actions", body: "Every tool call and decision is logged for review." },
+    ],
+    deliverables: [
+      "Agent specification: goals, tools, permissions and approval points",
+      "Working agent with its tool integrations",
+      "Approval interface or notifications for human sign-off",
+      "Action log and evaluation set for ongoing quality checks",
+      "Handover documentation",
+    ],
+    technologies: ["TypeScript / Python", "LLM APIs with tool use", "Retrieval over approved sources", "PostgreSQL", "Your tools' APIs"],
+    catalog: {
+      idealCustomer: "Teams with repeatable multi-step knowledge work: research, preparation, follow-up.",
+      scope: "One agent for one well-defined job, with approved tools and approval steps.",
+      complexity: "Medium to high",
+      timelineEstimate: "Estimate: 3 to 8 weeks, confirmed after discovery",
+      maintenance: "Recommended monthly support: evaluation, model updates, tool changes",
+      pricingModel: "Custom quote after discovery. AI usage billed at cost or under a usage plan.",
+    },
     faq: [
       { q: "How is an agent different from a chatbot?", a: "A chatbot answers in conversation. An agent works toward a goal: it plans steps, uses tools and produces a result. Our agents also keep a log of what they did so their work can be checked." },
       { q: "Can an agent act on its own?", a: "Only within permissions you approve. By default, anything that sends, publishes, pays or deletes waits for human approval. Read-only research steps can run unattended." },
@@ -203,11 +282,115 @@ export const services: Service[] = [
       "Access controls follow your existing document permissions where integrated.",
       "Documents are processed for the agreed purpose and retention period only.",
     ],
+    impact: [
+      { title: "Faster answers", body: "People find the clause, figure or fact in seconds, with the page it came from." },
+      { title: "Trustworthy AI output", body: "Answers are grounded in your documents and say when the answer is not there." },
+      { title: "Structured data from PDFs", body: "Figures and terms land in a consistent format that can be compared and reported on." },
+      { title: "Knowledge that stays", body: "What is buried in files becomes searchable for the whole team." },
+    ],
+    deliverables: [
+      "Document ingestion pipeline for the agreed file types",
+      "Search and question-answering interface with citations",
+      "Extraction schema and validated output for key fields",
+      "Evaluation set measuring answer and citation quality",
+      "Access and retention configuration, plus documentation",
+    ],
+    technologies: ["PDF and OCR parsing", "Hybrid search (vector + full text)", "PostgreSQL with pgvector", "LLM APIs", "Next.js interfaces"],
+    catalog: {
+      idealCustomer: "Firms working from contracts, reports, listings, policies or research libraries.",
+      scope: "One document collection, one question-answering or extraction use case.",
+      complexity: "Medium to high",
+      timelineEstimate: "Estimate: 3 to 8 weeks, confirmed after discovery",
+      maintenance: "Optional monthly support plus hosting and AI usage",
+      pricingModel: "Fixed scope pilot, then custom quote. Hosting and AI usage priced separately.",
+    },
     faq: [
       { q: "Can it read scanned documents?", a: "Yes, using OCR. Accuracy depends on scan quality, so scanned inputs get extra validation and are more likely to be routed for review." },
       { q: "Does it replace legal or financial review?", a: "No. It helps people find and organise information faster. Decisions that require professional judgement remain with qualified people." },
       { q: "Where are our documents stored?", a: "That is agreed per project. Options range from your own cloud account to a dedicated environment we manage. We only process documents for the agreed purpose." },
       { q: "What is VYRON Intelligence?", a: "VYRON Intelligence is a planned product for knowledge management and source-backed answers. It is in development; today these capabilities are delivered as custom projects." },
+    ],
+  },
+  {
+    slug: "custom-ai-development",
+    name: "Custom AI Development",
+    capability: "Custom AI Systems",
+    icon: "code",
+    summary:
+      "Bespoke AI products, internal tools and AI features inside your existing software, engineered for production rather than demos.",
+    metaDescription:
+      "Custom AI development: AI-powered web applications, internal tools, AI features for existing products, data analysis and AI consulting, built for production with clear architecture.",
+    headline: "AI systems designed around your business, not around a template.",
+    intro:
+      "Some problems do not fit an off-the-shelf tool. You may need an AI feature inside your own product, an internal application built around your data, or a prototype that can grow into production. We design and build these systems end to end, with the same care for validation, security and maintainability as any other software.",
+    problem: {
+      title: "Generic AI tools stop where your business starts.",
+      body: "Chat tools and plug-ins are a fast start, but they do not know your data, your rules or your systems. Prototypes built quickly often cannot be trusted, secured or maintained once real users depend on them.",
+      points: [
+        "Off-the-shelf tools do not fit the workflow or the data model.",
+        "Prototypes work in a demo but fail on real, messy input.",
+        "Nobody can explain how the AI feature reached its output.",
+        "Costs and model changes are not under control.",
+      ],
+    },
+    solution: {
+      title: "Production engineering, with AI where it earns its place.",
+      body: "We start from the outcome and the data, choose the simplest architecture that works, and put models behind clear interfaces so they can be evaluated, swapped and costed. You get tested code, documentation and a system your team can own.",
+    },
+    features: [
+      { title: "AI-powered web applications", body: "Internal tools and customer-facing apps built with modern web technology and AI features where they help.", icon: "code", scope: "custom" },
+      { title: "AI features in existing products", body: "Search, summarisation, extraction or assistants added to software you already run, through its codebase or API.", icon: "integration", scope: "custom" },
+      { title: "Data analysis and forecasting", body: "Exploratory analysis, dashboards and forecasting prototypes on your data, with methods you can inspect.", icon: "chart", scope: "custom" },
+      { title: "Prototype to production", body: "Turn a promising prototype into a tested, secured and monitored system.", icon: "launch", scope: "custom" },
+      { title: "Evaluation and cost control", body: "Test sets, quality metrics and usage limits so model output and spend stay predictable.", icon: "gauge", scope: "standard" },
+      { title: "AI consulting", body: "A fixed-scope review of where AI is worth using in your business, with a written recommendation.", icon: "target", scope: "standard" },
+    ],
+    useCases: [
+      { title: "An AI feature for a SaaS product", body: "Add document Q&A, smart search or summarisation to an existing product, with usage limits and evaluation." },
+      { title: "Internal operations tool", body: "A purpose-built web app that brings intake, review and reporting into one place for a small team." },
+      { title: "Forecasting prototype", body: "Test whether forecasting improves a decision, such as stock levels, using your historical data and a reproducible benchmark." },
+      { title: "Startup MVP", body: "Build a focused first version of an AI product, with architecture that can scale when it needs to." },
+    ],
+    workflow: [
+      { label: "Define", detail: "Outcome, users, data" },
+      { label: "Design", detail: "Architecture and estimate" },
+      { label: "Build", detail: "Milestones with demos" },
+      { label: "Evaluate", detail: "Quality and cost tests" },
+      { label: "Launch", detail: "Deploy, monitor, hand over" },
+    ],
+    safeguards: [
+      "Models sit behind interfaces, so they can be evaluated and replaced.",
+      "Secrets live in environment configuration, never in source code.",
+      "Usage limits and logging keep AI costs visible.",
+      "You own the code delivered under the agreed contract.",
+    ],
+    impact: [
+      { title: "Software that fits", body: "The system follows your workflow and data, not the other way round." },
+      { title: "Ownership", body: "Documented code and architecture your team or a future partner can maintain." },
+      { title: "Predictable costs", body: "Usage limits and evaluation keep model spend and quality in check." },
+      { title: "A path to scale", body: "Start small and extend without rebuilding." },
+    ],
+    deliverables: [
+      "Solution design document and estimate",
+      "Source code in your repository, with tests",
+      "Deployed application in the agreed environment",
+      "Evaluation set and usage controls for AI features",
+      "Technical documentation and handover",
+    ],
+    technologies: ["Next.js / React", "TypeScript / Node.js", "Python", "PostgreSQL", "LLM APIs", "Cloud hosting of your choice"],
+    catalog: {
+      idealCustomer: "Startups and businesses that need a custom AI product, tool or feature.",
+      scope: "Agreed per project in a written solution design.",
+      complexity: "High",
+      timelineEstimate: "Estimate: 4 to 12+ weeks depending on scope, confirmed after discovery",
+      maintenance: "Monthly support or retainer, by agreement",
+      pricingModel: "Custom quote, usually milestone-based. Hosting, AI usage and support separate.",
+    },
+    faq: [
+      { q: "Do we own the code?", a: "Ownership is set out in the contract. The default proposal transfers ownership of project-specific code to the client on payment, while VYRON keeps its general-purpose building blocks." },
+      { q: "Can you work with our existing codebase?", a: "Yes, after a short review of the codebase, its tests and its deployment. Findings shape the estimate." },
+      { q: "Is there a minimum project size?", a: "There is no fixed minimum. Small, well-defined pieces of work are often the best first project." },
+      { q: "How are prices set?", a: "After a discovery call we send a written estimate based on scope. There is no public rate card yet; see the pricing page for how engagements are structured." },
     ],
   },
 ];
